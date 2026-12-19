@@ -16,3 +16,6 @@
 - **Study 02, device term**: "devices" or the client's own word?
 - **Study 02, zone numbers**: real sites use zone numbers plus names (e.g. "Zone 4, east wing"). Show names in the strip or only numbers?
 - **Lab name**: "Motion Lab" is a placeholder. Add your name, or keep it neutral?
+- **Study 03, prior art**: some scribe products already link note lines to the transcript (I believe Abridge calls it "Linked Evidence"). Check what exists, so the case study claims the motion angle, not the idea of linking itself. Unsure about the details.
+- **Study 03, clinical accuracy**: the scripted consult and note need a check by a GP or nurse. Do you know someone for a short chat?
+- **Study 03, type**: serif for numbers inside sans text is close to the "display serif + sans" formula that reads as AI-made. Fine in the sketch (Georgia + system sans), but pick real families for the build. Also: should clinical values inside note sentences (128/82, 1 g) follow the number rule, or stay in the sentence's face? Currently they stay sans.

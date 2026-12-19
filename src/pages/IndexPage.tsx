@@ -58,6 +58,21 @@ export default function IndexPage() {
           </li>
         </ul>
       </div>
+
+      <div className="project">
+        <h2 className="project-title">AI scribe for GPs</h2>
+        <p className="project-sub">Own concept · AI that listens to a consult and writes the doctor’s note</p>
+        <ul className="experiment-list">
+          <li>
+            <Link to="/work/ai-scribe" className="experiment-card">
+              <span className="experiment-number">Case study</span>
+              <h2>Showing where an AI note came from</h2>
+              <p>Every line of the note travels from where it was said. What the AI concluded on its own looks different.</p>
+              <span className="experiment-functions">Orientation + Feedback</span>
+            </Link>
+          </li>
+        </ul>
+      </div>
     </section>
   )
 }

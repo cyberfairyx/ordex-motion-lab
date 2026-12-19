@@ -1,0 +1,54 @@
+/* "Clinic" theme: motion study 03, an AI scribe for GP consults (own concept).
+   Light, warm paper instead of clinical white: it reads like a document, which is what a note is.
+   One teal accent for actions and "recording", amber only for what needs checking, soft yellow for "this was said".
+   No red: being recorded and checking a line are normal, not alarms.
+   Type: system sans for reading, a serif for titles and every number or time (one face per kind of info).
+   The real families are still open (see docs/open-questions.md).
+   Motion durations and easings are shared with the rest of the lab; only colour and type change.
+
+   Applied by setting data-theme="clinic" on <html> (the case study page does this while it is open).
+   It also re-points the lab's Dusk variables, so the shared case-study layout picks up this look. */
+
+:root[data-theme='clinic'] {
+  --k-bg: #e9e7e1;        /* page */
+  --k-paper: #fbfaf7;     /* app ground, note */
+  --k-panel: #f3f1ec;     /* record column, quiet surfaces */
+  --k-ink: #1c2226;
+  --k-ink-2: #3c4448;
+  --k-mute: #6c7377;
+  --k-line: #dedad3;
+  --k-accent: #2c6b66;      /* actions, recording, checked */
+  --k-accent-hi: #255d59;   /* hover */
+  --k-accent-soft: #dbeae6;
+  --k-warm: #a86a26;        /* inferred: needs your check */
+  --k-warm-soft: #f6ead9;
+  --k-said: #f4dea6;        /* highlight: this was said */
+  --k-serif: Georgia, 'Times New Roman', serif;
+  --k-sans: -apple-system, 'Segoe UI', system-ui, sans-serif;
+
+  /* Re-point the lab's Dusk variables (lab chrome, case-study.css, step list, buttons) */
+  --c-night: var(--k-bg);
+  --c-plum: var(--k-paper);
+  --c-raise: var(--k-panel);
+  --c-raise-2: #e6e3dc;
+  --c-rule: var(--k-line);
+  --c-petal: var(--k-ink);
+  --c-mist: var(--k-ink-2);
+  --c-dust: var(--k-mute);
+  --c-sun: var(--k-accent);
+  --c-lilac: var(--k-accent);
+  --font-serif: var(--k-serif);
+  --font-sans: var(--k-sans);
+}
+
+:root[data-theme='clinic'] body { background: var(--k-bg); color: var(--k-ink); font-family: var(--k-sans); -webkit-font-smoothing: antialiased; }
+:root[data-theme='clinic'] ::selection { background: var(--k-said); }
+:root[data-theme='clinic'] :focus-visible { outline: 2px solid var(--k-accent); outline-offset: 2px; }
+:root[data-theme='clinic'] .n { font-variant-numeric: tabular-nums; }
+:root[data-theme='clinic'] h1, :root[data-theme='clinic'] h2, :root[data-theme='clinic'] h3 { font-weight: 600; letter-spacing: -0.01em; }
+
+/* Shared lab pieces that were tuned for a dark ground */
+:root[data-theme='clinic'] .bd-outline { box-shadow: inset 0 0 0 1px #cdc8bf; color: var(--k-ink); }
+:root[data-theme='clinic'] .bd-outline[aria-pressed='true'] { background: var(--k-ink); color: var(--k-paper); box-shadow: none; }
+:root[data-theme='clinic'] .bd-spec-table { background: var(--k-panel); color: var(--k-ink-2); }
+:root[data-theme='clinic'] .cs-link { color: var(--k-accent); text-decoration-color: rgba(44, 107, 102, .4); }

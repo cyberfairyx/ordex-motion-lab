@@ -8,6 +8,7 @@ import NavIconsProposal from './pages/NavIconsProposal'
 import SkyProposal from './pages/SkyProposal'
 import BrainDumpCaseStudy from './pages/BrainDumpCaseStudy'
 import DisableGroupCaseStudy from './pages/DisableGroupCaseStudy'
+import ScribeCaseStudy from './pages/ScribeCaseStudy'
 
 export default function App() {
   return (
@@ -25,6 +26,7 @@ export default function App() {
           <Route path="/tokens" element={<TokensPage />} />
           <Route path="/work/brain-dump" element={<BrainDumpCaseStudy />} />
           <Route path="/work/disable-group" element={<DisableGroupCaseStudy />} />
+          <Route path="/work/ai-scribe" element={<ScribeCaseStudy />} />
           <Route path="/experiments/brain-dump" element={<BrainDumpExplorations />} />
           <Route path="/experiments/brain-dump/v1" element={<BrainDumpV1 />} />
           <Route path="/proposals/nav-icons" element={<NavIconsProposal />} />

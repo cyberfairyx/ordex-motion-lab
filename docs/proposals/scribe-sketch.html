@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Study 03 sketch: AI scribe</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--
+  Rough flow sketch for motion study 03 (AI scribe with traceable claims). Own concept, fictional patient, scripted AI.
+  Neutral styling on purpose: the visual direction is picked after the flow works.
+  Decisions it follows (docs/design-decisions.md, 2026-12-19): desktop, travel once after the consult,
+  SOEP note, inferred lines must be checked before signing.
+-->
+<style>
+  :root{
+    --bg:#e4e2dc; --paper:#fbfaf7; --panel:#f3f1ec; --ink:#1c2226; --mute:#6c7377; --line:#dedad3;
+    --accent:#2c6b66; --accent-soft:#dbeae6; --warm:#a86a26; --warm-soft:#f6ead9; --hl:#f4dea6;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.45 -apple-system,"Segoe UI",system-ui,sans-serif}
+  .num{font-family:Georgia,"Times New Roman",serif}
+  button{font:inherit;cursor:pointer}
+  .ctrl{display:flex;gap:18px;align-items:center;padding:20px 40px 14px;flex-wrap:wrap}
+  .ctrl h1{font:600 19px/1.2 Georgia,serif;margin:0 18px 0 0}
+  .ctrl .grp{display:flex;gap:4px;align-items:center}
+  .ctrl .lbl{color:var(--mute);font-size:13px;margin-right:4px}
+  .ctrl button{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:6px 12px;border-radius:999px}
+  .ctrl button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .ctrl .replay{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .stage{padding:0 40px 40px}
+
+  /* app window */
+  #app{position:relative;width:min(1180px,100%);height:720px;background:var(--paper);border-radius:14px;overflow:hidden;
+       box-shadow:0 24px 60px -24px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06);display:grid;grid-template-columns:210px 370px 1fr;grid-template-rows:auto 1fr}
+  .bar{grid-column:1/-1;display:flex;align-items:center;gap:18px;padding:14px 20px;border-bottom:1px solid var(--line);background:#fff}
+  .bar .pt b{font-size:16px}
+  .bar .pt > span{color:var(--mute);margin-left:8px;font-size:13px}
+  .bar .sp{flex:1}
+  .bar .state{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:7px}
+  /* Recording: a dot in the accent colour. No red: being recorded is normal here, not an alarm. */
+  .bar .state i{position:relative;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .bar .state.off i{background:var(--line)}
+  /* While recording, a soft halo breathes out of the dot every 2.4s, so you can tell it's live at a glance.
+     The dot itself never blinks or changes; only a faint ring grows and fades. Stops when recording stops,
+     and in reduced motion / Static mode. */
+  .bar .state:not(.off) i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);
+    animation:breathe 2.4s cubic-bezier(.2,.7,.2,1) infinite}
+  @keyframes breathe{0%{transform:scale(1);opacity:.35}70%,100%{transform:scale(2.6);opacity:0}}
+  #app.static .bar .state i::after{animation:none;opacity:0}
+  @media (prefers-reduced-motion:reduce){.bar .state i::after{animation:none;opacity:0}}
+  .bar .who{font-size:13px;color:var(--mute);padding-left:18px;border-left:1px solid var(--line)}
+  .btn{border:0;border-radius:10px;padding:10px 16px;font-weight:600;background:var(--accent);color:#fff;transition:transform 140ms}
+  .btn:active:not(:disabled){transform:scale(.97)}
+  /* Disabled reads as "not yet", not as broken: solid quiet fill and legible text instead of a faded button. */
+  .btn:disabled{background:#e7e5df;color:#8b9296;cursor:default}
+
+  /* finish */
+  body{-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--hl)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+  .tr-body,.note-body,.journal{scrollbar-width:thin;scrollbar-color:#d6d2ca transparent}
+  .num{font-variant-numeric:tabular-nums}
+
+  /* journal (the patient record) */
+  .journal{background:var(--panel);border-right:1px solid var(--line);padding:14px 12px;overflow:auto}
+  .sec{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);padding:6px 6px 8px}
+  .entry{padding:9px 8px;border-radius:8px;font-size:13px}
+  .entry .d{color:var(--mute);font-size:12px}
+  .entry .c{color:var(--mute);font-size:12px;margin-left:4px}
+
+  /* transcript */
+  .tr{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+  .tr-h{padding:14px 18px 6px}
+  .tr-body{flex:1;overflow:auto;padding:4px 18px 24px;position:relative}
+  .listen{height:100%;display:grid;place-items:center;text-align:center;color:var(--mute);padding:30px}
+  .listen .clock{font-size:34px;color:var(--ink);margin:6px 0 2px}
+  .listen p{max-width:240px;margin:10px auto 0;font-size:13px}
+  .msg{margin:10px 0;font-size:13.5px}
+  .msg .who{font-size:11.5px;color:var(--mute);display:flex;gap:6px}
+  .msg .txt{padding:7px 11px;border-radius:12px;background:#fff;border:1px solid var(--line);display:inline-block;max-width:100%}
+  .msg.d .txt{background:#e8ecea;border-color:#e8ecea}
+  /* Highlight eases in quickly and lets go slowly (--k follows the speed control). */
+  .frag{border-radius:4px;transition:background calc(.6s * var(--k,1)) ease-out;cursor:pointer}
+  .frag.mark{background:var(--hl);transition-duration:calc(.16s * var(--k,1))}
+  .frag.basis{background:transparent;text-decoration:underline dashed var(--warm);text-underline-offset:3px}
+
+  /* note */
+  .note{display:flex;flex-direction:column;min-height:0}
+  .note-body{flex:1;overflow:auto;padding:8px 28px 20px}
+  .paper{transform-origin:top left}
+  .soep{display:grid;grid-template-columns:84px 1fr;gap:4px 10px;padding:10px 0;border-top:1px solid var(--line)}
+  .soep:first-child{border-top:0}
+  .soep .k{font:600 18px/1.4 Georgia,serif;color:var(--mute)}
+  .soep .k small{display:block;font:11px/1.2 -apple-system,system-ui,sans-serif;letter-spacing:.04em;color:var(--mute)}
+  .lines{min-height:28px}
+  .empty{height:10px;border-radius:5px;background:#eeece7;margin:9px 0;width:70%}
+  .empty.s{width:45%}
+  .ln{padding:4px 10px;margin:2px 0;border-left:2px solid var(--line);border-radius:0 6px 6px 0;cursor:pointer}
+  .ln.on{background:var(--hl)}
+  .ln.inf{border-left:2px dashed var(--warm);background:var(--warm-soft)}
+  .ln.inf.on{background:#f1dcbd}
+  .ln.checked{border-left:2px solid var(--accent);background:transparent}
+  .inf-row{display:flex;align-items:center;gap:8px;margin-top:5px;font-size:12px;color:var(--warm)}
+  .inf-row{flex-wrap:wrap}
+  .inf-row .why{flex-basis:100%}
+  .inf-row button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:3px 10px;font-size:12.5px;color:var(--ink)}
+  .inf-row button.ok{border-color:var(--accent);color:var(--accent)}
+  .chk{font-size:12px;color:var(--accent);margin-top:3px}
+  .t[contenteditable=true]{outline:1.5px solid var(--accent);outline-offset:3px;border-radius:3px;background:#fff}
+  .note-foot{display:flex;align-items:center;gap:14px;padding:14px 28px;border-top:1px solid var(--line);background:#fff}
+  .note-foot .hint{flex:1;color:var(--mute);font-size:13px}
+  .note-h{display:flex;justify-content:space-between;padding-right:28px}
+  .note-h .how{text-transform:none;letter-spacing:0;font-size:12px}
+  .ln:not(.pending):not(.inf):hover{background:#f1efe9}
+  /* Icons: one set, one size, inherit the text colour. */
+  .ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .ic path[pathLength]{stroke-dasharray:1;stroke-dashoffset:0}
+  .ic.big{width:22px;height:22px;stroke-width:1.5;color:var(--mute);margin-bottom:6px}
+  .signed .ic.big{color:var(--accent);margin-bottom:8px}
+  .btn,.inf-row button{display:inline-flex;align-items:center;gap:7px}
+  .inf-row button{gap:5px}
+  .inf-row button .ic{width:13px;height:13px;stroke-width:2}
+  .chk{display:flex;align-items:center;gap:5px}
+  .chk .ic{width:13px;height:13px;stroke-width:2}
+
+  /* Buttons: very quiet. Hover shifts the fill one step, press sinks 3%, focus ring fades in.
+     Only colour and scale, 140 to 180ms, nothing moves position. */
+  .btn{transition:transform 140ms ease-out,background-color 180ms ease-out,color 180ms ease-out}
+  .btn:hover:not(:disabled){background:#255d59}
+  .inf-row button{transition:transform 140ms ease-out,background-color 160ms ease-out,border-color 160ms ease-out}
+  .inf-row button:hover{background:#f7f5f0;border-color:#cfcac1}
+  .inf-row button.ok:hover{background:#eef5f3;border-color:var(--accent)}
+  .inf-row button:active{transform:scale(.96)}
+  .ctrl button{transition:background-color 160ms ease-out,color 160ms ease-out}
+  :focus-visible{transition:outline-offset 140ms ease-out}
+  .signed{height:100%;display:grid;place-items:center;text-align:center;color:var(--mute)}
+  .signed b{display:block;color:var(--ink);font:600 20px/1.3 Georgia,serif;margin-bottom:4px}
+
+  /* Reserved lines: the note's shape is there from the start, so nothing pushes anything down mid-flight. */
+  .ln.pending{border-left-color:transparent!important;background:transparent!important;cursor:default}
+  .ln.pending .t{color:transparent;background:#eeece7;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .ln.pending .inf-row{visibility:hidden}
+  .ln .t{border-radius:3px;transition:background calc(.7s * var(--k,1)) ease-out}
+  .ln.landed .t{background:var(--hl);transition:none}
+  /* Travel: one element that is the highlight and becomes the line. */
+  .morph{position:absolute;z-index:50;pointer-events:none}
+  .morph .mbg{position:absolute;inset:0 -2px;background:var(--hl);border-radius:3px;transform-origin:0 0}
+  .morph .mtx{position:relative}
+  /* Thread: a thin link drawn from the words to their line. */
+  #threads{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:40}
+  .notes{max-width:1180px;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:22px;font-size:13px;color:#3c4448}
+  .notes b{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin-bottom:3px}
+</style>
+</head>
+<body>
+<div class="ctrl">
+  <h1>Study 03 sketch: AI scribe</h1>
+  <button class="replay" id="replay">Restart</button>
+  <div class="grp"><span class="lbl">Mode</span><button data-mode="animated" aria-pressed="true">Animated</button><button data-mode="static">Static</button></div>
+  <div class="grp"><span class="lbl">Link</span><button data-link="travel" aria-pressed="true">Travel</button><button data-link="thread">Thread</button></div>
+  <div class="grp"><span class="lbl">Speed</span><button data-speed="1" aria-pressed="true">1x</button><button data-speed="0.5">0.5x</button><button data-speed="0.25">0.25x</button></div>
+</div>
+<div class="stage">
+  <div id="app"></div>
+  <div class="notes">
+    <div><b>1. Consult</b>Screen stays quiet, eyes on the patient. Press End consult.</div>
+    <div><b>2. Writing</b>Each heard fragment lights up and travels into its SOEP section.</div>
+    <div><b>3. Inferred</b>Two lines nobody said arrive without travel, dashed and warm.</div>
+    <div><b>4. Check</b>Click any line or fragment to link them. Accept or edit the inferred ones; the Sign count goes down.</div>
+    <div><b>5. Sign</b>The note settles into the record on the left.</div>
+  </div>
+</div>
+
+<script>
+/* ---------- motion helpers (shared idea with the other sketches) ---------- */
+let mode = 'animated', speed = 1, run = 0, timer, link = 'travel';
+const app = document.getElementById('app');
+const EASE = 'cubic-bezier(.2,.7,.2,1)', EXIT = 'cubic-bezier(.4,0,1,1)';
+const D = ms => mode === 'static' ? 0 : ms / speed;
+const wait = ms => new Promise(r => setTimeout(r, D(ms)));
+const anim = (el, kf, ms, o = {}) =>
+  el.animate(kf, { duration: D(ms), delay: D(o.delay || 0), easing: o.easing || EASE, fill: o.fill || 'none' }).finished.catch(() => {});
+const h = s => { const t = document.createElement('template'); t.innerHTML = s.trim(); return t.content.firstElementChild; };
+
+/* ---------- icons ----------
+   One set (Lucide, ISC licence), one size, one stroke. Only where an icon says something the label alone
+   doesn't: what a button does (stop, sign, accept, edit) and a finished state. No AI sparkles. */
+const ICONS = {
+  mic: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>',
+  // End consult shows what you get: a note. Same document as the "filed" icon later, so the story reads
+  // document → checked document. Tried and dropped: stop square (looked like a placeholder), mic-off (reads as mute).
+  stop: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+  pen: '<path d="M12 20h9"/><path d="M16.38 3.62a1 1 0 0 1 3 3L7.37 18.64a2 2 0 0 1-.86.5l-2.87.84a.5.5 0 0 1-.62-.62l.84-2.87a2 2 0 0 1 .5-.86z"/>',
+  check: '<path d="M20 6 9 17l-5-5" pathLength="1"/>',
+  pencil: '<path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/>',
+  filed: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4" pathLength="1"/>',
+};
+const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+// A check that draws itself once: small, quiet confirmation that the action landed (feedback).
+const drawCheck = el => el && anim(el, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], 280, { easing: 'cubic-bezier(.3,0,.2,1)' });
+const $ = s => app.querySelector(s), $$ = s => [...app.querySelectorAll(s)];
+function rel(el) { const a = app.getBoundingClientRect(), r = el.getBoundingClientRect(); return { x: r.left - a.left, y: r.top - a.top, w: r.width, h: r.height }; }
+async function expand(el, ms = 400) {
+  el.hidden = false; const hh = el.scrollHeight; el.style.overflow = 'hidden';
+  await anim(el, [{ height: '0px', opacity: 0 }, { height: hh + 'px', opacity: 1 }], ms);
+  el.style.overflow = '';
+}
+// Scroll a container so an element is comfortably in view (instant: the travel is the motion, not the scroll).
+function reveal(box, el) {
+  const b = box.getBoundingClientRect(), r = el.getBoundingClientRect();
+  if (r.top < b.top + 30 || r.bottom > b.bottom - 30) box.scrollTop += r.top - b.top - b.height / 3;
+}
+
+/* ---------- script: the consult and the note ---------- */
+const transcript = [
+  ['p', '00:12', `<span class="frag" data-f="s1">I’ve had a headache for three days now. It presses on both sides.</span>`],
+  ['d', '00:31', `Any nausea, or trouble with bright light?`],
+  ['p', '00:35', `<span class="frag" data-f="s2">No, none of that.</span> <span class="frag" data-f="s3">It’s mostly at the end of the workday.</span>`],
+  ['d', '01:02', `Are you taking anything for it?`],
+  ['p', '01:05', `<span class="frag" data-f="s4">Paracetamol, two in the morning. It helps a little.</span>`],
+  ['d', '01:40', `Let me check your blood pressure. <span class="frag" data-f="o1">128 over 82</span>, that’s fine.`],
+  ['d', '02:10', `Follow my finger. And squeeze my hands. <span class="frag" data-f="o2">Good.</span>`],
+  ['d', '02:40', `<span class="frag" data-f="e1">Nothing worrying. I think it’s the stress at work.</span>`],
+  ['d', '03:05', `<span class="frag" data-f="p1">Take paracetamol up to three times a day, one gram.</span> <span class="frag" data-f="p2">And take regular breaks from the screen.</span>`],
+  ['d', '03:20', `<span class="frag" data-f="p3">If it isn’t better in two weeks, come back.</span>`],
+];
+const note = [
+  { k: 'S', name: 'Subjectief', lines: [
+    { f: 's1', t: 'Headache for 3 days, bilateral, pressing.' },
+    { f: 's2', t: 'No nausea, no photophobia.' },
+    { f: 's3', t: 'Worse at the end of the workday.' },
+    { f: 's4', t: 'Paracetamol 1 g in the morning, partial relief.' } ] },
+  { k: 'O', name: 'Objectief', lines: [
+    { f: 'o1', t: 'BP 128/82.' },
+    { f: 'o2', t: 'Neurological exam: no abnormalities.', inf: 'Based on “Good.” Which tests and what they showed was not said.' } ] },
+  { k: 'E', name: 'Evaluatie', lines: [
+    { f: 'e1', t: 'Tension-type headache (N02).', inf: 'Concluded from the symptoms. Not said as a diagnosis.' } ] },
+  { k: 'P', name: 'Plan', lines: [
+    { f: 'p1', t: 'Paracetamol 1 g, up to 3x daily.' },
+    { f: 'p2', t: 'Regular breaks from screen work.' },
+    { f: 'p3', t: 'Back in 2 weeks if no improvement.' } ] },
+];
+const allLines = note.flatMap(s => s.lines);
+
+/* ---------- build ---------- */
+function build() {
+  app.innerHTML = `
+    <div class="bar">
+      <div class="pt"><b>M. de Graaf</b><span>Female, <span class="num">42</span> · Consult <span class="num">09:40</span></span></div>
+      <div class="sp"></div>
+      <span class="state" id="state"><i></i><span id="stxt">Recording</span></span>
+      <button class="btn" id="end">End consult</button>
+      <span class="who">Dr. S. Bakker</span>
+    </div>
+    <aside class="journal">
+      <div class="sec">Record</div>
+      <div id="entries">
+        <div class="entry"><span class="d num">12 Nov</span><br>Knee pain<span class="c">L15</span></div>
+        <div class="entry"><span class="d num">3 Sep</span><br>Flu vaccination</div>
+        <div class="entry"><span class="d num">28 Mar</span><br>Repeat prescription</div>
+      </div>
+    </aside>
+    <section class="tr">
+      <div class="tr-h sec">Transcript</div>
+      <div class="tr-body" id="trb">
+        <div class="listen" id="listen"><div>${ic('mic', 'big')}<br>Listening<div class="clock num" id="clock">03:31</div>
+          <p>The transcript stays hidden during the consult, so your eyes stay on the patient.</p></div></div>
+      </div>
+    </section>
+    <section class="note">
+      <div class="tr-h sec note-h"><span>Note · AI draft</span><span class="how" id="how" hidden>Click a line to see where it was said</span></div>
+      <div class="note-body" id="nb"><div class="paper" id="paper">
+        ${note.map(s => `<div class="soep"><div class="k">${s.k}<small>${s.name}</small></div>
+          <div class="lines" data-k="${s.k}"><div class="empty"></div><div class="empty s"></div></div></div>`).join('')}
+      </div></div>
+      <div class="note-foot">
+        <span class="hint" id="hint">The note is written when the consult ends.</span>
+        <button class="btn" id="sign" disabled>${ic('pen')}Sign note</button>
+      </div>
+    </section>
+    <svg id="threads"></svg>`;
+
+  // Calm clock while listening: a number that counts, nothing that pulses.
+  let sec = 211;
+  timer = setInterval(() => { sec++; $('#clock').textContent = `${String(sec / 60 | 0).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; }, 1000);
+
+  const token = run;
+  $('#end').onclick = () => write(() => token === run);
+}
+
+/* ---------- geometry + eased scroll ---------- */
+const box = r => { const a = app.getBoundingClientRect(); return { x: r.left - a.left, y: r.top - a.top, w: r.width, h: r.height }; };
+// Eased scroll: panels glide to the next item instead of jumping (transition: you keep your place).
+function glide(panel, el) {
+  const b = panel.getBoundingClientRect(), r = el.getBoundingClientRect();
+  if (r.top >= b.top + 24 && r.bottom <= b.bottom - 24) return Promise.resolve();
+  const to = Math.max(0, Math.min(panel.scrollTop + r.top - b.top - b.height / 3, panel.scrollHeight - panel.clientHeight));
+  const from = panel.scrollTop, dur = D(360);
+  if (!dur) { panel.scrollTop = to; return Promise.resolve(); }
+  return new Promise(res => {
+    const t0 = performance.now();
+    const step = now => { const p = Math.min(1, (now - t0) / dur); panel.scrollTop = from + (to - from) * (1 - Math.pow(1 - p, 3)); p < 1 ? requestAnimationFrame(step) : res(); };
+    requestAnimationFrame(step);
+  });
+}
+
+/* ---------- linking: line <-> fragment ---------- */
+function clearLinks() {
+  $$('.frag.mark,.frag.basis').forEach(f => f.classList.remove('mark', 'basis'));
+  $$('.ln.on').forEach(l => l.classList.remove('on'));
+  $('#threads').innerHTML = '';
+}
+// Click a note line: the transcript glides to the moment it was said (orientation: where did the AI get this).
+async function showSource(line) {
+  clearLinks();
+  line.el.classList.add('on');
+  const f = $(`.frag[data-f="${line.f}"]`);
+  f.classList.add(line.inf ? 'basis' : 'mark');
+  await Promise.all([glide($('#trb'), f), glide($('#nb'), line.el)]);
+  if (link === 'thread') drawThread(f, line, { dashed: !!line.inf });
+}
+// Click a fragment: the note shows what was made of it (the same link, read the other way).
+function showLine(fragId) {
+  const line = allLines.find(l => l.f === fragId);
+  if (line && line.el && !line.el.classList.contains('pending')) showSource(line);
+}
+
+/* ---------- step 2: the note writes itself ---------- */
+async function write(ok) {
+  clearInterval(timer);
+  // The consult is over: End consult steps out of the bar instead of sitting there disabled.
+  const end = $('#end');
+  anim(end, [{ opacity: 1 }, { opacity: 0 }], 180, { easing: EXIT }).then(() => { end.hidden = true; });
+  setState('Writing note', true);
+  $('#hint').textContent = 'Writing the note from the consult…';
+
+  // Listening state gives way to the transcript (crossfade, the content swaps in place).
+  const trb = $('#trb');
+  await anim($('#listen'), [{ opacity: 1 }, { opacity: 0 }], 220, { easing: EXIT });
+  trb.innerHTML = transcript.map(([w, t, x]) =>
+    `<div class="msg ${w}"><div class="who"><span>${w === 'p' ? 'Patient' : 'Doctor'}</span><span class="num">${t}</span></div><div class="txt">${x}</div></div>`).join('');
+  $$('.frag').forEach(f => f.onclick = () => showLine(f.dataset.f));
+  const nb = $('#nb');
+
+  // Every line gets its place up front, as a quiet bar the length of its text. The note's shape is known
+  // before it is filled, so nothing shifts while words travel (transition, no layout jumps).
+  for (const sec of note) {
+    const lines = $(`.lines[data-k="${sec.k}"]`);
+    lines.innerHTML = '';
+    for (const line of sec.lines) {
+      line.el = h(`<div class="ln pending ${line.inf ? 'inf' : ''}"><span class="t">${line.t}</span>${line.inf
+        ? `<div class="inf-row"><span class="why">${line.inf}</span><button class="ok">${ic('check')}Accept</button><button class="ed">${ic('pencil')}<span>Edit</span></button></div>` : ''}</div>`);
+      line.el.onclick = e => {
+        if (line.el.classList.contains('pending') || e.target.closest('button') || line.el.querySelector('.t').contentEditable === 'true') return;
+        showSource(line);
+      };
+      // Keyboard: every line can be reached with Tab and opened with Enter.
+      line.el.tabIndex = 0;
+      line.el.onkeydown = e => { if (e.key === 'Enter' && e.target === line.el) line.el.click(); };
+      if (line.inf) {
+        line.el.querySelector('.ok').onclick = () => check(line, false);
+        line.el.querySelector('.ed').onclick = () => check(line, true);
+      }
+      lines.appendChild(line.el);
+    }
+  }
+  await Promise.all([anim(trb, [{ opacity: 0 }, { opacity: 1 }], 320), anim($('#paper'), [{ opacity: .3 }, { opacity: 1 }], 320)]);
+  await wait(250); if (!ok()) return;
+
+  for (const line of allLines) {
+    if (!ok()) return;
+    clearLinks();
+    if (line.inf) {
+      // Inferred: nobody said this, so nothing travels. It fades in slower, dashed and warm, and asks to be checked.
+      await glide(nb, line.el);
+      line.el.classList.remove('pending');
+      await anim(line.el, [{ opacity: 0 }, { opacity: 1 }], 640, { easing: 'ease-out' });
+      await wait(180);
+      continue;
+    }
+    // Heard: both panels settle on the pair first, then the words are marked, then they move. One thing at a time.
+    const frag = $(`.frag[data-f="${line.f}"]`);
+    await Promise.all([glide(trb, frag), glide(nb, line.el)]);
+    frag.classList.add('mark');
+    await wait(200); if (!ok()) return;
+    await (link === 'thread' ? threadIn(frag, line) : travel(frag, line));
+    frag.classList.remove('mark');   // lets go slowly (CSS), together with the landed line
+    await wait(60);
+  }
+  clearLinks();
+  setState('Draft ready', true);
+  $('#how').hidden = false;
+  anim($('#how'), [{ opacity: 0 }, { opacity: 1 }], 300);
+  updateSign(true);
+}
+
+// Travel: one shared element. The highlight lifts off the transcript, stretches to the shape of the note line
+// and lands exactly on it, while the clinical wording fades in on the way. One continuous move, no second beat.
+async function travel(frag, line) {
+  const t = line.el.querySelector('.t');
+  const a = box(frag.getClientRects()[0]), b = box(t.getBoundingClientRect());
+  const f = h(`<div class="morph"><div class="mbg"></div><div class="mtx">${line.t}</div></div>`);
+  // Laid out where it ends, then started from where the words are (FLIP).
+  Object.assign(f.style, { left: b.x + 'px', top: b.y + 'px', width: Math.ceil(b.w) + 1 + 'px' });
+  app.appendChild(f);
+  const ms = 540, ease = 'cubic-bezier(.45,0,.2,1)';   // ease-in-out: it starts and ends on screen
+  await Promise.all([
+    anim(f, [{ transform: `translate(${a.x - b.x}px,${a.y - b.y}px)` }, { transform: 'none' }], ms, { easing: ease }),
+    anim(f.querySelector('.mbg'), [{ transform: `scale(${a.w / b.w},${a.h / f.offsetHeight})` }, { transform: 'none' }], ms, { easing: ease }),
+    anim(f.querySelector('.mtx'), [{ opacity: 0 }, { opacity: 0, offset: .35 }, { opacity: 1 }], ms, { easing: 'linear' }),
+  ]);
+  line.el.classList.remove('pending');
+  line.el.classList.add('landed');    // same highlight as the traveller, so the hand-off can't be seen
+  f.remove();
+  await wait(120);
+  line.el.classList.remove('landed'); // then it fades out (CSS)
+}
+
+// Thread: nothing moves. A thin line draws from the words to their note line, the line appears, the thread lets go.
+// Reads like evidence being linked: calmer and more "document" than travel.
+async function threadIn(frag, line) {
+  await drawThread(frag, line, {});
+  line.el.classList.remove('pending');
+  line.el.classList.add('landed');
+  anim(line.el.querySelector('.t'), [{ opacity: 0 }, { opacity: 1 }], 260);
+  await wait(200);
+  line.el.classList.remove('landed');
+  const g = $('#threads').lastElementChild;
+  if (g) anim(g, [{ opacity: 1 }, { opacity: 0 }], 500, { easing: EXIT, fill: 'forwards' });
+}
+async function drawThread(frag, line, { dashed }) {
+  const svg = $('#threads');
+  const rs = frag.getClientRects(), end = box(rs[rs.length - 1]);
+  const lb = box(line.el.getBoundingClientRect());
+  const x1 = end.x + end.w + 3, y1 = end.y + end.h / 2, x2 = lb.x - 2, y2 = lb.y + 14;
+  const c = Math.max(40, (x2 - x1) * .45);
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  g.innerHTML = `<path d="M${x1},${y1} C${x1 + c},${y1} ${x2 - c},${y2} ${x2},${y2}" fill="none" stroke="#c49a3c" stroke-width="1.5"
+      stroke-linecap="round" pathLength="1" ${dashed ? 'stroke-dasharray="0.012 0.012"' : 'stroke-dasharray="1 1" stroke-dashoffset="1"'}/>
+    <circle cx="${x1}" cy="${y1}" r="2.5" fill="#c49a3c"/><circle cx="${x2}" cy="${y2}" r="2.5" fill="#c49a3c"/>`;
+  svg.appendChild(g);
+  const [path, c1, c2] = g.children;
+  if (dashed) return anim(g, [{ opacity: 0 }, { opacity: 1 }], 300);
+  // Start dot, then the line draws, then the end dot: the link is made in reading direction.
+  c1.style.opacity = 0; c2.style.opacity = 0;
+  await anim(c1, [{ opacity: 0 }, { opacity: 1 }], 120, { fill: 'forwards' });
+  await anim(path, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], 420, { fill: 'forwards' });
+  path.setAttribute('stroke-dashoffset', '0');
+  await anim(c2, [{ opacity: 0 }, { opacity: 1 }], 120, { fill: 'forwards' });
+}
+
+/* ---------- step 4: check inferred lines ---------- */
+function toCheck() { return allLines.filter(l => l.inf && !l.done).length; }
+function check(line, edit) {
+  const t = line.el.querySelector('.t');
+  if (edit && t.contentEditable !== 'true') {
+    t.contentEditable = 'true'; t.focus(); line.edited = true;
+    document.getSelection().selectAllChildren(t);
+    const ed = line.el.querySelector('.ed'); ed.innerHTML = `${ic('check')}<span>Save</span>`;
+    t.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); check(line, false); } };
+    return;
+  }
+  t.contentEditable = 'false';
+  line.done = true;
+  // Checked: the warm, dashed edge becomes a solid one. Same line, now yours.
+  const row = line.el.querySelector('.inf-row');
+  anim(row, [{ opacity: 1 }, { opacity: 0 }], 160, { easing: EXIT }).then(() => {
+    const chk = h(`<div class="chk">${ic('check')}${line.edited ? 'Edited and checked by you' : 'Checked by you'}</div>`);
+    row.replaceWith(chk);
+    drawCheck(chk.querySelector('path'));
+  });
+  line.el.classList.remove('inf', 'on');
+  line.el.classList.add('checked');
+  anim(line.el, [{ background: '#f6ead9' }, { background: 'rgba(246,234,217,0)' }], 600);
+  updateSign();
+}
+
+// Status text swaps in place with a short fade; the dot goes quiet once recording stops.
+function setState(text, off) {
+  const s = $('#state');
+  s.classList.toggle('off', !!off);
+  $('#stxt').textContent = text;
+  anim($('#stxt'), [{ opacity: 0 }, { opacity: 1 }], 200);
+}
+// Sign stays disabled until every marked line is checked. No counter in the button: the marked lines
+// themselves are the to-do list, the hint says it once in plain words.
+function updateSign(first) {
+  const n = toCheck(), btn = $('#sign'), hint = $('#hint');
+  if (first) btn.onclick = sign;
+  const text = n > 0 ? 'Check the marked lines before you sign.' : 'Ready to sign.';
+  if (hint.textContent !== text) {
+    hint.textContent = text;
+    anim(hint, [{ opacity: 0 }, { opacity: 1 }], 220);
+  }
+  if (btn.disabled && n === 0) {
+    btn.disabled = false;
+    // Becoming available is a colour change only: the button doesn't move or bounce.
+    anim(btn, [{ background: '#e7e5df', color: '#8b9296' }, { background: '#2c6b66', color: '#fff' }], 320);
+  }
+  btn.disabled = n > 0;
+}
+
+/* ---------- step 5: sign, the note goes into the record ---------- */
+async function sign() {
+  const btn = $('#sign'); btn.disabled = true;
+  await anim(btn, [{ transform: 'scale(1)' }, { transform: 'scale(.97)' }, { transform: 'scale(1)' }], 180);
+  clearLinks();
+  const entry = h(`<div class="entry" hidden><span class="d num">19 Dec</span><br>Tension-type headache<span class="c">N02</span></div>`);
+  $('#entries').prepend(entry);
+  await expand(entry, 300);
+  entry.style.visibility = 'hidden';
+  // The whole note shrinks into its new line in the record (transition: it didn't vanish, it was filed).
+  const paper = $('#paper'), a = rel(paper), b = rel(entry);
+  const s = b.w / a.w;
+  await anim(paper, [
+    { transform: 'none', opacity: 1 },
+    { transform: `translate(${b.x - a.x}px,${b.y - a.y}px) scale(${s})`, opacity: .15 }
+  ], 620, { fill: 'forwards' });
+  entry.style.visibility = '';
+  anim(entry, [{ background: '#dbeae6' }, { background: 'rgba(219,234,230,0)' }], 1400);
+  $('#nb').innerHTML = `<div class="signed"><div>${ic('filed', 'big')}<b>Signed and filed</b>Dr. S. Bakker, <span class="num">09:58</span>. It’s in the record on the left.</div></div>`;
+  $('#how').hidden = true;
+  anim($('#nb').firstChild, [{ opacity: 0 }, { opacity: 1 }], 300);
+  drawCheck($('.signed .ic path:last-child'));
+  drawCheck(btn.querySelector('path'));
+  setState('Signed', true);
+  $('#hint').textContent = '';
+  btn.innerHTML = `${ic('check')}Signed`;
+}
+
+/* ---------- shell ---------- */
+function start() {
+  run++; clearInterval(timer);
+  app.style.setProperty('--k', mode === 'static' ? 0 : 1 / speed);
+  app.classList.toggle('static', mode === 'static');
+  allLines.forEach(l => { l.done = false; l.edited = false; l.el = null; });
+  build();
+}
+document.getElementById('replay').onclick = start;
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
+  mode = b.dataset.mode;
+  document.querySelectorAll('[data-mode]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  start();
+});
+document.querySelectorAll('[data-link]').forEach(b => b.onclick = () => {
+  link = b.dataset.link;
+  document.querySelectorAll('[data-link]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  start();
+});
+document.querySelectorAll('[data-speed]').forEach(b => b.onclick = () => {
+  speed = +b.dataset.speed;
+  document.querySelectorAll('[data-speed]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  start();
+});
+start();
+</script>
+</body>
+</html>

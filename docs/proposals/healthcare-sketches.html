@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Healthcare study sketches</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--
+  Rough sketches to pick motion study 03 (healthcare + AI).
+  Deliberately unstyled: neutral clinical palette, system fonts, fictional patients.
+  Only the motion idea matters here. Compare Animated vs Static for each one.
+-->
+<style>
+  :root{
+    --bg:#e7e5e0; --paper:#fbfaf7; --ink:#1c2226; --mute:#6c7377; --line:#dedad3;
+    --accent:#2c6b66; --accent-soft:#dbeae6; --warm:#a86a26; --warm-soft:#f4e6d3;
+    --ease:cubic-bezier(.2,.7,.2,1); --exit:cubic-bezier(.4,0,1,1);
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,"Segoe UI",system-ui,sans-serif}
+  .num{font-family:Georgia,"Times New Roman",serif}
+  header{padding:28px 40px 0}
+  h1{font:600 24px/1.2 Georgia,serif;margin:0 0 4px}
+  .sub{color:var(--mute);margin:0;max-width:640px}
+  nav{display:flex;gap:6px;padding:18px 40px 14px;flex-wrap:wrap}
+  nav button,.ctrl button{font:inherit;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:7px 13px;border-radius:999px;cursor:pointer}
+  nav button[aria-pressed=true],.ctrl button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .ctrl{display:flex;gap:18px;align-items:center;padding:0 40px 18px;flex-wrap:wrap}
+  .ctrl .grp{display:flex;gap:4px;align-items:center}
+  .ctrl .lbl{color:var(--mute);font-size:13px;margin-right:4px}
+  .ctrl .replay{background:var(--accent);color:#fff;border-color:var(--accent)}
+  main{display:flex;gap:44px;padding:0 40px 48px;align-items:flex-start;flex-wrap:wrap}
+  .phone{width:360px;height:720px;border:10px solid #15191b;border-radius:38px;background:var(--paper);overflow:hidden;flex:none;box-shadow:0 20px 50px -20px rgba(0,0,0,.35)}
+  #scr{position:relative;width:100%;height:100%;display:flex;flex-direction:column;overflow:hidden}
+  .notes{max-width:440px;padding-top:6px}
+  .notes h2{font:600 20px/1.25 Georgia,serif;margin:0 0 10px}
+  .notes h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:18px 0 4px}
+  .notes p{margin:0}
+  .notes .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-right:4px}
+
+  /* phone content */
+  .top{padding:22px 20px 12px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:12px;color:var(--mute);letter-spacing:.02em}
+  .title{font:600 21px/1.2 Georgia,serif;margin-top:2px;display:flex;justify-content:space-between;align-items:baseline}
+  .scroll{flex:1;overflow:auto;padding:6px 16px 20px}
+  .sec{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);padding:16px 4px 6px}
+  .hint{font-size:12px;color:var(--mute);text-align:center;padding:8px}
+
+  /* 1 handover */
+  .aibar{margin:10px 16px 0;padding:8px 12px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-size:13px}
+  .pt{border-top:1px solid var(--line);padding:10px 4px 6px}
+  .pt:first-child{border-top:0}
+  .pt-h{display:flex;gap:8px;align-items:baseline;padding-bottom:4px}
+  .pt-h b{font-weight:600}
+  .pt-h span{color:var(--mute);font-size:13px}
+  .row{padding:6px 8px;border-radius:8px;cursor:pointer;border-left:3px solid transparent}
+  .row-m{display:flex;justify-content:space-between;gap:10px}
+  .row .val{text-align:right;white-space:nowrap}
+  .row .was{display:block;font-size:12px;color:var(--mute)}
+  .row.is-new{border-left-color:var(--accent)}
+  .row.is-new .lab::after{content:"new";font-size:11px;color:var(--accent);margin-left:6px}
+  .row .nw{color:var(--accent);font-weight:600}
+  .row .src{font-size:12.5px;color:var(--mute);padding-top:6px}
+  .resolved{font-size:12.5px;color:var(--mute);padding:4px 8px}
+  .strike{text-decoration:line-through;color:var(--mute)}
+
+  /* 2 medication ripple */
+  .edit{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+  .edit .editline{margin-top:4px}
+  .flag{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--warm-soft);font-size:13.5px}
+  .flag b{color:var(--warm)}
+  .slot{display:flex;gap:12px;padding:7px 4px;border-top:1px solid var(--line);align-items:flex-start}
+  .slot .time{width:44px;flex:none;color:var(--mute);padding-top:3px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;min-height:28px}
+  .chip{display:inline-block;padding:4px 10px;border-radius:8px;background:#eeece7;font-size:13px;white-space:nowrap}
+  .chip.lift{background:#fff;box-shadow:0 0 0 1.5px var(--accent),0 6px 14px -6px rgba(0,0,0,.3)}
+  .chip.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px var(--accent);color:var(--accent);border:0}
+  .chip.fresh{background:var(--accent-soft);color:var(--accent)}
+  .task{padding:8px 4px;border-top:1px solid var(--line);font-size:14px}
+  .task.ghost{color:var(--accent)}
+  .task.ghost::before{content:"+ ";}
+  .act{padding:16px 4px 4px}
+  .btn{width:100%;font:600 15px/1 inherit;padding:14px;border-radius:12px;border:0;background:var(--accent);color:#fff;cursor:pointer}
+  .btn:disabled{opacity:.35;cursor:default}
+  .banner{margin:10px 16px 0;padding:9px 12px;border-radius:10px;background:var(--warm-soft);font-size:13px;display:flex;gap:8px;align-items:center}
+  .banner i{width:8px;height:8px;border-radius:50%;background:var(--warm);flex:none}
+
+  /* 3 scribe */
+  .transcript{flex:none;height:290px;background:#f2f0eb;border-bottom:1px solid var(--line);padding:10px 14px}
+  .b{max-width:85%;padding:7px 11px;border-radius:12px;margin:6px 0;font-size:13.5px;background:#fff}
+  .b.dr{margin-left:auto;background:#e3e7e6}
+  .b small{display:block;font-size:11px;color:var(--mute)}
+  .frag{border-radius:4px;transition:background .3s}
+  .frag.mark{background:#f6dfa9}
+  .note{flex:1;overflow:auto;padding:0 18px 20px}
+  .line{padding:6px 0 6px 10px;border-left:2px solid var(--line);margin:6px 0;cursor:pointer;font-size:14.5px}
+  .line.inferred{border-left:2px dashed var(--warm)}
+  .line .itag{display:block;font-size:11.5px;color:var(--warm);margin-top:2px}
+  .flyfrag{background:#f6dfa9;border-radius:6px;padding:2px 6px;font-size:13.5px;white-space:normal}
+
+  /* 4 deterioration */
+  .prow{position:relative;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 18px;border-top:1px solid var(--line);background:var(--paper);cursor:pointer}
+  .prow .wbar{position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--line)}
+  .prow .bed{width:22px;color:var(--mute)}
+  .prow .pn{flex:1}
+  .prow .pn small{display:block;font-size:12px;color:var(--warm)}
+  .prow .score{font-size:20px;width:26px;text-align:right}
+  #watch .prow{border:0;border-radius:12px}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -10px 30px -10px rgba(0,0,0,.25);padding:18px 20px 26px;z-index:20}
+  .sheet .grab{width:36px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 14px}
+  .vit{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+  .pts{font-size:13px;padding:2px 8px;border-radius:999px;background:var(--warm-soft);color:var(--warm)}
+  .pts.zero{background:#eeece7;color:var(--mute)}
+  .sum{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+  .sum .total{width:56px;height:56px;border-radius:50%;border:2px solid var(--warm);display:grid;place-items:center;font-size:26px}
+  .scrim{position:absolute;inset:0;background:rgba(20,24,26,.25);z-index:19}
+</style>
+</head>
+<body>
+<header>
+  <h1>Healthcare study, four rough sketches</h1>
+  <p class="sub">Quick and ugly on purpose. Fictional patients, fake AI. Judge the motion idea, not the visuals. Flip each one to <b>Static</b> to see what you lose without motion.</p>
+</header>
+<nav id="tabs"></nav>
+<div class="ctrl">
+  <button class="replay" id="replay">Replay</button>
+  <div class="grp"><span class="lbl">Mode</span><button data-mode="animated" aria-pressed="true">Animated</button><button data-mode="static">Static</button></div>
+  <div class="grp"><span class="lbl">Speed</span><button data-speed="1" aria-pressed="true">1x</button><button data-speed="0.5">0.5x</button><button data-speed="0.25">0.25x</button></div>
+</div>
+<main>
+  <div class="phone"><div id="scr"></div></div>
+  <div class="notes" id="notes"></div>
+</main>
+
+<script>
+/* ---------- shared motion helpers ---------- */
+let mode = 'animated', speed = 1, run = 0;
+const scr = document.getElementById('scr');
+const EASE = 'cubic-bezier(.2,.7,.2,1)', EXIT = 'cubic-bezier(.4,0,1,1)';
+const D = ms => mode === 'static' ? 0 : ms / speed;
+const wait = ms => new Promise(r => setTimeout(r, D(ms)));
+function anim(el, kf, ms, o = {}) {
+  return el.animate(kf, { duration: D(ms), delay: D(o.delay || 0), easing: o.easing || EASE, fill: 'both' })
+    .finished.catch(() => {});
+}
+function rel(el) {
+  const s = scr.getBoundingClientRect(), r = el.getBoundingClientRect();
+  return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height };
+}
+// Height reveal: content makes room instead of popping in (transition).
+async function expand(el, ms = 420) {
+  el.hidden = false;
+  const h = el.scrollHeight;
+  el.style.overflow = 'hidden';
+  await anim(el, [{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }], ms);
+  el.getAnimations().forEach(a => a.cancel());
+  el.style.overflow = '';
+}
+async function collapse(el, ms = 360) {
+  const h = el.offsetHeight;
+  el.style.overflow = 'hidden';
+  await anim(el, [{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], ms, { easing: EXIT });
+  el.remove();
+}
+// A copy travels from one element to another (orientation: where did this go).
+async function fly(from, to, ms = 600, cls) {
+  const a = rel(from), b = rel(to);
+  const f = from.cloneNode(true);
+  if (cls) f.className = cls;
+  Object.assign(f.style, { position: 'absolute', left: a.x + 'px', top: a.y + 'px', width: a.w + 'px', margin: 0, zIndex: 50, pointerEvents: 'none' });
+  scr.appendChild(f);
+  await anim(f, [
+    { transform: 'translate(0,0)', opacity: 1 },
+    { transform: `translate(${b.x - a.x}px,${b.y - a.y}px)`, opacity: .9 }
+  ], ms);
+  f.remove();
+}
+const h = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+
+/* ---------- 1. Shift handover ---------- */
+function handover() {
+  const data = [
+    { bed: 'Bed 1', name: 'J. de Vries, 78', rows: [
+      { t: 'change', lab: 'Furosemide', old: '40 mg', nw: '80 mg', src: 'Dr. Bakker, 02:14. Dose up, more ankle swelling.' },
+      { t: 'new', lab: 'Fall at 03:30, no injury', src: 'S. Peters (night), 03:41. Found next to bed, obs normal, bed alarm now on.' },
+      { t: 'gone', lab: 'IV cannula', val: 'in place' },
+      { t: 'same', lab: 'Diet', val: 'Low salt' } ] },
+    { bed: 'Bed 2', name: 'A. Jansen, 81', rows: [
+      { t: 'change', lab: 'Pain score', old: '6', nw: '3', num: true, src: 'S. Peters (night), 04:00. Oxycodone at 23:30 worked.' },
+      { t: 'same', lab: 'Mobility', val: 'Walks with frame' } ] },
+    { bed: 'Bed 3', name: 'R. Haddou, 64', rows: [
+      { t: 'new', lab: 'Nil by mouth from 00:00', src: 'Dr. Lim, 21:50. Surgery booked 10:30.' },
+      { t: 'gone', lab: 'Fever', val: '38.6', num: true },
+      { t: 'same', lab: 'Allergy', val: 'Penicillin' } ] }
+  ];
+  scr.innerHTML = `<div class="top"><div class="eyebrow">Ward 4B, morning shift, 07:00</div><div class="title">Your patients</div></div>
+    <div class="aibar" hidden>Summary of the night, by the assistant. Tap any line to see where it came from.</div>
+    <div class="scroll" id="list"></div>`;
+  const list = scr.querySelector('#list');
+  const els = data.map(p => {
+    const pt = h(`<div class="pt"><div class="pt-h"><b>${p.bed}</b><span>${p.name}</span></div></div>`);
+    p.rows.forEach(r => {
+      const val = r.t === 'change'
+        ? `<span class="val"><span class="cur ${r.num ? 'num' : ''}">${r.old}</span></span>`
+        : r.val ? `<span class="val ${r.num ? 'num' : ''}">${r.val}</span>` : '';
+      r.el = h(`<div class="row"><div class="row-m"><span class="lab">${r.lab}</span>${val}</div>${r.src ? `<div class="src" hidden>${r.src}</div>` : ''}</div>`);
+      if (r.t === 'new') r.el.hidden = true;
+      // Tap: the summary line unfolds into its source (orientation: where did the AI get this).
+      r.el.onclick = () => { const s = r.el.querySelector('.src'); if (!s) return; s.hidden ? expand(s, 300) : (s.hidden = true); };
+      pt.appendChild(r.el);
+    });
+    p.foot = h(`<div class="resolved" hidden></div>`);
+    pt.appendChild(p.foot);
+    list.appendChild(pt);
+    return p;
+  });
+
+  return async ok => {
+    await wait(700); if (!ok()) return;
+    await expand(scr.querySelector('.aibar'), 380); if (!ok()) return;
+    for (const p of els) {                       // one patient at a time, so the eye can follow
+      for (const r of p.rows) {
+        if (r.t === 'change') {
+          // Old value steps aside, new value slides in: you see the change, not just the result.
+          const val = r.el.querySelector('.val'), cur = val.querySelector('.cur');
+          await anim(cur, [{ opacity: 1 }, { opacity: 0, transform: 'translateX(-6px)' }], 220, { easing: EXIT });
+          val.innerHTML = `<span class="nw ${r.num ? 'num' : ''}">${r.nw}</span><span class="was">was <span class="num">${r.old}</span></span>`;
+          anim(val, [{ opacity: 0, transform: 'translateX(10px)' }, { opacity: 1, transform: 'none' }], 420);
+          anim(r.el, [{ background: '#dbeae6' }, { background: 'transparent' }], 1600, { delay: 200 });
+          await wait(380);
+        } else if (r.t === 'new') {
+          r.el.classList.add('is-new');
+          await expand(r.el, 420);
+        } else if (r.t === 'gone') {
+          // Resolved items fold away into a quiet footnote instead of vanishing.
+          r.el.querySelector('.lab').classList.add('strike');
+          await wait(260);
+          await collapse(r.el, 340);
+          p.foot.textContent = `Resolved overnight: ${r.lab.toLowerCase()}`;
+          expand(p.foot, 300);
+        }
+        if (!ok()) return;
+      }
+      await wait(160);
+    }
+  };
+}
+
+/* ---------- 2. Medication change ripple ---------- */
+function medchange() {
+  scr.innerHTML = `<div class="top"><div class="eyebrow">Bed 2, A. Jansen, 81</div><div class="title">Medication</div></div>
+    <div class="banner" hidden><i></i><span>Changed 11:20. Evening shift has not seen this yet.</span></div>
+    <div class="scroll">
+      <div class="edit"><div class="eyebrow">Your change</div><div class="editline"><b>Furosemide 40 mg</b><br>once daily → twice daily</div></div>
+      <div class="flag" hidden><b>Assistant:</b> twice daily raises the risk of low potassium. I added a potassium check for tomorrow 06:00.</div>
+      <div class="sec">Today</div>
+      <div class="slot"><span class="time num">08:00</span><div class="chips"><span class="chip" id="furo">Furosemide 40 mg</span><span class="chip">Metoprolol 50 mg</span></div></div>
+      <div class="slot"><span class="time num">12:00</span><div class="chips"><span class="chip">Paracetamol 1 g</span></div></div>
+      <div class="slot"><span class="time num">14:00</span><div class="chips" id="s14"></div></div>
+      <div class="slot"><span class="time num">18:00</span><div class="chips"><span class="chip">Paracetamol 1 g</span><span class="chip">Metoprolol 50 mg</span></div></div>
+      <div class="sec">Tasks, next shifts</div>
+      <div class="task">Weigh patient, 07:00</div>
+      <div class="task ghost" id="ktask" hidden>Potassium check, 06:00</div>
+      <div class="act"><button class="btn" id="confirm" disabled>Confirm change</button></div>
+    </div>`;
+  const $ = s => scr.querySelector(s);
+  let ghost;
+
+  $('#confirm').onclick = async () => {
+    const btn = $('#confirm'); btn.disabled = true;
+    // Press: instant physical feedback.
+    await anim(btn, [{ transform: 'scale(1)' }, { transform: 'scale(.97)' }, { transform: 'scale(1)' }], 200);
+    // Ghosts become real: the preview you saw is exactly what got saved.
+    ghost.classList.replace('ghost', 'fresh'); $('#ktask').classList.remove('ghost');
+    anim(ghost, [{ opacity: .6 }, { opacity: 1 }], 400);
+    $('#furo').classList.remove('lift');
+    anim($('#furo'), [{ transform: 'translateY(-3px)' }, { transform: 'none' }], 400);
+    btn.textContent = 'Saved';
+    await wait(300);
+    // Stays visible until the next shift has seen it (the change does not quietly disappear).
+    await expand($('.banner'), 420);
+  };
+
+  return async ok => {
+    await wait(900); if (!ok()) return;
+    // Preview: what this one field touches lifts out of the day.
+    $('#furo').classList.add('lift');
+    await anim($('#furo'), [{ transform: 'none' }, { transform: 'translateY(-3px)' }], 300); if (!ok()) return;
+    ghost = h(`<span class="chip ghost">Furosemide 40 mg</span>`);
+    ghost.style.opacity = 0; $('#s14').appendChild(ghost);
+    await fly($('.editline b'), ghost, 620); if (!ok()) return;
+    ghost.style.opacity = '';
+    anim(ghost, [{ transform: 'scale(.9)' }, { transform: 'none' }], 260);
+    await wait(500); if (!ok()) return;
+    await expand($('.flag'), 420); if (!ok()) return;
+    await wait(300);
+    await expand($('#ktask'), 360); if (!ok()) return;
+    $('#confirm').disabled = false;
+    anim($('#confirm'), [{ opacity: .35 }, { opacity: 1 }], 300);
+  };
+}
+
+/* ---------- 3. AI scribe with traceable claims ---------- */
+function scribe() {
+  const lines = [
+    { text: 'Headache for 3 days, both sides, pressing.', f: 1 },
+    { text: 'No nausea, no sensitivity to light.', f: 2 },
+    { text: 'Worse at the end of the workday.', f: 3 },
+    { text: 'Paracetamol 1 g in the morning, partial relief.', f: 4 },
+    { text: 'Likely tension-type headache.', inferred: true }
+  ];
+  scr.innerHTML = `<div class="top"><div class="eyebrow">GP consult, 09:40, recorded</div><div class="title">Draft note</div></div>
+    <div class="transcript scroll" id="tr">
+      <div class="b"><small>Patient</small>It's been <span class="frag" data-f="1">three days now, a pressing feeling on both sides</span>.</div>
+      <div class="b dr"><small>Doctor</small>Any nausea, or trouble with bright light?</div>
+      <div class="b"><small>Patient</small><span class="frag" data-f="2">No, none of that.</span> It's <span class="frag" data-f="3">mostly at the end of the workday</span>.</div>
+      <div class="b dr"><small>Doctor</small>Are you taking anything for it?</div>
+      <div class="b"><small>Patient</small><span class="frag" data-f="4">Paracetamol, two in the morning. Helps a little.</span></div>
+    </div>
+    <div class="note"><div class="sec">AI draft, not signed</div><div id="lines"></div><div class="hint" id="hint" hidden>Tap a line to see where it was said</div></div>`;
+  const tr = scr.querySelector('#tr'), box = scr.querySelector('#lines');
+  const frag = n => scr.querySelector(`.frag[data-f="${n}"]`);
+  const clearMarks = () => scr.querySelectorAll('.frag.mark').forEach(m => m.classList.remove('mark'));
+  const scrollTo = el => { tr.scrollTop = el.offsetTop - tr.offsetTop - 40; };
+
+  lines.forEach(l => {
+    l.el = h(`<div class="line ${l.inferred ? 'inferred' : ''}" hidden><span class="t">${l.text}</span>${l.inferred ? '<span class="itag">Inferred, not said in the consult. Check before signing.</span>' : ''}</div>`);
+    // Tap: jump back to the moment it was said (orientation, trust).
+    l.el.onclick = () => {
+      clearMarks();
+      if (l.inferred) { anim(l.el.querySelector('.itag'), [{ opacity: .3 }, { opacity: 1 }], 400); return; }
+      const f = frag(l.f); scrollTo(f); f.classList.add('mark');
+    };
+    box.appendChild(l.el);
+  });
+
+  return async ok => {
+    await wait(700);
+    for (const l of lines) {
+      if (!ok()) return;
+      if (l.inferred) {
+        // No travel: nothing was said. It arrives slower and dashed, so it reads as different.
+        clearMarks();
+        await expand(l.el, 600);
+        continue;
+      }
+      const f = frag(l.f);
+      scrollTo(f); clearMarks(); f.classList.add('mark');
+      await wait(380); if (!ok()) return;
+      l.el.style.visibility = 'hidden';
+      await expand(l.el, 260);
+      // The heard fragment travels into the note and becomes the clinical line.
+      await fly(f, l.el.querySelector('.t'), 560, 'flyfrag'); if (!ok()) return;
+      l.el.style.visibility = '';
+      anim(l.el.querySelector('.t'), [{ opacity: 0 }, { opacity: 1 }], 260);
+      await wait(260);
+    }
+    clearMarks();
+    expand(scr.querySelector('#hint'), 300);
+  };
+}
+
+/* ---------- 4. Calm deterioration warning ---------- */
+function deterioration() {
+  const pts = [
+    { b: 1, n: 'J. de Vries, 78', s: 1 }, { b: 2, n: 'A. Jansen, 81', s: 0 }, { b: 3, n: 'R. Haddou, 64', s: 1 },
+    { b: 4, n: 'M. Visser, 70', s: 1, watch: true }, { b: 5, n: 'L. Bos, 59', s: 0 }, { b: 6, n: 'T. Mulder, 85', s: 2 }
+  ];
+  scr.innerHTML = `<div class="top"><div class="eyebrow">Ward 4B, night</div><div class="title">Overview <span class="num" id="clock">02:00</span></div></div>
+    <div class="scroll"><div class="sec" id="wh" hidden>Worth a look</div><div id="watch"></div><div class="sec">All patients</div><div id="ward"></div></div>`;
+  const ward = scr.querySelector('#ward');
+  pts.forEach(p => {
+    p.el = h(`<div class="prow"><span class="wbar"></span><span class="bed num">${p.b}</span><span class="pn">${p.n}</span><span class="score num">${p.s}</span></div>`);
+    ward.appendChild(p.el);
+  });
+  const v = pts[3];
+  v.el.onclick = () => openSheet(v.el);
+
+  // Weight grows with the score: a soft, graded signal instead of a binary alarm.
+  async function setScore(p, s, step) {
+    const sc = p.el.querySelector('.score'), bar = p.el.querySelector('.wbar');
+    await anim(sc, [{ opacity: 1 }, { opacity: 0 }], 160, { easing: EXIT });
+    sc.textContent = s;
+    anim(sc, [{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], 300);
+    const w = 3 + step * 2.5;
+    const bg = ['#dedad3', '#d8b98e', '#c99556', '#b97c39', '#a86a26'][step];
+    anim(bar, [{}, { width: w + 'px', background: bg }], 700);
+    anim(p.el, [{}, { background: `rgba(244,230,211,${step * 0.22})` }], 900);
+  }
+
+  async function openSheet(from) {
+    if (scr.querySelector('.sheet')) return;
+    const scrim = h(`<div class="scrim"></div>`), sheet = h(`<div class="sheet"><div class="grab"></div>
+      <div class="sum"><div class="total num">0</div><div><b>M. Visser, bed 4</b><br><span class="eyebrow">Early warning score, 06:00</span></div></div>
+      ${[['Breathing', '24 /min', 2], ['Oxygen', '93 %', 1], ['Heart rate', '108 /min', 1], ['Temperature', '38.4 °C', 1], ['Blood pressure', '128/80', 0]]
+        .map(([k, val, n]) => `<div class="vit"><span>${k} <span class="num">${val.split(' ')[0]}</span> <span class="eyebrow">${val.split(' ')[1] || ''}</span></span><span class="pts num ${n ? '' : 'zero'}" data-n="${n}">+${n}</span></div>`).join('')}
+      <div class="hint">Up from 1 at 02:00. Breathing is the biggest part.</div></div>`);
+    scrim.onclick = async () => { await anim(sheet, [{ transform: 'none' }, { transform: 'translateY(100%)' }], 260, { easing: EXIT }); sheet.remove(); scrim.remove(); };
+    scr.append(scrim, sheet);
+    anim(scrim, [{ opacity: 0 }, { opacity: 1 }], 300);
+    await anim(sheet, [{ transform: 'translateY(100%)' }, { transform: 'none' }], 460);
+    // The total builds up from the vitals that cause it: you see why, not just that.
+    const total = sheet.querySelector('.total'); let sum = 0;
+    for (const p of sheet.querySelectorAll('.pts')) {
+      const n = +p.dataset.n; if (!n) continue;
+      await fly(p, total, 420);
+      sum += n; total.textContent = sum;
+      anim(total, [{ transform: 'scale(1.08)' }, { transform: 'none' }], 240);
+    }
+  }
+
+  return async ok => {
+    const clock = scr.querySelector('#clock');
+    const steps = [2, 3, 4, 5];
+    for (let i = 0; i < steps.length; i++) {
+      await wait(1100); if (!ok()) return;
+      clock.textContent = `0${3 + i}:00`;
+      anim(clock, [{ opacity: .3 }, { opacity: 1 }], 300);
+      setScore(v, steps[i], i + 1);
+    }
+    await wait(900); if (!ok()) return;
+    // Crossing the threshold: the row moves up into its own section (FLIP), it does not flash.
+    const first = rel(v.el);
+    await expand(scr.querySelector('#wh'), 260);
+    scr.querySelector('#watch').appendChild(v.el);
+    v.el.querySelector('.pn').appendChild(h(`<small>Rising for 4 hours. Tap to see why.</small>`));
+    const last = rel(v.el);
+    await anim(v.el, [{ transform: `translateY(${first.y - last.y}px)` }, { transform: 'none' }], 620);
+  };
+}
+
+/* ---------- page shell ---------- */
+const sketches = [
+  { id: 'handover', name: '1. Shift handover', fn: handover,
+    notes: `<h2>Shift handover, "what changed"</h2><span class="tag">Orientation</span><span class="tag">Transition</span>
+      <h3>Problem</h3><p>A nurse starts the shift. A flat AI summary isn't trusted, so they re-read the whole chart anyway.</p>
+      <h3>Watch for</h3><p>Old values stepping aside for new ones, new events making room, resolved things folding away. Tap a line to unfold its source.</p>
+      <h3>Potential</h3><p>Strongest AI + patient-management story. Grows the brain dump idea (traceable AI) into a clinical setting without repeating it.</p>` },
+  { id: 'med', name: '2. Medication ripple', fn: medchange,
+    notes: `<h2>Medication change ripple</h2><span class="tag">Feedback</span><span class="tag">Orientation</span>
+      <h3>Problem</h3><p>A change looks like one field, but it moves doses, adds checks and lands on the next shift. Nobody sees that ripple.</p>
+      <h3>Watch for</h3><p>The affected dose lifting, the new dose travelling to its slot, the assistant adding a task. Then press Confirm: the preview becomes real and a marker stays.</p>
+      <h3>Potential</h3><p>Closest sibling of study 02 (consequences before a deliberate confirm, state that persists). Safe, maybe too similar.</p>` },
+  { id: 'scribe', name: '3. AI scribe', fn: scribe,
+    notes: `<h2>AI scribe, traceable claims</h2><span class="tag">Orientation</span><span class="tag">Feedback</span>
+      <h3>Problem</h3><p>The doctor signs the note, but can't see where each sentence came from. They either re-check everything or trust blindly.</p>
+      <h3>Watch for</h3><p>What was heard travelling into the note. The inferred line arriving without travel, slower and dashed. Tap a line afterwards.</p>
+      <h3>Potential</h3><p>Hottest topic in health AI. Overlaps with the brain dump concept: works as a lab thread (low vs high stakes), less variety.</p>` },
+  { id: 'det', name: '4. Calm warning', fn: deterioration,
+    notes: `<h2>Calm deterioration warning</h2><span class="tag">Feedback</span><span class="tag">Narrative</span>
+      <h3>Problem</h3><p>Alarm fatigue. Everything beeps, so nobody reacts, and a sudden red flag doesn't say why.</p>
+      <h3>Watch for</h3><p>Night time-lapse: one row slowly gaining weight, then moving up into "worth a look". Tap it: the score builds up from its causes.</p>
+      <h3>Potential</h3><p>Nice contrast with the fire alarm study. Hardest to get right without feeling alarming; the "why" sheet is the interesting part.</p>` }
+];
+let current = sketches[0];
+const tabs = document.getElementById('tabs');
+sketches.forEach(s => {
+  const b = h(`<button>${s.name}</button>`);
+  b.onclick = () => { current = s; start(); };
+  s.btn = b; tabs.appendChild(b);
+});
+function start() {
+  const token = ++run;
+  scr.getAnimations({ subtree: true }).forEach(a => a.cancel());
+  sketches.forEach(s => s.btn.setAttribute('aria-pressed', s === current));
+  document.getElementById('notes').innerHTML = current.notes;
+  const play = current.fn();
+  play(() => token === run);
+}
+document.getElementById('replay').onclick = start;
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
+  mode = b.dataset.mode;
+  document.querySelectorAll('[data-mode]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  start();
+});
+document.querySelectorAll('[data-speed]').forEach(b => b.onclick = () => {
+  speed = +b.dataset.speed;
+  document.querySelectorAll('[data-speed]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  start();
+});
+start();
+</script>
+</body>
+</html>

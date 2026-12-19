@@ -1,0 +1,112 @@
+/* Motion study 03: AI scribe prototype. Clinic theme tokens (src/tokens/clinic.css).
+   --k (set by the engine) scales CSS transitions with the speed control: 0 in static, short in reduced. */
+
+/* The desktop is wider than the lab's column: it breaks out to the viewport, up to 1180px, centred. */
+.sc-stage { --w: min(1180px, calc(100vw - 48px)); width: var(--w); margin: 32px 0 0 calc((100% - var(--w)) / 2); position: relative; }
+.sc { position: relative; transform-origin: 0 0; overflow: hidden; display: grid; grid-template-columns: 210px 370px 1fr; grid-template-rows: auto 1fr;
+  background: var(--k-paper); color: var(--k-ink); border-radius: 14px; font: 14.5px/1.45 var(--k-sans);
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .3), 0 0 0 1px rgba(0, 0, 0, .06); }
+.sc .n { font-family: var(--k-serif); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.sc button { font: inherit; cursor: pointer; }
+.sc [hidden] { display: none !important; }
+
+/* icons: one set, one size, inherit the text colour */
+.sc-ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.sc-ic path[pathLength] { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.sc-ic.sc-big { width: 22px; height: 22px; stroke-width: 1.5; color: var(--k-mute); margin-bottom: 6px; }
+
+/* bar */
+.sc-bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; padding: 14px 20px; border-bottom: 1px solid var(--k-line); background: #fff; }
+.sc-pt b { font-size: 16px; }
+.sc-pt > span { color: var(--k-mute); margin-left: 8px; font-size: 13px; }
+.sc-sp { flex: 1; }
+.sc-who { font-size: 13px; color: var(--k-mute); padding-left: 18px; border-left: 1px solid var(--k-line); }
+.sc-state { font-size: 13px; color: var(--k-mute); display: flex; align-items: center; gap: 7px; }
+.sc-state i { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--k-accent); }
+.sc-state.sc-off i { background: var(--k-line); }
+/* Live: a faint ring breathes out of the dot every 2.4s, so you can tell it's on at a glance.
+   The dot never blinks. Off when recording stops, without full motion, and with prefers-reduced-motion. */
+.sc-state:not(.sc-off) i::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--k-accent); animation: sc-breathe 2.4s cubic-bezier(.2, .7, .2, 1) infinite; }
+@keyframes sc-breathe { 0% { transform: scale(1); opacity: .35; } 70%, 100% { transform: scale(2.6); opacity: 0; } }
+.sc-still .sc-state i::after { animation: none; opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .sc-state i::after { animation: none; opacity: 0; } }
+
+/* buttons: very quiet. Hover shifts the fill one step, press sinks 3%. Colour and scale only. */
+.sc-btn { display: inline-flex; align-items: center; gap: 7px; border: 0; border-radius: 10px; padding: 10px 16px; font-weight: 600 !important; background: var(--k-accent); color: #fff;
+  transition: transform 140ms ease-out, background-color 180ms ease-out, color 180ms ease-out; }
+.sc-btn:hover:not(:disabled) { background: var(--k-accent-hi); }
+.sc-btn:active:not(:disabled) { transform: scale(.97); }
+/* Disabled reads as "not yet", not as broken: a quiet solid fill with legible text. */
+.sc-btn:disabled { background: #e7e5df; color: #8b9296; cursor: default !important; }
+
+/* record */
+.sc-journal { background: var(--k-panel); border-right: 1px solid var(--k-line); padding: 14px 12px; overflow: auto; }
+.sc-sec { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--k-mute); padding: 6px 6px 8px; }
+.sc-entry { padding: 9px 8px; border-radius: 8px; font-size: 13px; overflow: hidden; }
+.sc-d, .sc-c { color: var(--k-mute); font-size: 12px; }
+.sc-c { margin-left: 4px; }
+
+/* transcript */
+.sc-tr { border-right: 1px solid var(--k-line); display: flex; flex-direction: column; min-height: 0; }
+.sc-head { padding: 14px 18px 6px; }
+.sc-tr-body { flex: 1; overflow: auto; padding: 4px 18px 24px; }
+.sc-listen { height: 100%; display: grid; place-items: center; text-align: center; color: var(--k-mute); padding: 30px; }
+.sc-clock { font-size: 34px; color: var(--k-ink); margin: 6px 0 2px; }
+.sc-listen p { max-width: 240px; margin: 10px auto 0; font-size: 13px; }
+.sc-msg { margin: 10px 0; font-size: 13.5px; }
+.sc-meta { font-size: 11.5px; color: var(--k-mute); display: flex; gap: 6px; }
+.sc-txt { display: inline-block; max-width: 100%; padding: 7px 11px; border-radius: 12px; background: #fff; border: 1px solid var(--k-line); }
+.sc-from-d .sc-txt { background: #e8ecea; border-color: #e8ecea; }
+/* Highlight eases in quickly and lets go slowly. */
+.sc-frag { border-radius: 4px; cursor: pointer; transition: background calc(.6s * var(--k, 1)) ease-out; }
+.sc-frag.is-said { background: var(--k-said); transition-duration: calc(.16s * var(--k, 1)); }
+.sc-frag.is-basis { text-decoration: underline dashed var(--k-warm); text-underline-offset: 3px; }
+
+/* note */
+.sc-note { display: flex; flex-direction: column; min-height: 0; }
+.sc-note-h { display: flex; justify-content: space-between; padding-right: 28px; }
+.sc-how { text-transform: none; letter-spacing: 0; font-size: 12px; }
+.sc-note-body { flex: 1; overflow: auto; padding: 8px 28px 20px; }
+.sc-tr-body, .sc-note-body, .sc-journal { scrollbar-width: thin; scrollbar-color: #d6d2ca transparent; }
+.sc-paper { transform-origin: 0 0; }
+.sc-soep { display: grid; grid-template-columns: 84px 1fr; gap: 4px 10px; padding: 10px 0; border-top: 1px solid var(--k-line); }
+.sc-soep:first-child { border-top: 0; }
+.sc-k { font: 600 18px/1.4 var(--k-serif); color: var(--k-mute); }
+.sc-k small { display: block; font: 11px/1.2 var(--k-sans); letter-spacing: .04em; }
+.sc-lines { min-height: 28px; }
+.sc-empty { height: 10px; width: 70%; margin: 9px 0; border-radius: 5px; background: #eeece7; }
+.sc-empty.sc-s { width: 45%; }
+.sc-ln { padding: 4px 10px; margin: 2px 0; border-left: 2px solid var(--k-line); border-radius: 0 6px 6px 0; cursor: pointer; }
+.sc-ln:not(.is-pending):not(.is-inf):hover { background: #f1efe9; }
+.sc-ln.is-on { background: var(--k-said) !important; }
+.sc-ln.is-inf { border-left: 2px dashed var(--k-warm); background: var(--k-warm-soft); }
+.sc-ln.is-inf.is-on { background: #f1dcbd !important; }
+.sc-ln.is-checked { border-left: 2px solid var(--k-accent); }
+.sc-t { border-radius: 3px; transition: background calc(.7s * var(--k, 1)) ease-out; }
+.sc-t[contenteditable='true'] { outline: 1.5px solid var(--k-accent); outline-offset: 3px; background: #fff; }
+.sc-ln.is-landed .sc-t { background: var(--k-said); transition: none; }
+/* Reserved lines: the note's shape is there from the start, so nothing pushes anything down. */
+.sc-ln.is-pending { border-left-color: transparent; background: transparent; cursor: default; }
+.sc-ln.is-pending .sc-t { color: transparent; background: #eeece7; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.sc-ln.is-pending .sc-inf-row { visibility: hidden; }
+.sc-inf-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 5px; font-size: 12px; color: var(--k-warm); }
+.sc-why { flex-basis: 100%; }
+.sc-inf-row button { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--k-line); background: #fff; border-radius: 7px; padding: 3px 10px; font-size: 12.5px; color: var(--k-ink);
+  transition: transform 140ms ease-out, background-color 160ms ease-out, border-color 160ms ease-out; }
+.sc-inf-row button:hover { background: #f7f5f0; border-color: #cfcac1; }
+.sc-inf-row .sc-ok { border-color: var(--k-accent); color: var(--k-accent); }
+.sc-inf-row .sc-ok:hover { background: #eef5f3; border-color: var(--k-accent); }
+.sc-inf-row button:active { transform: scale(.96); }
+.sc-inf-row .sc-ic, .sc-chk .sc-ic { width: 13px; height: 13px; stroke-width: 2; }
+.sc-chk { display: flex; align-items: center; gap: 5px; margin-top: 3px; font-size: 12px; color: var(--k-accent); }
+.sc-foot { display: flex; align-items: center; gap: 14px; padding: 14px 28px; border-top: 1px solid var(--k-line); background: #fff; }
+.sc-hint { flex: 1; color: var(--k-mute); font-size: 13px; }
+.sc-signed { height: 100%; display: grid; place-items: center; text-align: center; color: var(--k-mute); }
+.sc-signed b { display: block; margin-bottom: 4px; color: var(--k-ink); font: 600 20px/1.3 var(--k-serif); }
+.sc-signed .sc-ic.sc-big { color: var(--k-accent); margin-bottom: 8px; }
+
+/* travel: one element that is the highlight and becomes the line */
+.sc-morph { position: absolute; z-index: 50; pointer-events: none; }
+.sc-mbg { position: absolute; inset: 0 -2px; background: var(--k-said); border-radius: 3px; transform-origin: 0 0; }
+.sc-mtx { position: relative; }
+.sc :focus-visible { outline: 2px solid var(--k-accent); outline-offset: 2px; border-radius: 4px; }

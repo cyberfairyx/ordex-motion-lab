@@ -172,6 +172,17 @@ Source of truth for decisions and the reasoning behind them. Feeds the portfolio
 - **Alternatives**: rewrite the lab page in place (loses the recording and comparison tools); keep all three modes (too much lab for a first impression).
 - **Copy pass (same day)**: Zef found the first version hard to read and too long. Rewritten in plain words and short sentences, about 40% shorter. Nothing a hiring manager needs was cut: problem, role, why motion, 4 decisions (one still names a rejected alternative), ADHD and reduced motion, process, what to test next. Merged "Designed for ADHD" and "Calm for everyone" into one list; merged "Version 2" and "Craft" into one process step; dropped the persona paragraph down to one sentence. "Scripted" became "faked", "agency" became "control".
 
+## 2026-12-19: Free time as an empty slot
+
+- **Problem (Zef)**: "Free until 21:30" was only text, and it repeated what the timeline already says (the next row starts at 21:30). The point is that there is open time between tasks, and a line of small text is not scanned quickly enough to notice that.
+- **What**: three cues that are seen, not read:
+  - **Space**: the gap takes real height (44px instead of 30), so the list visibly opens up there.
+  - **The timeline breaks into dots** through the gap: solid where something is planned, dotted where nothing is.
+  - **An empty slot**: a dashed rounded outline in the text column, the shape of a row with nothing in it. The label says how long, "1 h 40 min free", not until when (the next time already says that).
+- **Why**: for time blindness, empty time has to be visible before it is read. A dashed outline is a common "room for something" sign, and it's the one place a corner means something here: an open slot.
+- **Alternatives considered**: height proportional to the duration (true to time, but 1 h 40 would push Later off the screen); a filled tinted band (reads as a card or an event, not as nothing); only the dotted line (too subtle on its own).
+- **Fit**: Gym still sits above the nav once the toast hides. Only gaps of an hour or more get a slot, as before.
+
 ## 2026-12-19: The lab holds more than Ordex
 
 - **What**: renamed to "Motion Lab". The index groups work by project: Ordex (own concept) and a fire alarm maintenance field app (client work). More projects can be added as new sections.
@@ -204,3 +215,66 @@ Source of truth for decisions and the reasoning behind them. Feeds the portfolio
 - **Feels like a real app**: back link to "Sites", a three-tab bar (Building, Events, Job), a home indicator, and the content scrolls between status bar and tab bar. Only Building is built; the other tabs are plain labels, not buttons, so nothing looks clickable and does nothing.
   - **Why a tab bar here but not in Ordex**: Ordex avoids generic app anatomy on purpose (its look is the sky). A field tool is the opposite: engineers expect a plain, familiar frame, and the motion study reads as part of a real product.
 - **Shorter case study**: merged "Why motion" into the problem, four decisions instead of eight, research as three bullets, field constraints as three bullets, three test questions. Kept what a recruiter scans for: problem, role, decisions with reasons, research, constraints, next steps.
+
+## 2026-12-19: Motion study 03 direction, an AI scribe with traceable claims
+
+- **What**: the third study is a clinical AI scribe. It listens to a consult and drafts the note; motion shows where every line of the note came from. Picked from four rough sketches in `docs/proposals/healthcare-sketches.html` (shift handover, medication change ripple, AI scribe, calm deterioration warning).
+- **Problem**: the clinician signs the note and is responsible for it, but can't see which sentence came from what was said and which one the AI concluded on its own. So they either re-check everything (the time saving is gone) or trust it blindly (risk).
+- **Why this one**: Zef found it the most interesting. It's the most current health AI product type, the motion has a clear job (provenance), and the "travel" moment reads at a glance in a demo.
+- **Relation to the rest of the lab**: same principle as Ordex experiment 1 (motion makes AI decisions traceable), at much higher stakes. Framed as a thread through the lab: low stakes (your evening) vs high stakes (a medical record). Study 02 brings the "deliberate confirm" side.
+- **Alternatives considered**: shift handover (most depth, but needs a closer look to appreciate), medication ripple (too close to study 02), calm warning (hardest to get right without feeling alarming). Kept as sketches; the handover "what changed" pattern could come back inside the scribe later.
+- **Status**: own concept, not client work. Patients, clinicians and the AI are fictional and scripted.
+- **First calls (Zef, 2026-12-19)**:
+  - **Desktop, not phone**: a GP reviews and signs the note at their desk, next to the patient record. Transcript and note sit side by side, so the travel has room. Adds variety next to two phone studies.
+  - **Travel happens once, after the consult**: during the consult the doctor's eyes stay on the patient; the screen stays quiet. Ending the consult writes the note in one short sequence. Rejected: live (pulls attention to the screen, the opposite of what a scribe is for) and on demand only (first impression is a flat note again).
+  - **SOEP structure**: the Dutch GP note format (Subjectief, Objectief, Evaluatie, Plan). Lines travel into their section, so the motion also shows how the AI sorted what was said.
+  - **Inferred lines must be checked before signing**: they look different (no travel, dashed edge) and the Sign button counts down what is left to check. Friction matches the risk, same principle as the hold in study 02. Rejected: marked only (relies on noticing), suggestions in a side panel (safest, but less automatic).
+
+## 2026-12-19: Motion study 03, first flow sketch
+
+- **What**: rough desktop sketch of the whole flow, `docs/proposals/scribe-sketch.html`. Neutral styling, fictional GP consult (headache), scripted AI. Three columns: patient record, transcript, SOEP note.
+- **Flow**: consult (transcript hidden, only a calm counting clock) → End consult → the note writes itself: each heard fragment lights up in the transcript and travels into its SOEP line → two inferred lines arrive without travel, slower, dashed and warm → check: click a line to jump to its source, click a fragment to see its line, Accept or Edit the inferred ones while the Sign button counts down "2 to check" → Sign: the note shrinks into a new entry in the record.
+- **Inferred examples chosen on purpose**: "Neurological exam: no abnormalities" made from the doctor saying only "Good." (a classic way scribes overstate an exam), and the diagnosis with its ICPC code (N02), concluded but never said. Inferred lines show what they are based on with a dashed underline in the transcript, not a highlight, so "based on" never looks like "said".
+- **Known rough edges**: the writing sequence takes about 14s for 10 lines, too long for a demo; probably overlap the flights or group per section. Clinical wording not checked.
+
+## 2026-12-19: Motion study 03, travel rebuilt (it felt wonky)
+
+- **Why it felt off** (Zef: "could be more professional"): four things stacked up. The traveller was a different object (a yellow pill with a shadow, carrying the spoken words) that landed on a line with other words. It moved, stopped, then faded in a second beat. Every note line pushed the content down right before its flight, and both panels jumped when they scrolled. The highlight snapped on.
+- **Fix, applied to the sketch**:
+  - **One shared element (FLIP)**: the highlight itself lifts off the transcript, reshapes to the note line and lands exactly on it. The clinical wording fades in during the move. On landing the real line shows the same highlight, which then fades with the source highlight. One continuous 540ms ease-in-out, no second beat, no shadow.
+  - **Reserved layout**: at End consult every line gets its place as a quiet bar the length of its text. Nothing shifts while words travel.
+  - **One thing at a time**: both panels glide (eased, 360ms) to the pair first, then the words are marked, then they move.
+  - **Highlight in fast, out slow**: 160ms in, 600ms out, so the eye is pulled to the start and released gently.
+- **Alternative added to compare, "Thread"**: nothing moves. A thin line draws from the end of the spoken words to the note line (start dot, line, end dot, in reading direction), the line appears, the thread lets go. Clicking a line later draws the thread again and keeps it; inferred lines get a dashed thread. Calmer and more like a document linking evidence. Toggle "Link: Travel / Thread" in the sketch. Zef to choose.
+- **Decision (Zef, 2026-12-19): Travel, not Thread.** The thread line sometimes crosses through transcript or note text, which hurts readability exactly where people need to read. Travel keeps the text clear and only moves the highlight. Thread stays in the sketch as a documented alternative.
+
+## 2026-12-19: Motion study 03, visual direction: keep the sketch look
+
+- **What (Zef)**: the sketch's look stays the direction, with small finishing only. Warm off-white paper, a slightly darker panel for the record, one teal accent for actions and "recording", warm amber only for inferred lines, soft yellow for "this was said". System sans for reading, a serif for titles and every number and time.
+- **Sign without a counter**: "Sign note · 2 to check" removed. Zef: a counter in the button is a typical AI-product giveaway. Sign is simply disabled until the marked lines are checked; the hint next to it says "Check the marked lines before you sign", then "Ready to sign". The marked lines themselves are the to-do list. Becoming available is a colour change only, no bounce.
+- **Finishing details**:
+  - Disabled buttons use a quiet solid fill with legible text, not 45% opacity (reads as "not yet", not as broken).
+  - End consult leaves the bar after the consult instead of sitting there disabled. Status has a still dot (teal while recording, grey after). No red, no pulse.
+  - The doctor's name sits in the bar, so signing has an owner: "Signed and filed, Dr. S. Bakker, 09:58".
+  - "Click a line to see where it was said" moved to the note header, where it stays while you review.
+  - One face per kind of info: every number and time uses the serif with tabular figures, including the top bar ("42", "09:40") and the signed time, which were sans before.
+  - Typographic quotes and apostrophes in all copy. Hover on clickable lines, press feedback on buttons, keyboard focus rings, lines reachable with Tab and opened with Enter. Thin scrollbars, highlight-coloured text selection.
+- **Icons and button motion (final touch)**:
+  - **Icons only where they say something the label doesn't**: microphone in the listening state, stop on End consult, pen on Sign note, check on Accept / Save / "Checked by you" / Signed, pencil on Edit, a filed-document icon on the signed state. One set (Lucide, ISC licence), 16px, 1.75 stroke, inheriting the text colour. Deliberately no AI sparkle icon on the draft or inferred lines.
+  - **Buttons, very quiet**: hover shifts the fill one step (180ms), press sinks to 97% (140ms), colour and scale only, nothing changes position. Accept, Edit and the control bar get the same treatment at a lighter weight.
+  - **Checks draw themselves once** (280ms) on "Checked by you", Signed and the filed icon: a small confirmation that the action landed (feedback), not decoration.
+- **Stop icon and recording pulse (Zef)**:
+  - The outlined rounded square on End consult read as a placeholder that didn't render. Now a smaller filled square: the media "stop" everyone recognises.
+  - The recording dot gets a very soft "breathe": a faint ring grows out of the dot and fades every 2.4s (35% opacity to 0, up to 2.6x). The dot itself never blinks or changes colour. It only runs while recording, and is off in Static mode and with prefers-reduced-motion. Why: a still dot doesn't say "this is live right now"; a slow halo does, without the urgency of blinking.
+  - **End consult icon, second try**: a filled square still read as a rectangle, not as "stop". Now a microphone with a line through it (mic-off): ending the consult means the scribe stops listening, and it pairs with the mic in the listening panel, so the button visibly undoes what's happening. Alternative if it reads as "mute" instead of "end": a note-with-pen icon ("end and write the note").
+  - **End consult icon, third try**: mic-off read as "mute", which isn't the action. Now a document with lines: End consult shows what you get, the note. It's the same document as the filed icon on the signed state, so the icons tell one story: document → checked document.
+  - **End consult: no icon (Zef)**. Stop square, mic-off and document all said the wrong thing. The label is clear on its own, so the button has none.
+
+## 2026-12-19: Motion study 03, case study page (`/work/ai-scribe`)
+
+- **What**: the approved sketch as a lab page, same structure as studies 01 and 02: intro, step list, prototype, problem, four decisions, how I got here, built for the desk, what I'd test next. New project section on the index: "AI scribe for GPs, own concept".
+- **Layout**: the prototype is a 1180 x 720 desktop, wider than the lab's 960px column. It breaks out to the viewport (up to 1180px, centred) and scales down to fit smaller screens. The steps run in a row above it with Replay / Spec / Without motion on the right, and the current step's explanation sits in one line under the row.
+- **Build**: the sketch's choreography ported 1:1 to a typed engine (`src/experiments/scribe/scribeEngine.ts`) on the Web Animations API; React only mounts it and drives mode, speed and steps. Why not Motion layout animations: the travel is a FLIP between two different layouts (transcript and note) with measured rects, which is more exact this way. Measurements divide by the stage scale, so travel lands exactly when the prototype is scaled down.
+- **Modes**: Animated, Without motion (static), Reduced (from prefers-reduced-motion or the link in the page): no travel, no glide, no shrink, no breathing dot; source and line light up together and the line fades in. Spec shows what moves at half speed. Step buttons jump: earlier steps happen instantly, the chosen step plays.
+- **Theme**: "Clinic" (`src/tokens/clinic.css`), the sketch's palette as tokens, re-pointing the lab's Dusk variables like Field does. Fonts are still Georgia + system sans (see open questions).
+- **Copy**: short and plain. Claims only what was done (four sketches compared, SOEP, two link styles tested). Nothing about other scribe products until that's checked.
