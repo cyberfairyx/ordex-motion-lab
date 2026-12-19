@@ -300,13 +300,15 @@ function Stage(props: StageProps) {
         animate={{ scaleY: isPlan ? 1 : 0 }}
         transition={{ duration: isPlan ? t(lineDur) : t(D.fast), delay: isPlan ? t(lineDelay) : 0, ease: E.standard }} />
 
-      {/* Free time: only gaps of an hour or more, so open time is felt without adding noise. */}
+      {/* Free time: only gaps of an hour or more. Seen, not read (time blindness): the timeline turns to dots where
+          nothing is planned, and an empty slot takes up real space with how long it lasts. Fades in with "now". */}
       {rp.gaps.map((g) => (
-        <motion.p key={g.until} className="bd-gap" initial={false} style={{ y: g.y }}
+        <motion.div key={g.until} className="bd-gap" initial={false} style={{ y: g.y - 2 }}
           animate={{ opacity: isPlan ? 1 : 0 }}
           transition={{ duration: t(D.fast), delay: isPlan ? t(T + 0.05) : 0, ease: E.enter }}>
-          Free until <span className="n">{g.until}</span>
-        </motion.p>
+          <i className="bd-gap-line" aria-hidden="true" />
+          <p className="bd-gap-slot"><span><Meta text={g.length} /> free</span></p>
+        </motion.div>
       ))}
 
       {/* Horizon: tonight above, later below. Later items sink past it (orientation). */}

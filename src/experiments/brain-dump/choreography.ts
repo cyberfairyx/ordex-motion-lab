@@ -36,7 +36,7 @@ export const L = {
   explainY: (i: number) => explainTop(i),
   tonightY: 192, // first planned row: a clear gap under "Now", so the present reads apart from what comes next
   row: 52,
-  gap: 30, // height of a "free until" line
+  gap: 44, // height of an open slot: real space, so free time is seen before it is read
   noteY: (i: number) => 558 + i * 15,
   bullet: 22, // note lines are indented past their bullet
   timeCol: 66, // 44px time + 22px gap, as in the Dusk task row

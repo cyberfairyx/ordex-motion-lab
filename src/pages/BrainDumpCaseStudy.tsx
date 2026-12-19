@@ -154,7 +154,7 @@ export default function BrainDumpCaseStudy() {
           <ul className="cs-list">
             <li>No menus while you plan, so nothing pulls your attention away.</li>
             <li>Nothing moves until you say so, and you can skip any animation.</li>
-            <li><T>Free time is shown ("Free until 21:30"), because it is easy to lose track of time.</T></li>
+            <li>Free time shows as an empty slot, so you see it at a glance, without reading. It is easy to lose track of time.</li>
             <li>
               With reduced motion on, nothing moves, screens just fade. Rows say in words what changed
               ("From <span className="n">2</span> notes").{' '}
