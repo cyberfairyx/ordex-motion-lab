@@ -1,0 +1,114 @@
+/* Motion study 02, the phone. Field theme tokens only (src/tokens/field.css).
+   Legibility first: 17px body, strong text contrast, 56px main buttons (gloves, one free hand).
+   Calm second: one grouped list instead of a stack of cards, status only where something is off. */
+.fg-phone { position: sticky; top: 24px; width: 360px; height: 760px; border-radius: 50px; padding: 9px; background: #000; box-shadow: 0 0 0 1px #232a38, 0 40px 80px -30px #000; font-family: var(--f-font); }
+.fg-screen { position: relative; height: 100%; border-radius: 41px; overflow: clip; color: var(--f-text); isolation: isolate;
+  /* The same two glows as the page, inside the screen, so the app has its own light */
+  background:
+    radial-gradient(120% 60% at 0% 0%, rgba(96, 70, 220, .42), transparent 60%),
+    radial-gradient(120% 55% at 100% 100%, rgba(30, 90, 220, .34), transparent 62%),
+    var(--f-bg); }
+/* Fine grain against gradient banding */
+.fg-screen::after { content: ''; position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: .5; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+.fg-status { display: flex; justify-content: space-between; align-items: center; padding: 18px 30px 0; font-size: 16px; font-weight: 600; }
+.fg-status-r { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; }
+.fg-status-r i { width: 3px; border-radius: 1px; background: var(--f-text); }
+.fg-status-r i:nth-child(1) { height: 4px; } .fg-status-r i:nth-child(2) { height: 6px; } .fg-status-r i:nth-child(3) { height: 8px; } .fg-status-r i:nth-child(4) { height: 11px; }
+
+.fg-screen { display: flex; flex-direction: column; }
+/* Content scrolls between the status bar and the tab bar; no visible scrollbar in the frame */
+.fg-scroll { flex: 1; min-height: 0; overflow-y: auto; padding-bottom: 16px; scrollbar-width: none; }
+.fg-scroll::-webkit-scrollbar { display: none; }
+.fg-head { padding: 14px 24px 20px; }
+.fg-back { display: inline-flex; align-items: center; gap: 2px; margin: 0 0 14px -4px; font-size: 16px; font-weight: 500; color: var(--f-focus); }
+.fg-eyebrow { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--f-focus); }
+.fg-head h2 { margin: 6px 0 0; font: 600 30px/1.05 var(--f-font); letter-spacing: -0.015em; }
+.fg-conn { margin: 10px 0 0; display: flex; align-items: center; gap: 8px; font-size: 16px; color: var(--f-text-2); }
+.fg-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--f-ok); box-shadow: 0 0 0 3px rgba(143, 214, 192, .16); }
+
+/* Banner: amber edge and icon, text stays white for contrast (amber text on dark is weak in glare at small sizes). */
+.fg-banner-wrap { overflow: hidden; }
+.fg-banner { margin: 0 14px 14px; padding: 14px 14px 14px 16px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; border-radius: 18px; background: rgba(242, 181, 68, .1); box-shadow: inset 0 0 0 1px rgba(242, 181, 68, .6); color: var(--f-amber); backdrop-filter: blur(16px); }
+.fg-banner b { display: block; font-size: 17px; font-weight: 600; color: var(--f-text); }
+.fg-banner small { display: block; white-space: nowrap; margin-top: 1px; font-size: 15px; color: var(--f-text-2); }
+
+.fg-groups { padding: 0 14px; }
+.fg-groups-head { display: flex; justify-content: space-between; align-items: baseline; padding: 0 10px 10px; }
+.fg-groups h3 { margin: 0; font: 600 13px/1 var(--f-font); letter-spacing: .08em; text-transform: uppercase; color: var(--f-text-3); }
+.fg-sum { font-size: 15px; font-weight: 500; color: var(--f-text-3); }
+.fg-sum-off { color: var(--f-amber); }
+
+/* One grouped surface with hairlines, not five cards */
+.fg-list { list-style: none; margin: 0; padding: 0; border-radius: 20px; background: var(--f-glass); box-shadow: inset 0 0 0 1px var(--f-glass-line); backdrop-filter: blur(20px); overflow: hidden; }
+.fg-list li + li { box-shadow: inset 0 1px 0 var(--f-glass-line); }
+.fg-row { position: relative; width: 100%; min-height: 62px; display: grid; grid-template-columns: minmax(0, 1fr) auto 18px; gap: 10px; align-items: center; padding: 10px 14px 10px 18px; border: 0; background: transparent; color: var(--f-text); font: inherit; text-align: left; cursor: pointer; transition: background-color 150ms ease; -webkit-tap-highlight-color: transparent; }
+.fg-row:active { background: rgba(255, 255, 255, .05); }
+@media (hover: hover) and (pointer: fine) { .fg-row:hover { background: rgba(255, 255, 255, .04); } }
+/* Disabled row: an amber edge on the leading side, so it can be found in a long list */
+.fg-row[data-off]::before { content: ''; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 0 3px 3px 0; background: var(--f-amber); }
+.fg-row-main b { display: block; font-size: 18px; font-weight: 500; }
+.fg-row-main small { display: block; margin-top: 2px; font-size: 15px; color: var(--f-text-3); }
+.fg-row-state { font-size: 15px; font-weight: 600; color: var(--f-amber); }
+.fg-row-caret { grid-column: 3; color: var(--f-text-3); }
+
+/* Tab bar: three places, icon over label. Quiet until active. */
+.fg-tabs { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px 12px 26px; background: rgba(8, 10, 16, .82); box-shadow: inset 0 1px 0 var(--f-glass-line); backdrop-filter: blur(20px); }
+.fg-tab { display: grid; justify-items: center; gap: 3px; font-size: 12px; font-weight: 500; color: var(--f-text-3); }
+.fg-tab[aria-current='page'] { color: var(--f-text); }
+.fg-home { position: absolute; z-index: 4; left: 50%; bottom: 8px; width: 120px; height: 4px; margin-left: -60px; border-radius: 2px; background: rgba(255, 255, 255, .55); pointer-events: none; }
+
+.fg-backdrop { position: absolute; inset: 0; z-index: 2; border: 0; padding: 0; background: rgba(2, 3, 8, .6); backdrop-filter: blur(2px); cursor: default; }
+
+/* Tray: floats with a margin, corners concentric with the screen */
+.fg-tray { position: absolute; z-index: 3; left: 8px; right: 8px; bottom: 8px; overflow: hidden; border-radius: 34px; background: rgba(17, 21, 32, .92); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 -24px 60px -24px #000; backdrop-filter: blur(24px); }
+.fg-tray-in { padding: 10px 18px 16px; }
+.fg-grabber { width: 36px; height: 4px; margin: 0 auto 16px; border-radius: 2px; background: rgba(255, 255, 255, .18); }
+.fg-tray-text h3 { margin: 20px 0 0; font: 600 24px/1.15 var(--f-font); letter-spacing: -0.01em; }
+.fg-tray-text > p { margin: 6px 0 0; font-size: 17px; line-height: 1.4; color: var(--f-text-2); }
+
+/* Zone strip: small and quiet, it supports the title instead of competing with it */
+.fg-zones { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.fg-zone { display: grid; gap: 6px; justify-items: center; }
+.fg-zone-marks { width: 100%; height: 30px; display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 8px; background: rgba(255, 255, 255, .03); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); transition: background-color 220ms ease, box-shadow 220ms ease; }
+.fg-zone[data-target] .fg-zone-marks { background: rgba(120, 150, 255, .14); box-shadow: inset 0 0 0 1px rgba(150, 175, 255, .35); }
+.fg-zone[data-off] .fg-zone-marks { background: rgba(242, 181, 68, .08); box-shadow: inset 0 0 0 1px rgba(242, 181, 68, .45); }
+.fg-mark { width: 3px; height: 14px; border-radius: 2px; }
+.fg-zone-marks[data-dense] { gap: 3px; }
+.fg-zone-marks[data-dense] .fg-mark { width: 2px; }
+.fg-zone-n { font-size: 13px; font-weight: 500; color: var(--f-text-3); }
+.fg-zone[data-target] .fg-zone-n { color: var(--f-text); }
+
+/* End time: the clock time is the answer, the duration supports it */
+.fg-end { margin-top: 18px; padding: 14px 14px 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-radius: 20px; background: rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 1px var(--f-glass-line); }
+.fg-end-read { display: grid; gap: 2px; border-radius: 8px; }
+.fg-end-read small { font-size: 14px; color: var(--f-text-3); }
+.fg-roll { display: inline-flex; font: 600 36px/1.05 var(--f-font); letter-spacing: -0.01em; color: var(--f-text); }
+.fg-roll-slot { position: relative; display: inline-block; overflow: hidden; padding: 2px 0; }
+.fg-roll-slot > span { display: inline-block; }
+.fg-end-btns { display: flex; gap: 8px; }
+.fg-step { width: 52px; height: 52px; display: grid; place-items: center; border: 0; border-radius: 14px; background: rgba(255, 255, 255, .07); color: var(--f-text); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); cursor: pointer; transition: transform 140ms var(--e-exit), background-color 150ms ease, opacity 150ms ease; }
+.fg-step:active { transform: scale(.94); }
+.fg-step:disabled { opacity: .35; cursor: default; transform: none; }
+@media (hover: hover) and (pointer: fine) { .fg-step:not(:disabled):hover { background: rgba(255, 255, 255, .11); } }
+
+.fg-tray-actions { margin-top: 18px; display: grid; gap: 4px; }
+.fg-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 0 20px; border: 0; border-radius: 18px; font: 600 18px/1 var(--f-font); letter-spacing: .005em; cursor: pointer; transition: transform 140ms var(--e-exit), background-color 150ms ease; -webkit-tap-highlight-color: transparent; }
+.fg-btn:active { transform: scale(.97); }
+.fg-btn:disabled { cursor: default; }
+/* Dark blue, with a lit top edge and a lighter border so it still reads as a button in glare */
+.fg-btn-primary { width: 100%; overflow: hidden; color: #fff; background: linear-gradient(180deg, #2447a0, #1b3683); box-shadow: inset 0 0 0 1px #5079de, inset 0 1px 0 rgba(255, 255, 255, .22), 0 8px 24px -10px rgba(40, 80, 200, .7); }
+@media (hover: hover) and (pointer: fine) { .fg-btn-primary:not(:disabled):hover { background: linear-gradient(180deg, #2a51b2, #1e3c90); } }
+.fg-btn-ghost { width: 100%; min-height: 48px; background: transparent; color: var(--f-text-2); font-weight: 500; }
+.fg-btn-sm { min-height: 40px; padding: 0 14px; font-size: 16px; border-radius: 12px; color: #fff; background: linear-gradient(180deg, #2447a0, #1b3683); box-shadow: inset 0 0 0 1px #5079de, inset 0 1px 0 rgba(255, 255, 255, .22); }
+
+/* Hold button: no press scale (it would read as "done" too early), fill grows from the left */
+.fg-hold { user-select: none; -webkit-user-select: none; touch-action: none; }
+.fg-hold:active { transform: none; }
+.fg-hold-fill { position: absolute; inset: 0; transform-origin: left center; background: linear-gradient(180deg, #3d68d4, #2c55bd); }
+.fg-hold-check { position: relative; }
+.fg-morph { position: relative; display: inline-flex; gap: .26em; white-space: nowrap; }
+.fg-morph > span { display: inline-block; }
+.fg-primary-wrap { display: grid; gap: 6px; justify-items: center; }
+.fg-hold-hint { font-size: 15px; color: var(--f-text-2); }
+.fg-nowrap { white-space: nowrap; }

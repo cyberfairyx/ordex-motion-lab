@@ -16,3 +16,6 @@ a { color: inherit; }
 .experiment-card p { color: var(--c-dust); margin: 0 0 var(--sp-3); }
 .experiment-number { font-family: var(--font-serif); color: var(--c-mist); }
 .experiment-functions { font-size: var(--fs-small); color: var(--c-dust); }
+.project { margin-top: 56px; }
+.project-title { margin: 0; font-size: 28px; }
+.project-sub { margin: var(--sp-2) 0 var(--sp-5); color: var(--c-dust); font-size: 15px; }

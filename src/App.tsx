@@ -7,15 +7,16 @@ import BrainDumpV1 from './experiments/brain-dump-v1/BrainDumpV1'
 import NavIconsProposal from './pages/NavIconsProposal'
 import SkyProposal from './pages/SkyProposal'
 import BrainDumpCaseStudy from './pages/BrainDumpCaseStudy'
+import DisableGroupCaseStudy from './pages/DisableGroupCaseStudy'
 
 export default function App() {
   return (
     <div className="lab">
       <header className="lab-header">
-        <Link to="/" className="lab-wordmark">Ordex Motion Lab</Link>
+        <Link to="/" className="lab-wordmark">Motion Lab</Link>
         <nav className="lab-nav">
-          <Link to="/">Experiments</Link>
-          <Link to="/tokens">Tokens</Link>
+          <Link to="/">Work</Link>
+          <Link to="/tokens">Ordex tokens</Link>
         </nav>
       </header>
       <main className="lab-main">
@@ -23,6 +24,7 @@ export default function App() {
           <Route path="/" element={<IndexPage />} />
           <Route path="/tokens" element={<TokensPage />} />
           <Route path="/work/brain-dump" element={<BrainDumpCaseStudy />} />
+          <Route path="/work/disable-group" element={<DisableGroupCaseStudy />} />
           <Route path="/experiments/brain-dump" element={<BrainDumpExplorations />} />
           <Route path="/experiments/brain-dump/v1" element={<BrainDumpV1 />} />
           <Route path="/proposals/nav-icons" element={<NavIconsProposal />} />

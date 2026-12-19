@@ -1,0 +1,71 @@
+/* "Field" theme: the fire alarm maintenance case study (client work, anonymised).
+   Not Ordex. Near-black ground with a very faint blue-violet in two corners, dark blue actions.
+   Built for an engineer standing in a stairwell or in daylight: high contrast first, calm second.
+   Motion durations and easings are shared with the rest of the lab (tokens.css), only colour and type change.
+
+   Applied by setting data-theme="field" on <html> (the case study page does this while it is open).
+   It also re-points the lab's Dusk variables, so the shared case-study layout picks up this look. */
+@import '@fontsource/barlow/400.css';
+@import '@fontsource/barlow/500.css';
+@import '@fontsource/barlow/600.css';
+
+:root[data-theme='field'] {
+  /* Ground */
+  --f-bg: #06070b;       /* page and app ground */
+  --f-surface: #0f121a;  /* rows, tray */
+  --f-raise: #161a25;    /* fields, chips, pressed */
+  --f-line: #2a3243;     /* borders: visible in glare, so 1.5px and lighter than usual */
+
+  /* Text: every level stays above 7:1 on --f-surface so it holds up in sunlight */
+  --f-text: #f4f6fb;
+  --f-text-2: #c9d0dd;
+  --f-text-3: #a3acbd;
+
+  /* Action and state */
+  --f-blue: #1f3f8f;      /* primary button fill, white text on it is ~10:1 */
+  --f-blue-hi: #2950ad;   /* hover / hold fill */
+  --f-blue-line: #5b84e4; /* button edge, so the button still reads as a button in glare */
+  --f-focus: #a9c4ff;     /* focus ring, current step */
+  --f-amber: #f2b544;     /* disabled state. Fire panels use yellow/amber for disablements, red only for fire */
+  --f-ok: #8fd6c0;        /* active, small dot only */
+
+  --f-glow-1: rgba(88, 64, 210, 0.34);  /* top-left corner, violet */
+  --f-glow-2: rgba(34, 88, 214, 0.30);  /* bottom-right corner, blue */
+  --f-glass: rgba(15, 18, 28, 0.72);    /* surfaces let the glow through a little */
+  --f-glass-line: rgba(255, 255, 255, 0.09);
+
+  /* One family for everything: Barlow, drawn from road signs and licence plates, so it is made to be read
+     at a glance in bad conditions. Slightly condensed and industrial, which suits a field tool.
+     Times use tabular figures so they don't jump while they change. */
+  --f-font: 'Barlow', system-ui, sans-serif;
+
+  /* Re-point the lab's Dusk variables (lab chrome, case-study.css, step list, buttons) */
+  --c-night: var(--f-bg);
+  --c-plum: var(--f-surface);
+  --c-raise: var(--f-raise);
+  --c-raise-2: #1f2433;
+  --c-rule: var(--f-line);
+  --c-petal: var(--f-text);
+  --c-mist: var(--f-text-2);
+  --c-dust: var(--f-text-3);
+  --c-sun: var(--f-focus);
+  --c-lilac: var(--f-focus);
+  --font-serif: var(--f-font);
+  --font-sans: var(--f-font);
+}
+
+:root[data-theme='field'] body {
+  background:
+    radial-gradient(70vmax 55vmax at 0% 0%, var(--f-glow-1), transparent 65%),
+    radial-gradient(70vmax 55vmax at 100% 100%, var(--f-glow-2), transparent 65%),
+    var(--f-bg);
+  background-attachment: fixed;
+}
+:root[data-theme='field'] .n { letter-spacing: 0; }
+:root[data-theme='field'] .fg-status .n, :root[data-theme='field'] .fg-banner .n, :root[data-theme='field'] .fg-auto .n { font-variant-numeric: tabular-nums; }
+:root[data-theme='field'] h1,
+:root[data-theme='field'] h2,
+:root[data-theme='field'] h3 { font-weight: 600; letter-spacing: -0.01em; }
+:root[data-theme='field'] body { font-family: var(--f-font); }
+:root[data-theme='field'] .fg-end .n, :root[data-theme='field'] .fg-roll { font-variant-numeric: tabular-nums; }
+:root[data-theme='field'] :focus-visible { outline-color: var(--f-focus); }

@@ -171,3 +171,36 @@ Source of truth for decisions and the reasoning behind them. Feeds the portfolio
 - **Fixes found while building**: the Spec button had no pressed look (now filled like the segment buttons, also on the lab page), and the phone screen could be scrolled out of place by focus (now `overflow: clip`).
 - **Alternatives**: rewrite the lab page in place (loses the recording and comparison tools); keep all three modes (too much lab for a first impression).
 - **Copy pass (same day)**: Zef found the first version hard to read and too long. Rewritten in plain words and short sentences, about 40% shorter. Nothing a hiring manager needs was cut: problem, role, why motion, 4 decisions (one still names a rejected alternative), ADHD and reduced motion, process, what to test next. Merged "Designed for ADHD" and "Calm for everyone" into one list; merged "Version 2" and "Craft" into one process step; dropped the persona paragraph down to one sentence. "Scripted" became "faked", "agency" became "control".
+
+## 2026-12-19: The lab holds more than Ordex
+
+- **What**: renamed to "Motion Lab". The index groups work by project: Ordex (own concept) and a fire alarm maintenance field app (client work). More projects can be added as new sections.
+- **Why**: Zef wants one lab for all motion work, so the portfolio shows motion thinking across products, not one app.
+- **Anonymity rule**: client work never names the client or product, in the UI, docs, file names or commits. Describe the product type and the problem only. Building, data and screens are made up.
+
+## 2026-12-19: Motion study 02, disabling a group of sirens
+
+- **What**: case study page `/work/disable-group` with a phone prototype. Flow: choose the group, read the consequences, hold to disable, sirens go quiet on a small building map, a banner stays until they are back on, one tap to turn back on.
+- **Problem**: disabling sirens used to need a walk to the panel and a key code. The app makes it one tap, which is too easy for "these will not sound in a fire".
+- **Patterns adapted from Benji Taylor's "Family Values"** (see `docs/motion-references.md`): tray that changes height per step; one button whose label keeps its shared word ("Disable group" to "Hold to disable"); objects that persist (the building map stays in the tray across steps, the row you changed is where the status changes).
+- **Own decisions**: friction matches the risk (hold to disable, tap to enable); hold replaces the key code (one hand, gloves, nothing to remember); show what goes quiet instead of a sentence; the real risk is forgetting, so a banner that never hides plus an auto turn-on time (1, 2 or 4 h).
+- **Hold**: 1200ms linear fill, not scaled by the speed control (user effort, not animation). Letting go early drains it in 220ms with a hint. Works with Space/Enter held. Fill is kept in reduced and static mode because it is information.
+- **Visual (Field theme, `src/tokens/field.css`)**: near-black ground, faint violet top-left and blue bottom-right glow, dark blue buttons with a lighter blue edge, amber for disabled (matches fire panel convention, red reserved for fire), one family (Atkinson Hyperlegible Next, chosen for legibility in glare), 1.5px borders, 56px main buttons, all text above 7:1. Motion tokens are shared with Ordex; only colour and type change.
+- **Alternatives considered**: double confirm (tap, then tap again) is easy to do on autopilot; typed code keeps the old friction but needs two hands and memory; slide to confirm works but is a cliché and harder with gloves on a phone held in one hand.
+
+## 2026-12-19: Motion study 02, second pass
+
+- **Zones, not floors**: fire alarm sites are split into zones, and not every building has floors. The building map became a small zone strip: six zones in one row, each siren an upright mark. The group's zones are lit, the rest stay quiet. Disabling flattens the marks and turns them amber, zone by zone (sound going down). Kept small on purpose: it supports the title, it doesn't compete with it.
+- **Less text**: the consequence list (three lines with icons) became one short paragraph with only what is certain: they won't sound in a fire, and the panel shows a disablement. "Detectors keep working" was removed because it isn't confirmed. "Test mode is only available at the panel" was removed: engineers know.
+- **End time picker**: 1/2/4 h chips replaced by an end-time stepper. The big number is the clock time ("Back on at 12:42"), the duration sits under it. Two 52px buttons move it in 30 minute steps, 30 min to 8 h, default 2 h. Only the digits that change roll, up for later, down for earlier. Keyboard follows the WAI-ARIA spinbutton pattern (arrows, Home, End).
+  - **Why**: the question the engineer has is "when is it back?", so the answer is the clock time. Panel manuals show timed disablements exist (one family defaults to now + 3 h). Parking apps use wheels and sliders for end times, but those need precise swipes, which gloves make hard.
+  - **Alternatives**: chips with end times ("Until 11:42 / 12:42 / 14:42"), a wheel, a slider. Chips limit choice; wheel and slider are hard with gloves.
+- **Look, less generic**: Barlow replaces Atkinson Hyperlegible Next (based on road signs, made for reading at a glance, more industrial). One grouped list with hairlines instead of five bordered cards. Status only for exceptions: "All active" once at the top instead of "Active" on every row, an amber edge on the disabled row. Stronger violet and blue glow inside the screen, translucent surfaces so it shows through, fine grain. Primary button gets a lit top edge and a soft blue shadow.
+
+## 2026-12-19: Motion study 02, third pass
+
+- **Every group works**: one tappable row among plain rows looked broken. All five groups now open the same flow, with their own consequence ("won't detect a fire", "won't sound", "won't flash", "won't release their doors"). Several groups can be disabled at once: the banner then says "2 groups disabled", "First on at", and "Turn all on" opens one tray for all of them. Big groups show at most 8 marks per zone and the whole flatten sequence is capped at 0.9s, so 48 detectors don't take forever.
+- **Counts say "devices"**: "Zones 1 to 6 · 48 devices". Device is the common English term across detectors, sirens, beacons and door holders. If the client's app uses another word (e.g. "elements"), match theirs.
+- **Feels like a real app**: back link to "Sites", a three-tab bar (Building, Events, Job), a home indicator, and the content scrolls between status bar and tab bar. Only Building is built; the other tabs are plain labels, not buttons, so nothing looks clickable and does nothing.
+  - **Why a tab bar here but not in Ordex**: Ordex avoids generic app anatomy on purpose (its look is the sky). A field tool is the opposite: engineers expect a plain, familiar frame, and the motion study reads as part of a real product.
+- **Shorter case study**: merged "Why motion" into the problem, four decisions instead of eight, research as three bullets, field constraints as three bullets, three test questions. Kept what a recruiter scans for: problem, role, decisions with reasons, research, constraints, next steps.
