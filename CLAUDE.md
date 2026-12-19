@@ -52,20 +52,23 @@ Each page also has a short text panel (collapsible): problem, why motion, what i
 
 The app itself is shown inside a phone frame (mobile-first), centered on a neutral page, so it reads well on screen-share and in recordings.
 
-## Visual direction
-Refresh, not a full redesign. Existing Ordex screens are not the reference: aim for more consistent, more modern, calmer.
-- Dark-first, warm cream and brass accents
-- Single-line ink illustration style
-- Type: Fraunces (display) + Atkinson Hyperlegible (UI/body, chosen for readability)
-- Brand feel: Sage/Caregiver, warm minimalism. Calm, trustworthy, not playful-loud.
+## Visual direction: Dusk (chosen 2026-12-18)
+Not tied to existing Ordex branding. Reference: `docs/proposals/dusk-v4.html`. Reasoning in `docs/design-decisions.md`.
+- Dark-first evening palette: plum ground, petal text, one sun/peach accent for "now" and the main action, lilac for the rest of the day. Fine grain on grounds.
+- Core concept: the current task is a sky; a sun sets as its time runs out; the sky follows the real time of day (morning to night with a moon). Motion follows this metaphor.
+- Type: exactly two families. Young Serif for titles, subtitles and every number or time (units stay sans). Atkinson Hyperlegible Next for everything read in a row. Never numbers in Atkinson, never faux italics, never a third family.
+- Corners only where they mean something; no generic app anatomy (default card stacks, five text-label tab bars, progress rings).
+- Illustration: hand-drawn line art from Doodle Icons (free set, see `docs/illustration-research.md`), drawn on completion through a contour mask. Subjects come from the real moment. Don't freehand illustrations in code.
+- Brand feel: Sage/Caregiver, warm minimalism. Calm, trustworthy, not playful-loud. No pulsing, no red urgency.
 - Generous spacing, low visual noise (supports the ADHD-friendly goal)
 
 ## Tokens
 Live in one place (`src/tokens`), exported as CSS variables and JS for Motion. Values below are a starting point to tune by eye, not final.
 
-- **Color, type, spacing, radius**: define during step 1 below
+- **Files**: `src/tokens/tokens.css` (CSS variables, fonts via Fontsource) and `src/tokens/index.ts` (JS for Motion, plus `skyAt(hour)`). Keep the two in sync.
+- **Color, type, spacing, radius**: defined (Dusk v4)
 - **Motion tokens** (each with a stated purpose):
-  - Durations: `instant` ~100ms (feedback on press), `fast` ~180ms (small state changes), `base` ~280ms (transitions, travel), `slow` ~450ms+ (narrative moments only)
+  - Durations: `instant` 140ms (press), `fast` 220ms (small changes, exits), `base` 560ms (travel), `slow` 760ms (sun sets, narrative), `ink` 1100ms (line draws), `warm` 900ms (colour only)
   - Easings: `standard` (most movement), `enter` (decelerate, things arriving), `exit` (accelerate, things leaving)
   - Stagger: one stagger step value for sequences (experiment 1)
   - Reduced motion: mapping of each token to its reduced equivalent

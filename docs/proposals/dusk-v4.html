@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ordex Dusk v4</title>
+<meta name="claude:search" content="A dark, calm visual style for a planner app called Dusk, shown as a working phone screen, a sky that follows the time of day, a two-font type system and a full component sheet: buttons, task rows, inputs, chips, switch, segmented control, toast, bottom sheet, meal card, workout sets, weekly progress, empty state and navigation. A UI kit or style guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&display=swap">
+<style>
+/* Dusk is a named mood: one palette in both themes */
+:root{color-scheme:dark;
+  --night:#17101b;--plum:#21162a;--raise:#2b1f33;--raise2:#36283f;--rule:#35273c;
+  --clay:#8a4d55;--ember:#d9876c;--sun:#f6bd94;--petal:#f1e6e9;--mist:#d8c3cb;--dust:#ad9aa9;--lilac:#a99be0;
+  --s1:#24172c;--s2:#3a2340;--s3:#6e3d4c;--sunc:#f6bd94;
+  --ys:'Young Serif',Georgia,serif;--sans:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',system-ui,sans-serif;
+  --e-out:cubic-bezier(0.23,1,0.32,1);--e-settle:cubic-bezier(0.32,0.72,0,1);--e-move:cubic-bezier(0.65,0,0.35,1);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night) var(--grain);color:var(--petal);font:17px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+
+/* THE type rule: two families. Young Serif for titles, subtitles and every number or time. Atkinson for everything you read in a row. */
+.ys,.n,h1,h2,h3{font-family:var(--ys);font-weight:400}
+.n{font-variant-numeric:lining-nums;letter-spacing:.01em;white-space:nowrap}
+.sub{font-family:var(--ys);color:var(--mist)}
+
+.band{padding-block:clamp(32px,5vw,80px);padding-inline:max(5vw,16px)}
+.alt{background:var(--plum) var(--grain)}
+.wrap{max-width:1200px;margin:0 auto}
+h1{font-size:clamp(40px,6vw,62px);line-height:1.04;letter-spacing:-.01em;text-wrap:balance;max-width:14ch}
+h2{font-size:clamp(30px,4vw,42px);line-height:1.08;text-wrap:balance;max-width:22ch}
+.lede{margin-top:16px;max-width:54ch;color:var(--dust);text-wrap:pretty}
+.lede .n,.lede .sub{color:var(--petal)}
+
+/* page controls */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(28px,6vw,96px);align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.phonecol{order:-1;justify-self:center;width:100%;max-width:360px}}
+.ctl{margin-top:28px;display:grid;gap:14px;max-width:440px}
+.ctl label{display:grid;gap:4px;font-size:15px;color:var(--dust)}
+.ctl label .n{color:var(--petal)}
+input[type=range]{width:100%;height:44px;accent-color:var(--sun);background:transparent;margin:0}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:14px;border:0;font:700 16px/1 var(--sans);cursor:pointer;transition:transform 140ms var(--e-out),background-color 150ms ease,border-color 150ms ease,color 150ms ease}
+.btn:active{transform:scale(.97)}
+.b1{background:var(--sun);color:#2a1610}
+.b2{background:transparent;color:var(--petal);box-shadow:inset 0 0 0 1px rgba(241,230,233,.28)}
+.b3{background:transparent;color:var(--petal);padding:0 6px;text-decoration:underline;text-decoration-color:rgba(241,230,233,.35);text-underline-offset:4px;font-weight:500}
+.b1:disabled{background:var(--raise2);color:var(--dust);cursor:default}
+.b1:disabled:active{transform:none}
+.sm{min-height:44px;padding:0 16px;font-size:15px}
+.pg{border-radius:999px;background:transparent;color:var(--petal);box-shadow:inset 0 0 0 1px var(--rule);font-weight:500;font-size:15px;min-height:44px}
+.pg[aria-pressed=true]{background:var(--petal);color:var(--night);box-shadow:none}
+@media (hover:hover) and (pointer:fine){.b1:not(:disabled):hover{background:#f9cba8}.b2:hover,.pg:not([aria-pressed=true]):hover{box-shadow:inset 0 0 0 1px rgba(241,230,233,.5)}.b3:hover{text-decoration-color:var(--petal)}}
+.round{width:56px;height:56px;padding:0;border-radius:50%;background:rgba(23,16,27,.25);color:var(--petal);box-shadow:inset 0 0 0 1.5px rgba(241,230,233,.55)}
+.round:active{transform:scale(.94)}
+.round svg,.chk svg,.ic{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.round svg{width:26px;height:26px;stroke-width:2.2;margin:1px 0 0 1px}
+
+/* phone + sky */
+.phone{width:100%;aspect-ratio:9/19;border-radius:50px;padding:9px;background:#0a070c;box-shadow:0 0 0 1px #2a2030,0 40px 80px -30px #000}
+.scr{position:relative;height:100%;border-radius:41px;overflow:hidden;background:var(--plum) var(--grain);display:flex;flex-direction:column}
+.sky{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--s1) 0%,var(--s2) 52%,var(--s3) 100%)}
+.sky .warm{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,#9a5552 100%);opacity:0}
+.sun{position:absolute;left:0;top:0;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:radial-gradient(circle at 42% 40%,#fff1e2 0%,var(--sunc) 50%,color-mix(in srgb,var(--sunc),#c86a55 40%) 100%);box-shadow:0 0 0 10px color-mix(in srgb,var(--sunc) 8%,transparent),0 0 0 26px color-mix(in srgb,var(--sunc) 4%,transparent)}
+.hz{position:absolute;left:0;right:0;bottom:0;height:1px;background:color-mix(in srgb,var(--s3),#fff 18%);transition:background-color 900ms ease,box-shadow 900ms ease}
+.sky[data-late] .hz{background:var(--sun);box-shadow:0 0 18px 1px rgba(246,189,148,.45)}
+.big{flex:none;height:47%}
+.stat{position:absolute;top:15px;left:28px;right:28px;display:flex;justify-content:space-between;font-size:14px}
+.stat .n{font-size:15px}
+.cur{position:absolute;left:24px;right:104px;top:58px}
+.cur>.sub{display:block;font-size:15px;line-height:1.3}
+.cur b{display:block;margin-top:8px;font:400 32px/1.06 var(--ys);text-wrap:balance}
+.cur>span:not(.sub){display:block;margin-top:10px;font-size:15px;color:var(--mist)}
+.ticks{position:absolute;left:20px;right:20px;bottom:9px;display:flex;justify-content:space-between;font-size:13px;color:var(--mist)}
+.sky .round{position:absolute;right:18px;bottom:36px}
+.ink{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;opacity:0;pointer-events:none}
+.ink svg{height:92px;width:auto;overflow:visible}
+/* Ink drawings: Doodle Icons by Khushmeen Sidhu (free for personal and commercial use), filled hand-drawn lines */
+.doodle{fill:var(--petal)}
+.ink p{font:400 19px/1.2 var(--ys)}
+.day{flex:1;display:flex;flex-direction:column;padding:16px 20px 10px}
+.lbl{font:400 15px/1 var(--ys);color:var(--dust)}
+
+/* task rows */
+.list{position:relative;margin-top:8px}
+.list::before{content:"";position:absolute;left:55px;top:14px;bottom:14px;width:1px;background:linear-gradient(180deg,var(--lilac),rgba(169,155,224,.12))}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:22px;align-items:center;padding:9px 0;min-height:52px}
+.row>.n{font-size:16px;text-align:right;align-self:baseline;padding-top:2px}
+.row b{display:block;font-weight:500;font-size:16px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row small{display:block;font-size:13px;line-height:1.35;color:var(--dust)}
+.row.now b{color:var(--sun)}
+.row.now>.n{color:var(--sun)}
+.row.done b{color:var(--dust);text-decoration:line-through;text-decoration-color:rgba(173,154,169,.5)}
+.row.done>.n{color:var(--dust)}
+.row.later{opacity:.75}
+.row .tag{font-size:13px;color:var(--dust);padding:4px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--rule)}
+
+/* nav dock: single-line icons drawn in the same hand as the ink */
+.dock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:8px 6px 6px;margin-top:10px;border-top:1px solid var(--rule)}
+.dock a{display:grid;justify-items:center;gap:3px;min-height:48px;padding-top:4px;color:var(--dust);text-decoration:none;font-size:12px;position:relative}
+.dock .ic{width:24px;height:24px;stroke-width:1.7}
+.dock a[aria-current]{color:var(--petal)}
+.dock a[aria-current]::after{content:"";position:absolute;top:-9px;width:8px;height:8px;border-radius:50%;background:var(--sun)}
+.field{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 6px 0 16px;border-radius:24px;background:var(--raise);color:var(--petal);box-shadow:inset 0 0 0 1px transparent;transition:box-shadow 150ms ease}
+.field:focus-within{box-shadow:inset 0 0 0 1.5px var(--sun)}
+.field input{flex:1;border:0;background:transparent;color:var(--petal);font:16px/1.3 var(--sans);outline:none;min-height:44px}
+.field input::placeholder{color:var(--dust)}
+.field i{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--raise2)}
+.field i .ic{width:16px;height:16px;stroke-width:1.8}
+
+/* type section */
+.type{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:32px}
+@media(max-width:820px){.type{grid-template-columns:minmax(0,1fr)}}
+.spec{padding:28px;border-radius:24px;background:var(--plum) var(--grain)}
+.spec>*+*{margin-top:18px}
+.spec .lab{font-size:14px;color:var(--dust);border-bottom:1px solid var(--rule);padding-bottom:8px}
+.t1{font:400 44px/1.04 var(--ys)}
+.t2{font:400 26px/1.15 var(--ys)}
+.t3{font:400 17px/1.3 var(--ys);color:var(--mist)}
+.nums{display:flex;flex-wrap:wrap;gap:10px 28px;font:400 30px/1 var(--ys)}
+.nums small{display:block;font:14px/1.3 var(--sans);color:var(--dust);margin-top:6px}
+.bd{font-size:17px;max-width:46ch}
+.bd2{font-size:15px;color:var(--dust)}
+.rules{display:grid;gap:12px;align-content:start}
+.rules div{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--rule);font-size:16px}
+.rules div>span:first-child{font-family:var(--ys);font-size:18px}
+.rules .no{color:var(--dust)}
+
+/* time of day */
+.tod{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:32px}
+@media(max-width:820px){.tod{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+.tod figure{margin:0}
+.tod .sky{height:170px;border-radius:20px}
+.tod .sun{width:30px;height:30px;margin:-15px 0 0 -15px;box-shadow:0 0 0 7px color-mix(in srgb,var(--sunc) 8%,transparent)}
+.tod .moon{background:var(--sunc);box-shadow:inset -7px -3px 0 0 color-mix(in srgb,var(--s1),#000 10%)}
+.tod .sky p{position:absolute;left:14px;bottom:12px;right:14px;font:400 16px/1.2 var(--ys)}
+.tod .sky p small{display:block;font:14px/1.3 var(--sans);color:var(--mist)}
+.tod figcaption{margin-top:8px;font-size:14px;color:var(--dust)}
+
+/* components */
+.comps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-top:32px}
+.cp{padding:22px;border-radius:24px;background:var(--night) var(--grain);display:grid;gap:16px;align-content:start}
+.cp>h3{font-size:20px;line-height:1.2}
+.cp>p.d{font-size:14px;color:var(--dust);margin-top:-10px}
+.wrapr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;background:var(--raise);font-size:14px;cursor:pointer;border:0;color:var(--petal);font-family:var(--sans);transition:transform 140ms var(--e-out),background-color 150ms ease}
+.chip:active{transform:scale(.97)}
+.chip i{width:8px;height:8px;border-radius:50%}
+.chip[aria-pressed=true]{background:var(--petal);color:var(--night)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;font-size:16px}
+.sw small{display:block;font-size:13px;color:var(--dust)}
+.tg{flex:none;position:relative;width:56px;height:32px;border-radius:999px;border:0;background:var(--raise2);cursor:pointer;padding:0;transition:background-color 220ms ease}
+.tg::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#e6dcef;box-shadow:inset -6px -2px 0 0 #a89bb2;transition:transform 260ms var(--e-settle),background-color 260ms ease,box-shadow 260ms ease}
+.tg[aria-checked=true]{background:#5a3a48}
+.tg[aria-checked=true]::after{transform:translateX(24px);background:var(--sun);box-shadow:inset 0 0 0 0 #a89bb2,0 0 0 4px rgba(246,189,148,.15)}
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;border-radius:14px;background:var(--raise)}
+.seg button{position:relative;z-index:1;min-height:40px;border:0;background:transparent;color:var(--dust);font:500 15px/1 var(--sans);cursor:pointer;border-radius:10px;transition:color 200ms ease}
+.seg button[aria-pressed=true]{color:var(--night)}
+.seg .ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:10px;background:var(--petal);transition:transform 240ms var(--e-settle)}
+.toast{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:16px;background:var(--raise2);box-shadow:0 16px 30px -18px #000;font-size:15px}
+.toast>span{flex:1}
+.toast .ic{width:18px;height:18px;stroke-width:1.8;color:var(--lilac);flex:none}
+.sheet{border-radius:24px 24px 0 0;background:var(--raise);padding:10px 18px 18px;margin-inline:-6px}
+.sheet .hd{width:36px;height:4px;border-radius:2px;background:var(--raise2);margin:0 auto 14px}
+.sheet h4{margin:0 0 10px;font:400 20px/1.2 var(--ys)}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid var(--rule);font-size:16px}
+.opt:last-of-type{border-bottom:0}
+.opt .n{color:var(--mist);font-size:15px}
+.meal{border-radius:20px;background:var(--raise);padding:16px}
+.meal .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.meal h4{margin:0;font:400 20px/1.2 var(--ys)}
+.meal .top .n{font-size:20px}
+.meal p{font-size:15px;color:var(--mist);margin-top:2px}
+.macro{display:flex;height:6px;border-radius:3px;overflow:hidden;margin-top:14px;gap:2px}
+.mk{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;color:var(--dust)}
+.mk span{display:inline-flex;align-items:center;gap:6px}
+.mk i{width:8px;height:8px;border-radius:50%}
+.mk .n{color:var(--petal)}
+.sets{display:grid}
+.set{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:16px;align-items:center;min-height:52px;border-bottom:1px solid var(--rule);font-size:16px}
+.set:last-child{border-bottom:0}
+.set .n{font-size:17px}
+.set .u{font-size:13px;color:var(--dust);margin-left:3px;font-family:var(--sans)}
+.chk{width:32px;height:32px;border-radius:50%;border:0;padding:0;background:transparent;color:var(--night);box-shadow:inset 0 0 0 1.5px rgba(241,230,233,.4);display:grid;place-items:center;cursor:pointer;transition:background-color 200ms ease,box-shadow 200ms ease,transform 140ms var(--e-out)}
+.chk:active{transform:scale(.92)}
+.chk svg{width:18px;height:18px;stroke-width:2.4;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 260ms var(--e-out)}
+.chk[aria-checked=true]{background:var(--sun);box-shadow:none}
+.chk[aria-checked=true] svg{stroke-dashoffset:0}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wd{display:grid;gap:6px;justify-items:center;font-size:13px;color:var(--dust)}
+.wd .sky{width:100%;height:64px;border-radius:12px}
+.wd .sun{width:16px;height:16px;margin:-8px 0 0 -8px;box-shadow:none}
+.wd.today{color:var(--petal);font-weight:700}
+.wkh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.wkh .n{font-size:28px}
+.wkh span{color:var(--dust);font-size:14px}
+.empty{display:grid;justify-items:center;text-align:center;gap:8px;padding:10px 0}
+.empty .art{height:72px;width:auto}
+.empty h4{margin:6px 0 0;font:400 20px/1.2 var(--ys)}
+.empty p{font-size:15px;color:var(--dust);max-width:28ch}
+.mini{border-radius:20px;overflow:hidden;background:var(--plum)}
+.mini .dock{margin:0;border-top:0}
+.prog{height:6px;border-radius:3px;background:var(--raise2);overflow:hidden}
+.prog i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--clay),var(--sun))}
+.foot{margin-top:36px;color:var(--dust);font-size:15px;max-width:70ch}
+@media (prefers-reduced-motion:reduce){*{transition-duration:1ms!important}}
+</style>
+</head>
+<body>
+
+<!-- one stroke icon set, drawn like the ink illustrations -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plan" viewBox="0 0 24 24"><path d="M3 17.5h18M6.5 17.3c.4-3 2.6-5.4 5.5-5.4s5.1 2.4 5.5 5.4M12 7.6V5M6.4 9.6 4.8 8M17.6 9.6l1.7-1.6"/></symbol>
+  <symbol id="i-food" viewBox="0 0 24 24"><path d="M3.5 11.6c2.8.5 14.2.5 17 0-.4 4.7-3.8 7.9-8.5 7.9s-8.1-3.2-8.5-7.9ZM10 8.6c-.9-1.3.9-2-.1-3.8M14 8.6c-.9-1.3.9-2-.1-3.8"/></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24"><path d="M9 7.2a3 3 0 1 1 6 0M7.6 9.4h8.8l1.2 8.3c.2 1.4-.8 2.5-2.2 2.5H8.6c-1.4 0-2.4-1.1-2.2-2.5Z"/></symbol>
+  <symbol id="i-prog" viewBox="0 0 24 24"><path d="M3.5 18.5c3.2-.4 4.4-5 7-5.2 2.4-.2 2.9 2.6 5 2.1 2.2-.5 2.8-6.3 5-8.6M17.4 6.6l3.2.2-.3 3.1"/></symbol>
+  <symbol id="i-health" viewBox="0 0 24 24"><path d="M3 12.4h4.2l1.6-3.6 3 7.6 2.2-5.4 1.4 1.4H21"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol>
+  <symbol id="i-move-later" viewBox="0 0 24 24"><path d="M4 12.5c0-4.3 3.6-7.8 8-7.8 3 0 5.5 1.6 6.9 4M19.3 4.6l-.3 4.3-4.2-.6M12 8.6v4l2.6 1.6"/></symbol>
+</svg>
+
+<section class="band"><div class="wrap hero">
+  <div>
+    <h1>Dusk v4: one voice, one sky, every part.</h1>
+    <p class="lede">Two typefaces now, with one rule: Young Serif carries titles, subtitles and every number or time, like <span class="n">18:30</span> or <span class="n">540 kcal</span>. Atkinson Hyperlegible carries everything you read in a row. The sky follows the real time of day, and the sun inside it sets as your current task runs out.</p>
+    <div class="ctl">
+      <label for="tod"><span>Time of day <span class="n" id="todv">19:00</span></span>
+        <input id="tod" type="range" min="6" max="23.5" step="0.25" value="19">
+      </label>
+      <label for="t">Let time pass on the current task
+        <input id="t" type="range" min="0" max="100" value="45">
+      </label>
+      <div class="wrapr">
+        <button class="btn pg" id="slow" type="button" aria-pressed="false">Slow motion <span class="n">0.25x</span></button>
+        <button class="btn pg" id="replay" type="button">Replay</button>
+      </div>
+    </div>
+  </div>
+  <div class="phonecol"><div class="phone"><div class="scr" id="scr"></div></div></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Type: two families, no exceptions</h2>
+  <p class="lede">The numbers you disliked were Atkinson's. Now no number is ever set in Atkinson, so times look the same in the status bar, the sky, the list and every card. Young Serif has no italic, so subtitles are set small and soft in colour instead of slanted.</p>
+  <div class="type">
+    <div class="spec">
+      <div class="lab">Young Serif, display and numbers</div>
+      <div class="t1">Cook dinner</div>
+      <div class="t2">Thursday evening</div>
+      <div class="t3">until 19:10, then a walk</div>
+      <div class="nums"><div class="n">18:30<small>time</small></div><div class="n">540<small>kcal</small></div><div class="n">72.4<small>kg</small></div><div class="n">5 of 7<small>days</small></div></div>
+      <div class="lab">Atkinson Hyperlegible Next, reading</div>
+      <div class="bd">An evening walk around the block, about twenty minutes. Bring a jacket, it gets cold after sunset.</div>
+      <div class="bd2">Labels, buttons, lists and help text. Weight <span class="n">500</span> for row titles, <span class="n">400</span> for the rest, <span class="n">700</span> only on buttons.</div>
+    </div>
+    <div class="rules">
+      <div><span>Titles</span><span>Young Serif, <span class="n">32</span> to <span class="n">44</span>px, tight leading. One per screen.</span></div>
+      <div><span>Subtitles</span><span>Young Serif, <span class="n">15</span> to <span class="n">17</span>px, mist colour. Day, part of day, "then", "until".</span></div>
+      <div><span>Numbers</span><span>Young Serif at the size of the text around it. Times, kcal, kg, reps, counts, the status bar. Units stay in Atkinson.</span></div>
+      <div><span>Reading</span><span>Atkinson Hyperlegible Next, <span class="n">16</span> to <span class="n">17</span>px. Row titles, labels, buttons, help.</span></div>
+      <div class="no"><span>Never</span><span>A third family, faux italics, numbers in Atkinson, all caps.</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>The sky follows the clock</h2>
+  <p class="lede">The top of the Plan screen is always the real sky for this moment, softly. Morning is pale and lilac, midday lifts, evening warms, night goes dark with a moon. You get a sense of where you are in the day before you read anything, which helps with time blindness. It changes too slowly to watch, so it never competes for attention.</p>
+  <div class="tod" id="todstrip"></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Components</h2>
+  <p class="lede">Everything here is live: press, toggle and tick. Sample content throughout.</p>
+  <div class="comps">
+
+    <div class="cp"><h3>Buttons</h3><p class="d">Corners at <span class="n">14</span>px. Fill only for the one main action on a screen.</p>
+      <div class="wrapr"><button class="btn b1" type="button">Plan my day</button><button class="btn b2" type="button">Edit</button><button class="btn b3" type="button">Skip for now</button></div>
+      <div class="wrapr"><button class="btn b1" type="button" disabled>Plan my day</button><button class="btn round" type="button" aria-label="Mark done"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M5.5 13.6 C7.4 15.2 9 17.1 10.4 19.2 C13 13.4 16.6 8.6 20.8 5.2"/></svg></button><span style="font-size:14px;color:var(--dust)">Round: done, on the sky</span></div>
+    </div>
+
+    <div class="cp"><h3>Task rows</h3><p class="d">Upcoming, now, done, moved. The line links the day.</p>
+      <div class="list">
+        <div class="row done"><span class="n">17:30</span><div><b>Groceries</b><small>Planner</small></div></div>
+        <div class="row now"><span class="n">18:30</span><div><b>Cook dinner</b><small>Nutrition · until <span class="n">19:10</span></small></div></div>
+        <div class="row"><span class="n">19:30</span><div><b>Evening walk</b><small>Workouts</small></div></div>
+        <div class="row later"><span class="n">20:30</span><div><b>Call the dentist</b><small>Planner</small></div><span class="tag">Tomorrow</span></div>
+      </div>
+    </div>
+
+    <div class="cp"><h3>Input</h3><p class="d">The brain dump field. Focus warms the edge.</p>
+      <label class="field" for="dump"><input id="dump" type="text" placeholder="Anything on your mind?"><i><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-plus"/></svg></i></label>
+      <div class="field"><input id="dump2" type="text" value="buy oat milk, email Sam, gym?"><i><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-plus"/></svg></i></div>
+    </div>
+
+    <div class="cp"><h3>Chips</h3><p class="d">Module filters. Colour is a small dot, never a fill.</p>
+      <div class="wrapr" id="chips">
+        <button class="chip" type="button" aria-pressed="true"><i style="background:var(--lilac)"></i>Planner</button>
+        <button class="chip" type="button" aria-pressed="false"><i style="background:var(--ember)"></i>Nutrition</button>
+        <button class="chip" type="button" aria-pressed="false"><i style="background:var(--sun)"></i>Workouts</button>
+        <button class="chip" type="button" aria-pressed="false"><i style="background:var(--mist)"></i>Progress</button>
+        <button class="chip" type="button" aria-pressed="false"><i style="background:#c98a9b"></i>Health</button>
+      </div>
+    </div>
+
+    <div class="cp"><h3>Switch and segmented control</h3><p class="d">The switch thumb is a moon that becomes a sun.</p>
+      <div class="sw"><span>Calm mode<small>Less movement, softer colour</small></span><button class="tg" id="tg1" type="button" role="switch" aria-checked="true" aria-label="Calm mode"></button></div>
+      <div class="sw"><span>Evening wind-down<small>Dims the sky after <span class="n">21:00</span></small></span><button class="tg" id="tg2" type="button" role="switch" aria-checked="false" aria-label="Evening wind-down"></button></div>
+      <div class="seg" id="seg"><span class="ind"></span><button type="button" aria-pressed="true">Day</button><button type="button" aria-pressed="false">Week</button><button type="button" aria-pressed="false">Month</button></div>
+    </div>
+
+    <div class="cp"><h3>Toast</h3><p class="d">Says what changed and lets you take it back.</p>
+      <div class="toast"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-move-later"/></svg><span>Moved "Call the dentist" to tomorrow</span><button class="btn b3 sm" type="button">Undo</button></div>
+      <div class="toast"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--sun)"><use href="#i-plan"/></svg><span>Your evening is planned, <span class="n">4</span> things</span><button class="btn b3 sm" type="button">See</button></div>
+    </div>
+
+    <div class="cp"><h3>Bottom sheet</h3><p class="d">One decision at a time, with real times to pick from.</p>
+      <div class="sheet"><div class="hd"></div><h4>Move "Evening walk"</h4>
+        <div class="opt"><span>Later tonight</span><span class="n">20:45</span></div>
+        <div class="opt"><span>Tomorrow morning</span><span class="n">07:30</span></div>
+        <div class="opt"><span>Pick a time</span><span class="n"></span></div>
+        <div class="wrapr" style="margin-top:12px"><button class="btn b1" type="button" style="flex:1">Move it</button><button class="btn b2" type="button">Cancel</button></div>
+      </div>
+    </div>
+
+    <div class="cp"><h3>Meal card</h3><p class="d">Nutrition. Numbers in Young Serif, units in Atkinson.</p>
+      <div class="meal"><div class="top"><h4>Dinner</h4><span><span class="n">540</span> <span style="font-size:14px;color:var(--dust)">kcal</span></span></div>
+        <p>Lentil soup, sourdough, a pear</p>
+        <div class="macro"><i style="flex:28;background:var(--sun)"></i><i style="flex:62;background:var(--lilac)"></i><i style="flex:18;background:var(--ember)"></i></div>
+        <div class="mk"><span><i style="background:var(--sun)"></i><span class="n">28</span> g protein</span><span><i style="background:var(--lilac)"></i><span class="n">62</span> g carbs</span><span><i style="background:var(--ember)"></i><span class="n">18</span> g fat</span></div>
+      </div>
+    </div>
+
+    <div class="cp"><h3>Workout sets</h3><p class="d">Tick a set; the check draws itself.</p>
+      <div class="sets" id="sets">
+        <div class="set"><button class="chk" type="button" role="checkbox" aria-checked="true" aria-label="Set 1 done"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.6c1.6 1.3 3 2.9 4.2 4.7 2.4-5 5.6-9.2 9.6-12.2"/></svg></button><span>Goblet squat</span><span><span class="n">12</span><span class="u">reps</span></span><span><span class="n">16</span><span class="u">kg</span></span></div>
+        <div class="set"><button class="chk" type="button" role="checkbox" aria-checked="false" aria-label="Set 2 done"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.6c1.6 1.3 3 2.9 4.2 4.7 2.4-5 5.6-9.2 9.6-12.2"/></svg></button><span>Goblet squat</span><span><span class="n">12</span><span class="u">reps</span></span><span><span class="n">16</span><span class="u">kg</span></span></div>
+        <div class="set"><button class="chk" type="button" role="checkbox" aria-checked="false" aria-label="Set 3 done"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.6c1.6 1.3 3 2.9 4.2 4.7 2.4-5 5.6-9.2 9.6-12.2"/></svg></button><span>Goblet squat</span><span><span class="n">10</span><span class="u">reps</span></span><span><span class="n">16</span><span class="u">kg</span></span></div>
+      </div>
+      <div class="prog"><i style="width:33%"></i></div>
+    </div>
+
+    <div class="cp"><h3>Weekly progress</h3><p class="d">Each day is a small sky. The more you did, the higher its sun.</p>
+      <div class="wkh"><span class="n">5 of 7</span><span>days with a walk</span></div>
+      <div class="week" id="week"></div>
+    </div>
+
+    <div class="cp"><h3>Empty state</h3><p class="d">An ink drawing and one next step. No guilt.</p>
+      <div class="empty"><svg class="art" viewBox="0 0 155 146" aria-hidden="true"><path class="doodle" d="M121.957 103.163c3.924-.235 7.88-.24 11.763-.775 3.195-.44 6.305-1.499 9.451-2.298 1.52-.386 3.011-.935 4.551-1.182 2.256-.361 4.279.252 5.603 2.239 1.247 1.871.939 3.807.008 5.758-4.82 10.107-12.484 17.75-21.347 24.236-10.851 7.941-23.287 11.972-36.505 13.586-12.208 1.493-24.437 1.545-36.528-1.146-17.512-3.897-32.605-11.936-43.809-26.306C4.135 103.155-.099 87.019 1.456 69.298a91.794 91.794 0 0 1 16.518-45.302c5.448-7.781 11.931-14.61 20.099-19.656C41.149 2.437 44.353.862 48.074.665c3.855-.201 5.197 1.718 3.49 5.185-2.436 4.946-4.525 10-5.545 15.456-1.408 7.52-.925 14.948.763 22.37 3.636 15.99 10.606 30.204 22.199 41.961a55.411 55.411 0 0 0 34.493 16.589c6.13.657 12.304.905 18.458 1.34.007-.129.016-.267.025-.403Zm13.209 11.359-.491-.806c-1.78.087-3.569.093-5.339.273-7.831.723-15.713.679-23.535-.131-20.305-1.899-36.814-10.791-49.53-26.676a95.434 95.434 0 0 1-18.967-41.14c-2.258-11.136-2.166-22.053 1.973-32.768.084-.216-.11-.538-.24-1.084-1.43 1.259-2.75 2.3-3.93 3.479-16.264 16.245-24.514 35.947-24.91 58.855-.267 15.321 4.625 28.833 15.16 40.186 9.36 10.086 21.124 15.753 34.308 18.715 12.883 2.895 25.882 2.635 38.833.492 10.436-1.726 20.134-5.442 28.533-12.023 2.874-2.247 5.433-4.902 8.135-7.372Z"/></svg>
+        <h4>Nothing planned tonight</h4><p>That's allowed. If something's on your mind, drop it here.</p>
+        <button class="btn b2 sm" type="button">Dump a thought</button></div>
+    </div>
+
+    <div class="cp"><h3>Navigation</h3><p class="d">Five modules, one stroke style, a small sun marks where you are.</p>
+      <div class="mini"><nav class="dock" id="dock2"></nav></div>
+    </div>
+
+  </div>
+  <p class="foot">Reduced motion: the sun moves without travel easing, the handoff is a crossfade, ink appears whole, the segmented control and switch snap. The horizon still warms near the end of a task, so the cue survives.</p>
+</div></section>
+
+<script id="ink-data" type="application/json">{"dinner": {"vb": "0 0 77 157", "d": ["M57.01 9.166c-.489-1.05-.977-2.101-1.445-3.155-.957-2.157-2.746-3.682-5.628-4.8a3.155 3.155 0 0 0-2.621-.048 2.854 2.854 0 0 0-1.396 1.943 17.122 17.122 0 0 0-.504 4.127c-.05 3.355-.075 6.711-.099 10.066-.041 5.628-.082 11.45-.257 17.165-.247 8.139-.569 16.408-.88 24.408-.322 8.303-.656 16.889-.908 25.335-.425 14.225-.74 28.688-1.044 42.677l-.252 11.464c-.076 3.489-.074 7.121.01 10.796a8.05 8.05 0 0 0 .806 3.907c.371.616 1.713 2.655 3.428 3.02.218.046.44.07.663.07 1.788 0 3.02-1.616 3.441-3.286.35-1.462.525-2.96.52-4.463.044-6.183.073-12.365.088-18.548.013-3.799.027-7.598.043-11.397.005-.785.056-1.561.115-2.461l.05-.772c1.738 0 3.458.009 5.16.026 4.47.029 8.692.058 12.995-.072 4.971-.149 6.792-2.012 6.957-7.12.01-.818-.031-1.636-.124-2.449l-.057-.647a443.01 443.01 0 0 0-.31-3.493c-.196-2.145-.398-4.363-.53-6.543l-.142-2.374c-.656-11.038-1.34-22.452-3.872-33.448-2.775-12.04-6.032-24.763-10.248-40.036a64.677 64.677 0 0 0-3.96-9.892Zm11.026 97.327H51.479c-.155-10.575.164-21.606.472-32.278.136-4.704.276-9.566.377-14.359.228-11.007.45-22.015.665-33.023l.203-10.247C60.984 43 68.469 73.951 68.034 106.493h.002ZM7.891 26.944c-.378-3.348-.547-6.78-.71-10.104-.075-1.539-.15-3.078-.246-4.616-.04-.648-.078-1.297-.115-1.945-.121-2.123-.247-4.316-.485-6.471a2.818 2.818 0 0 0-1.858-2.16c-.825-.163-1.61.708-2.247 1.411a2.812 2.812 0 0 0-.58 1.688 1541.69 1541.69 0 0 1-.214 6.517c-.205 5.907-.418 12.011-.37 18.021A14.53 14.53 0 0 0 6.513 40.39a32.365 32.365 0 0 0 5.4 3.406c.788.43 1.601.871 2.423 1.35a952.77 952.77 0 0 1-.273 6.891c-.225 5.346-.46 10.873-.476 16.353-.071 19.638-.06 39.604-.048 58.913.005 7.291.008 14.581.01 21.872 0 .247 0 .495-.005.742-.007.764-.015 1.553.047 2.34.22 2.75 1.77 4.57 3.873 4.57h.123c2.192-.073 3.628-1.965 3.662-4.82.017-1.57-.028-3.159-.071-4.695-.038-1.332-.078-2.708-.075-4.058.036-17.297.082-34.593.137-51.89l.04-13.739c.006-2.237.011-4.474.014-6.71.01-5.964.021-12.129.08-18.191.02-1.965.152-3.972.279-5.913.049-.757.098-1.514.141-2.272 6.71-2.418 10.71-7.28 12.946-15.695 2.147-8.083 2.232-16.104 2.035-22.884l-.006-.245c-.013-.716-.029-1.609-.553-2.146-.937-.959-2.035-1.987-3.24-2.053-1.142-.065-2.445 1.313-2.944 2.332a6.056 6.056 0 0 0-.436 2.539c-.009.334-.017.668-.05.99a364.941 364.941 0 0 0-.473 5.031c-.353 3.938-.716 8.008-1.381 11.95-.432 2.55-1.523 5.078-2.579 7.522-.208.482-.416.964-.619 1.444a4.086 4.086 0 0 1-2.29 2.316l-.009-1.102c-.012-1.331-.023-2.59.02-3.835.04-1.185.088-2.37.135-3.556.272-6.792.553-13.816-.502-20.735a7.877 7.877 0 0 0-.945-3.102 3.032 3.032 0 0 0-2.59-1.064c-.987.1-1.646 1.478-1.768 1.754-.165.457-.22.946-.158 1.428.01.163.019.328.014.485-.08 2.182-.16 4.365-.236 6.548-.208 5.892-.424 11.985-.687 17.973-.065 1.444-.254 2.888-.456 4.41-.06.451-.12.905-.178 1.365-4.158-1.653-6.437-4.692-6.953-9.265Z"], "src": "Cutlery"}, "walk": {"vb": "0 0 156 153", "d": ["M12.06 95.126v4.17c.034 15.512.062 31.024.085 46.537a13.093 13.093 0 0 1-.373 3.278c-.618 2.374-2.106 3.583-4.163 3.59-2.057.006-3.646-1.232-4.198-3.542a20.991 20.991 0 0 1-.454-4.271c-.914-33.343-1.013-66.69-.747-100.043.1-12.622-.502-25.25-.824-37.873-.082-3.2 1.068-4.792 4.475-5.499a53.3 53.3 0 0 1 20.494-.336A107.657 107.657 0 0 1 52.61 9.232c9.574 4.425 19.435 7.933 29.944 9.603 16.079 2.557 31.817 1.137 47.434-3.09 5.555-1.504 11.201-2.683 16.834-3.874 1.3-.192 2.625-.146 3.91.138a3.852 3.852 0 0 1 3.327 3.642c.302 2.524.635 5.06.684 7.596.24 12.516.616 25.036.508 37.551-.107 12.402-.679 24.803-1.167 37.2-.178 4.531-2.37 7.851-6.947 9.023-6.754 1.729-13.523 3.414-20.338 4.878-15 3.219-30.009 2.07-44.983-.297-11.744-1.856-23.066-5.251-34.194-9.4-10.102-3.766-20.494-6.415-31.314-7.067-1.295-.076-2.596-.009-4.247-.009ZM146.865 22.54c-.388.019-.773.06-1.155.125-3.613 1.05-7.219 2.129-10.837 3.163-20.222 5.784-40.552 6.85-61.093 1.652-8.65-2.188-16.754-5.705-24.727-9.552A96.608 96.608 0 0 0 22.85 9.746a43.03 43.03 0 0 0-11.843-.223c0 4.408-.096 8.487.019 12.558.304 10.849.825 21.693 1.017 32.545.167 9.413 0 18.832-.018 28.249v3.76c1.519 0 2.604-.033 3.687.006 2.88.106 5.778.07 8.633.398 9.733 1.117 19.037 3.919 28.252 7.168 26.769 9.441 53.981 13.059 81.938 5.712 3.714-.975 7.414-2.002 11.125-3.007 1.432-24.987.241-49.557 1.2-74.373h.003Z"], "src": "Flag"}, "read": {"vb": "0 0 118 155", "d": ["M56.078 107.382a24.388 24.388 0 0 1-2.27 3.092 11068.738 11068.738 0 0 1-37.593 36.879 46.607 46.607 0 0 1-6.945 5.69c-4.228 2.755-7.565 1.092-8.269-3.929a28.523 28.523 0 0 1-.083-3.99c.047-31.296.013-62.592.195-93.888.07-12.31.556-24.62 1.008-36.925.204-2.653.657-5.28 1.352-7.848.737-3.206 1.625-4.067 5.005-4.338C15.348 1.573 22.231.94 29.116.847 54.25.51 79.39.403 104.526.15a26.36 26.36 0 0 1 9.702 1.956 4.122 4.122 0 0 1 2.795 3.446c.238 1.532.342 3.082.311 4.632-1.66 43.152-2.475 86.31-1.263 129.492a64.67 64.67 0 0 1-.859 10.172c-.333 2.52-2.73 4.004-5.494 3.632a11.477 11.477 0 0 1-7.154-3.92c-13.861-15.464-30.797-27.527-46.487-42.178ZM108.63 7.754l-98.131.71c-.13 1.145-.25 1.786-.265 2.43-.15 6.762-.442 13.527-.396 20.288.242 35.4.534 70.801.875 106.2.007.694.1 1.387.188 2.554 1.192-1.108 2.011-1.824 2.779-2.589a60400.464 60400.464 0 0 0 36.784-36.745c4.472-4.479 7.31-4.596 11.998-.48 5.929 5.204 11.953 10.301 17.857 15.534 8.395 7.44 16.717 14.963 25.08 22.44.549.408 1.123.782 1.717 1.122-2.465-44.013.241-87.465 1.514-131.464Z"], "src": "Bookmark"}, "night": {"vb": "0 0 155 146", "d": ["M121.957 103.163c3.924-.235 7.88-.24 11.763-.775 3.195-.44 6.305-1.499 9.451-2.298 1.52-.386 3.011-.935 4.551-1.182 2.256-.361 4.279.252 5.603 2.239 1.247 1.871.939 3.807.008 5.758-4.82 10.107-12.484 17.75-21.347 24.236-10.851 7.941-23.287 11.972-36.505 13.586-12.208 1.493-24.437 1.545-36.528-1.146-17.512-3.897-32.605-11.936-43.809-26.306C4.135 103.155-.099 87.019 1.456 69.298a91.794 91.794 0 0 1 16.518-45.302c5.448-7.781 11.931-14.61 20.099-19.656C41.149 2.437 44.353.862 48.074.665c3.855-.201 5.197 1.718 3.49 5.185-2.436 4.946-4.525 10-5.545 15.456-1.408 7.52-.925 14.948.763 22.37 3.636 15.99 10.606 30.204 22.199 41.961a55.411 55.411 0 0 0 34.493 16.589c6.13.657 12.304.905 18.458 1.34.007-.129.016-.267.025-.403Zm13.209 11.359-.491-.806c-1.78.087-3.569.093-5.339.273-7.831.723-15.713.679-23.535-.131-20.305-1.899-36.814-10.791-49.53-26.676a95.434 95.434 0 0 1-18.967-41.14c-2.258-11.136-2.166-22.053 1.973-32.768.084-.216-.11-.538-.24-1.084-1.43 1.259-2.75 2.3-3.93 3.479-16.264 16.245-24.514 35.947-24.91 58.855-.267 15.321 4.625 28.833 15.16 40.186 9.36 10.086 21.124 15.753 34.308 18.715 12.883 2.895 25.882 2.635 38.833.492 10.436-1.726 20.134-5.442 28.533-12.023 2.874-2.247 5.433-4.902 8.135-7.372Z"], "src": "Night"}}</script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const slow=()=>$('#slow').getAttribute('aria-pressed')==='true'?4:1;
+
+/* sky colours through the day: top, middle, horizon, sun */
+const SKY=[[6,'#1c1426','#3d2c4f','#7c5a78','#f3c9b8'],[8,'#2b2140','#5d4670','#c48e8a','#ffd6b8'],[12,'#33284a','#5f4d78','#a9849c','#fff0dc'],[16,'#2e2038','#4d2f4f','#9a5a5f','#f8c9a0'],[19,'#24172c','#3a2340','#6e3d4c','#f6bd94'],[21,'#18111f','#261a2e','#43293f','#e9c2b0'],[23.5,'#100b14','#170f1c','#221728','#e6dcef']];
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),toh=a=>'#'+a.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+function skyAt(h){h=Math.min(Math.max(h,6),23.5);let i=SKY.findIndex(s=>s[0]>=h);if(i<=0)return SKY[0].slice(1);const a=SKY[i-1],b=SKY[i],t=(h-a[0])/(b[0]-a[0]);return [1,2,3,4].map(k=>toh(hx(a[k]).map((v,j)=>v+(hx(b[k])[j]-v)*t)))}
+function paint(el,h){const c=skyAt(h);['--s1','--s2','--s3','--sunc'].forEach((v,i)=>el.style.setProperty(v,c[i]))}
+const fmt=h=>String(Math.floor(h)).padStart(2,'0')+':'+String(Math.round((h%1)*60)).padStart(2,'0');
+const part=h=>h<11?'morning':h<14?'midday':h<18?'afternoon':h<21.5?'evening':'night';
+
+/* icons and dock */
+const nav=[['plan','Plan'],['food','Food'],['move','Move'],['prog','Progress'],['health','Health']];
+const dock=cur=>nav.map(n=>`<a href="#" ${n[0]===cur?'aria-current="page"':''}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${n[0]}"/></svg>${n[1]}</a>`).join('');
+$('#dock2').innerHTML=dock('food');
+
+/* the plan screen */
+const tasks=[
+  {t:'18:30',e:'19:10',n:'Cook dinner',m:'Nutrition',ink:'dinner'},
+  {t:'19:30',e:'19:50',n:'Evening walk',m:'Workouts',ink:'walk'},
+  {t:'20:30',e:'20:50',n:'Read for a bit',m:'Planner',ink:'read'},
+  {t:'21:30',e:'21:40',n:'Lights low',m:'Health',ink:'night'}];
+const INK=JSON.parse(document.getElementById('ink-data').textContent);
+/* The drawings are filled hand-drawn shapes, not strokes. To draw them, sample each outline into contours
+   and reveal the shape through a mask stroke that travels along each contour in order. */
+function contours(path){
+  const L=path.getTotalLength(),step=1.2,pts=[];let cur=[],prev=null;
+  for(let s=0;s<=L;s+=step){const p=path.getPointAtLength(s);if(prev&&Math.hypot(p.x-prev.x,p.y-prev.y)>step*3){pts.push(cur);cur=[]}cur.push(p);prev=p}
+  if(cur.length)pts.push(cur);
+  const b=pts.map(c=>{const xs=c.map(p=>p.x),ys=c.map(p=>p.y);return{x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys),c}});
+  // Skip inner edges of a line: a contour inside a slightly larger one is covered by that one's mask.
+  return b.filter((a,i)=>a.c.length>4&&!b.some((o,j)=>j!==i&&o.x0<=a.x0+1&&o.y0<=a.y0+1&&o.x1>=a.x1-1&&o.y1>=a.y1-1&&(o.x1-o.x0)-(a.x1-a.x0)<22&&(o.y1-o.y0)-(a.y1-a.y0)<22&&(o.x1-o.x0)*(o.y1-o.y0)>(a.x1-a.x0)*(a.y1-a.y0))).map(o=>o.c);
+}
+let inkId=0;
+function buildInk(svg,ic){
+  const id='ink'+(inkId++);
+  svg.setAttribute('viewBox',ic.vb);
+  svg.innerHTML=`<defs><mask id="${id}" maskUnits="userSpaceOnUse"><g class="mg" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"></g></mask></defs><path class="doodle" mask="url(#${id})"/>`;
+  const art=svg.querySelector('.doodle');art.setAttribute('d',ic.d.join(' '));
+  const mg=svg.querySelector('.mg');
+  contours(art).forEach(c=>{const m=document.createElementNS('http://www.w3.org/2000/svg','path');m.setAttribute('d','M'+c.map(p=>p.x.toFixed(1)+' '+p.y.toFixed(1)).join('L'));m.setAttribute('pathLength','1');m.style.strokeDasharray='1 1';m.style.strokeDashoffset='1';mg.appendChild(m)});
+}
+// Narrative: the drawing appears the way a hand makes it, one line after another, with a little overlap so the hand never stops.
+function drawInk(svg,dur){
+  const ms=[...svg.querySelectorAll('.mg path')],lens=ms.map(m=>m.getAttribute('d').split('L').length),tot=lens.reduce((a,b)=>a+b,0);let t=0;
+  return Promise.all(ms.map((m,i)=>{const d=dur*lens[i]/tot,a=m.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:d*1.15,delay:Math.max(0,t-d*.1),easing:'cubic-bezier(0.45,0,0.35,1)',fill:'both'});t+=d;return a.finished}));
+}
+const check='<path d="M5.5 13.6 C7.4 15.2 9 17.1 10.4 19.2 C13 13.4 16.6 8.6 20.8 5.2"/>';
+const rowHTML=t=>`<div class="row"><span class="n">${t.t}</span><div><b>${t.n}</b><small>${t.m}</small></div></div>`;
+let H=19;
+function render(){
+  $('#scr').innerHTML=`<div class="sky big" id="sky"><div class="warm" id="warm"></div><div class="sun" id="sun"></div><div class="hz"></div>
+    <div class="stat"><span class="n" id="clock">18:52</span><span>Thu</span></div>
+    <div class="cur" id="cur"><span class="sub" id="part">Thursday evening</span><b>${tasks[0].n}</b><span id="meta">until <span class="n">${tasks[0].e}</span></span></div>
+    <div class="ticks"><span class="n" id="t0">${tasks[0].t}</span><span class="n" id="t1">${tasks[0].e}</span></div>
+    <button class="btn round" id="done" type="button" aria-label="Mark ${tasks[0].n} done"><svg viewBox="0 0 26 26" aria-hidden="true">${check}</svg></button>
+    <div class="ink" id="ink"><svg aria-hidden="true"></svg><p></p></div></div>
+  <div class="day"><p class="lbl">then</p><div class="list" id="list">${tasks.slice(1).map(rowHTML).join('')}</div>
+    <div style="margin-top:auto"><label class="field" for="pdump"><input id="pdump" type="text" placeholder="Anything on your mind?"><i><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-plus"/></svg></i></label></div>
+    <nav class="dock">${dock('plan')}</nav></div>`;
+  $('#done').onclick=complete;
+  setTod(H);$('#t').value=45;setP(.45);
+}
+function setTod(h){H=h;paint(document.documentElement,h);$('#todv').textContent=fmt(h);const c=$('#clock');if(c)c.textContent=fmt(h);const p=$('#part');if(p)p.textContent='Thursday '+part(h)}
+
+let P=.45,busy=false;
+// Sun path: starts mid-sky on the right, sinks in a slight arc to just under the horizon when the task's time is up.
+function sunXY(p){const s=$('#sky'),w=s.clientWidth,h=s.clientHeight;return [w*(0.58+0.14*p),h*(0.56+0.50*p)-Math.sin(p*Math.PI)*h*0.05]}
+const tf=([x,y])=>`translate(${x}px,${y}px)`;
+function setP(p){
+  // Feedback: time passing shown as light, not a countdown. Direct mapping, no transition, so it follows the slider.
+  P=p;$('#sun').style.transform=tf(sunXY(p));$('#warm').style.opacity=p*.9;
+  const late=p>=.8,s=$('#sky');late?s.setAttribute('data-late',''):s.removeAttribute('data-late');
+  // Gentle "almost done" cue: the horizon warms and the words change. No pulse, no red.
+  $('#meta').innerHTML=late?'nearly time to wrap up':`until <span class="n">${tasks[0].e}</span>`;
+}
+async function complete(){
+  if(busy)return;
+  if(!$$('#list .row').length){$('#replay').click();return}
+  busy=true;
+  const k=slow(),R=reduced(),btn=$('#done'),cur=$('#cur'),ink=$('#ink'),sun=$('#sun'),warm=$('#warm');
+  btn.disabled=true;$('#t').disabled=true;$('p',ink).textContent=tasks[0].n+', done.';buildInk($('svg',ink),INK[tasks[0].ink]);
+  const go=(el,kf,dur,ease,extra={})=>el.animate(kf,{duration:R?Math.min(dur,180):dur*k,easing:ease,fill:'forwards',...extra}).finished;
+  // Feedback: the task and done button step back quickly so completion owns the sky. Exit faster than enter.
+  await Promise.all([
+    go(cur,R?[{opacity:1},{opacity:0}]:[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-6px)'}],220,'cubic-bezier(0.23,1,0.32,1)'),
+    go(btn,[{opacity:1},{opacity:0}],220,'cubic-bezier(0.23,1,0.32,1)'),
+    // Narrative: the sun sets. The task's time is over, in the same language as the drain.
+    go(sun,R?[{opacity:1},{opacity:0}]:[{transform:tf(sunXY(P))},{transform:tf(sunXY(1.12))}],760,'cubic-bezier(0.65,0,0.35,1)'),
+    go(warm,[{opacity:P*.9},{opacity:1}],760,'ease')]);
+  // Narrative: one ink line draws the moment. Reduced motion: it fades in whole.
+  if(R){$$('.mg path',ink).forEach(m=>m.style.strokeDashoffset='0');ink.getAnimations().forEach(a=>a.cancel());await go(ink,[{opacity:0},{opacity:1}],180,'ease')}
+  else{ink.getAnimations().forEach(a=>a.cancel());ink.style.opacity=1;await drawInk($('svg',ink),1100*k)}
+  await new Promise(r=>setTimeout(r,(R?600:900)*k));
+  await go(ink,[{opacity:1},{opacity:0}],220,'cubic-bezier(0.23,1,0.32,1)');
+  // Transition: the next row rises from the list into the sky, so you can trace where the new task came from.
+  const rows=$$('#list .row'),first=rows[0],fr=first.getBoundingClientRect(),cr=$('b',cur).getBoundingClientRect();
+  const before=rows.slice(1).map(r=>r.getBoundingClientRect().top),nx=tasks[1];
+  $('b',cur).textContent=nx.n;$('#meta').innerHTML=`until <span class="n">${nx.e}</span>`;$('#t0').textContent=nx.t;$('#t1').textContent=nx.e;
+  $('#sky').removeAttribute('data-late');btn.setAttribute('aria-label','Mark '+nx.n+' done');
+  first.remove();
+  const ease='cubic-bezier(0.32,0.72,0,1)',all=[];
+  cur.getAnimations().forEach(a=>a.cancel());
+  if(R){all.push(go(cur,[{opacity:0},{opacity:1}],180,'ease'),go(sun,[{opacity:0},{opacity:1}],180,'ease'))}
+  else{
+    all.push(go(cur,[{opacity:.3,transform:`translateY(${fr.top-cr.top}px)`},{opacity:1,transform:'none'}],560,ease));
+    sun.getAnimations().forEach(a=>a.cancel());
+    // Transition: a new sun rises for the new block of time.
+    all.push(go(sun,[{transform:tf(sunXY(1.12))},{transform:tf(sunXY(0))}],560,ease,{delay:120*k}));
+    rows.slice(1).forEach((r,i)=>{const dy=before[i]-r.getBoundingClientRect().top;all.push(r.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:480*k,easing:ease,delay:(40+i*25)*k}).finished)});
+  }
+  all.push(go(warm,[{opacity:1},{opacity:0}],560,'ease'));
+  await Promise.all(all);
+  [sun,warm,cur].forEach(el=>el.getAnimations().forEach(a=>a.cancel()));
+  tasks.push(tasks.shift());P=0;$('#t').value=0;warm.style.opacity=0;sun.style.transform=tf(sunXY(0));sun.style.opacity=1;
+  await go(btn,[{opacity:0},{opacity:1}],300,'ease');btn.disabled=false;$('#t').disabled=false;busy=false;
+}
+
+/* time of day strip */
+const moments=[[7.5,'07:30','Morning walk','Pale, cool, the sun is low'],[12.5,'12:30','Lunch prep','Lifted and light'],[15.5,'15:30','Report intro','Warming, afternoon'],[18.75,'18:45','Cook dinner','Dusk, the brand moment'],[22.5,'22:30','Lights low','Night, a moon instead']];
+$('#todstrip').innerHTML=moments.map(m=>{const night=m[0]>21.5,arc=Math.sin(Math.min(Math.max((m[0]-6)/14,0),1)*Math.PI),y=night?30:Math.round(80-arc*58),x=Math.round(20+((m[0]-6)/16)*62);return `<figure><div class="sky" data-h="${m[0]}"><div class="sun ${night?'moon':''}" style="transform:translate(${x}%,0);left:0;top:${y}%"></div><div class="hz"></div><p><span class="n">${m[1]}</span><small>${m[2]}</small></p></div><figcaption>${m[3]}</figcaption></figure>`}).join('');
+$$('#todstrip .sky').forEach(s=>{paint(s,+s.dataset.h);const sun=$('.sun',s);sun.style.left=sun.style.transform.match(/\d+/)[0]+'%';sun.style.transform='none'});
+
+/* weekly progress: each day a small sky, sun height = how much got done */
+const days=[['M',.9],['T',.6],['W',1],['T',.3],['F',.8],['S',.15],['S',.7]];
+$('#week').innerHTML=days.map((d,i)=>`<div class="wd ${i===4?'today':''}"><div class="sky" data-h="${i===4?19:16}"><div class="sun" style="left:50%;top:${Math.round(92-d[1]*64)}%"></div><div class="hz"></div></div>${d[0]}</div>`).join('');
+$$('#week .sky').forEach(s=>paint(s,+s.dataset.h));
+
+/* small interactions */
+$$('#chips .chip').forEach(c=>c.onclick=()=>c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')==='true'?'false':'true'));
+// Feedback: switch thumb travels from moon to sun, so on/off is readable without colour alone.
+$$('.tg').forEach(t=>t.onclick=()=>t.setAttribute('aria-checked',t.getAttribute('aria-checked')==='true'?'false':'true'));
+// Orientation: the segment indicator slides to the choice, so you see where the selection went.
+$$('#seg button').forEach((b,i)=>b.onclick=()=>{$$('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));$('#seg .ind').style.transform=`translateX(${i*100}%)`});
+// Feedback: the check draws itself and the progress bar follows.
+$$('#sets .chk').forEach(c=>c.onclick=()=>{c.setAttribute('aria-checked',c.getAttribute('aria-checked')==='true'?'false':'true');const n=$$('#sets .chk[aria-checked=true]').length;$('.prog i').style.width=Math.round(n/3*100)+'%'});
+$('.prog i').style.transition='width 300ms cubic-bezier(0.23,1,0.32,1)';
+$$('.dock a').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+
+$('#tod').addEventListener('input',e=>setTod(+e.target.value));
+$('#t').addEventListener('input',e=>{if(!busy)setP(e.target.value/100)});
+$('#slow').onclick=e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')};
+$('#replay').onclick=()=>{if(busy)return;while(tasks[0].n!=='Cook dinner')tasks.push(tasks.shift());render()};
+const ro=new ResizeObserver(()=>{if(!busy)setP(P)});
+render();ro.observe($('#scr'));
+}
+</script>
+</body>
+</html>

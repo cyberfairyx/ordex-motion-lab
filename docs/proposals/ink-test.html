@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ordex ink moments test</title>
+<meta name="claude:search" content="A test page for completion illustrations in a calm dark planner style. Hand-drawn doodle icons (cutlery, flag, bookmark, moon, cup) draw themselves on small evening skies when a task is done, next to the earlier code-drawn bowl for comparison. Replay and slow motion controls.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--night:#17101b;--plum:#21162a;--rule:#35273c;--sun:#f6bd94;--petal:#f1e6e9;--mist:#d8c3cb;--dust:#ad9aa9;
+  --ys:'Young Serif',Georgia,serif;--sans:'Atkinson Hyperlegible Next',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--petal);font:17px/1.55 var(--sans);overflow-x:clip}
+h1,h2,p{margin:0}
+.band{padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+h1{font:400 clamp(36px,5vw,52px)/1.05 var(--ys);max-width:18ch;text-wrap:balance}
+.lede{margin-top:14px;max-width:60ch;color:var(--dust);text-wrap:pretty}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:transparent;color:var(--petal);box-shadow:inset 0 0 0 1px var(--rule);font:500 15px/1 var(--sans);cursor:pointer;transition:transform 140ms cubic-bezier(.23,1,.32,1),background-color 150ms ease}
+button:active{transform:scale(.97)}
+button[aria-pressed=true]{background:var(--petal);color:var(--night);box-shadow:none}
+:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;margin-top:32px}
+.card{border-radius:24px;overflow:hidden;background:var(--plum)}
+.sky{position:relative;height:250px;display:grid;place-content:center;justify-items:center;gap:12px;background:linear-gradient(180deg,#24172c 0%,#3a2340 52%,#6e3d4c 100%)}
+.sky::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#8a5a66}
+.sky svg{height:110px;width:auto;overflow:visible}
+.sky p{font:400 19px/1.2 var(--ys)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 12px 12px 18px}
+.meta span{font-size:14px;color:var(--dust)}
+.meta b{display:block;font-weight:500;color:var(--petal);font-size:16px}
+.guide .mk{stroke:rgba(246,189,148,.35)!important}
+.note{margin-top:28px;color:var(--dust);font-size:15px;max-width:70ch}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+  <h1>Ink moments, from a real hand-drawn set</h1>
+  <p class="lede">Doodle Icons by Khushmeen Sidhu, free for personal and commercial use. Each line is a filled hand-drawn shape, so it is revealed through a mask that travels along its own outline. That keeps the wobble and weight of the original drawing. The last card is the bowl I drew in code before, for comparison.</p>
+  <div class="bar">
+    <button id="all" type="button">Replay all</button>
+    <button id="slow" type="button" aria-pressed="false">Slow motion 0.25x</button>
+    <button id="guide" type="button" aria-pressed="false">Show mask path</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Sample tasks. Reduced motion: each drawing fades in whole, no reveal.</p>
+</div></section>
+
+<script id="icons" type="application/json">{"dinner": {"vb": "0 0 77 157", "d": ["M57.01 9.166c-.489-1.05-.977-2.101-1.445-3.155-.957-2.157-2.746-3.682-5.628-4.8a3.155 3.155 0 0 0-2.621-.048 2.854 2.854 0 0 0-1.396 1.943 17.122 17.122 0 0 0-.504 4.127c-.05 3.355-.075 6.711-.099 10.066-.041 5.628-.082 11.45-.257 17.165-.247 8.139-.569 16.408-.88 24.408-.322 8.303-.656 16.889-.908 25.335-.425 14.225-.74 28.688-1.044 42.677l-.252 11.464c-.076 3.489-.074 7.121.01 10.796a8.05 8.05 0 0 0 .806 3.907c.371.616 1.713 2.655 3.428 3.02.218.046.44.07.663.07 1.788 0 3.02-1.616 3.441-3.286.35-1.462.525-2.96.52-4.463.044-6.183.073-12.365.088-18.548.013-3.799.027-7.598.043-11.397.005-.785.056-1.561.115-2.461l.05-.772c1.738 0 3.458.009 5.16.026 4.47.029 8.692.058 12.995-.072 4.971-.149 6.792-2.012 6.957-7.12.01-.818-.031-1.636-.124-2.449l-.057-.647a443.01 443.01 0 0 0-.31-3.493c-.196-2.145-.398-4.363-.53-6.543l-.142-2.374c-.656-11.038-1.34-22.452-3.872-33.448-2.775-12.04-6.032-24.763-10.248-40.036a64.677 64.677 0 0 0-3.96-9.892Zm11.026 97.327H51.479c-.155-10.575.164-21.606.472-32.278.136-4.704.276-9.566.377-14.359.228-11.007.45-22.015.665-33.023l.203-10.247C60.984 43 68.469 73.951 68.034 106.493h.002ZM7.891 26.944c-.378-3.348-.547-6.78-.71-10.104-.075-1.539-.15-3.078-.246-4.616-.04-.648-.078-1.297-.115-1.945-.121-2.123-.247-4.316-.485-6.471a2.818 2.818 0 0 0-1.858-2.16c-.825-.163-1.61.708-2.247 1.411a2.812 2.812 0 0 0-.58 1.688 1541.69 1541.69 0 0 1-.214 6.517c-.205 5.907-.418 12.011-.37 18.021A14.53 14.53 0 0 0 6.513 40.39a32.365 32.365 0 0 0 5.4 3.406c.788.43 1.601.871 2.423 1.35a952.77 952.77 0 0 1-.273 6.891c-.225 5.346-.46 10.873-.476 16.353-.071 19.638-.06 39.604-.048 58.913.005 7.291.008 14.581.01 21.872 0 .247 0 .495-.005.742-.007.764-.015 1.553.047 2.34.22 2.75 1.77 4.57 3.873 4.57h.123c2.192-.073 3.628-1.965 3.662-4.82.017-1.57-.028-3.159-.071-4.695-.038-1.332-.078-2.708-.075-4.058.036-17.297.082-34.593.137-51.89l.04-13.739c.006-2.237.011-4.474.014-6.71.01-5.964.021-12.129.08-18.191.02-1.965.152-3.972.279-5.913.049-.757.098-1.514.141-2.272 6.71-2.418 10.71-7.28 12.946-15.695 2.147-8.083 2.232-16.104 2.035-22.884l-.006-.245c-.013-.716-.029-1.609-.553-2.146-.937-.959-2.035-1.987-3.24-2.053-1.142-.065-2.445 1.313-2.944 2.332a6.056 6.056 0 0 0-.436 2.539c-.009.334-.017.668-.05.99a364.941 364.941 0 0 0-.473 5.031c-.353 3.938-.716 8.008-1.381 11.95-.432 2.55-1.523 5.078-2.579 7.522-.208.482-.416.964-.619 1.444a4.086 4.086 0 0 1-2.29 2.316l-.009-1.102c-.012-1.331-.023-2.59.02-3.835.04-1.185.088-2.37.135-3.556.272-6.792.553-13.816-.502-20.735a7.877 7.877 0 0 0-.945-3.102 3.032 3.032 0 0 0-2.59-1.064c-.987.1-1.646 1.478-1.768 1.754-.165.457-.22.946-.158 1.428.01.163.019.328.014.485-.08 2.182-.16 4.365-.236 6.548-.208 5.892-.424 11.985-.687 17.973-.065 1.444-.254 2.888-.456 4.41-.06.451-.12.905-.178 1.365-4.158-1.653-6.437-4.692-6.953-9.265Z"], "src": "Cutlery"}, "walk": {"vb": "0 0 156 153", "d": ["M12.06 95.126v4.17c.034 15.512.062 31.024.085 46.537a13.093 13.093 0 0 1-.373 3.278c-.618 2.374-2.106 3.583-4.163 3.59-2.057.006-3.646-1.232-4.198-3.542a20.991 20.991 0 0 1-.454-4.271c-.914-33.343-1.013-66.69-.747-100.043.1-12.622-.502-25.25-.824-37.873-.082-3.2 1.068-4.792 4.475-5.499a53.3 53.3 0 0 1 20.494-.336A107.657 107.657 0 0 1 52.61 9.232c9.574 4.425 19.435 7.933 29.944 9.603 16.079 2.557 31.817 1.137 47.434-3.09 5.555-1.504 11.201-2.683 16.834-3.874 1.3-.192 2.625-.146 3.91.138a3.852 3.852 0 0 1 3.327 3.642c.302 2.524.635 5.06.684 7.596.24 12.516.616 25.036.508 37.551-.107 12.402-.679 24.803-1.167 37.2-.178 4.531-2.37 7.851-6.947 9.023-6.754 1.729-13.523 3.414-20.338 4.878-15 3.219-30.009 2.07-44.983-.297-11.744-1.856-23.066-5.251-34.194-9.4-10.102-3.766-20.494-6.415-31.314-7.067-1.295-.076-2.596-.009-4.247-.009ZM146.865 22.54c-.388.019-.773.06-1.155.125-3.613 1.05-7.219 2.129-10.837 3.163-20.222 5.784-40.552 6.85-61.093 1.652-8.65-2.188-16.754-5.705-24.727-9.552A96.608 96.608 0 0 0 22.85 9.746a43.03 43.03 0 0 0-11.843-.223c0 4.408-.096 8.487.019 12.558.304 10.849.825 21.693 1.017 32.545.167 9.413 0 18.832-.018 28.249v3.76c1.519 0 2.604-.033 3.687.006 2.88.106 5.778.07 8.633.398 9.733 1.117 19.037 3.919 28.252 7.168 26.769 9.441 53.981 13.059 81.938 5.712 3.714-.975 7.414-2.002 11.125-3.007 1.432-24.987.241-49.557 1.2-74.373h.003Z"], "src": "Flag"}, "read": {"vb": "0 0 118 155", "d": ["M56.078 107.382a24.388 24.388 0 0 1-2.27 3.092 11068.738 11068.738 0 0 1-37.593 36.879 46.607 46.607 0 0 1-6.945 5.69c-4.228 2.755-7.565 1.092-8.269-3.929a28.523 28.523 0 0 1-.083-3.99c.047-31.296.013-62.592.195-93.888.07-12.31.556-24.62 1.008-36.925.204-2.653.657-5.28 1.352-7.848.737-3.206 1.625-4.067 5.005-4.338C15.348 1.573 22.231.94 29.116.847 54.25.51 79.39.403 104.526.15a26.36 26.36 0 0 1 9.702 1.956 4.122 4.122 0 0 1 2.795 3.446c.238 1.532.342 3.082.311 4.632-1.66 43.152-2.475 86.31-1.263 129.492a64.67 64.67 0 0 1-.859 10.172c-.333 2.52-2.73 4.004-5.494 3.632a11.477 11.477 0 0 1-7.154-3.92c-13.861-15.464-30.797-27.527-46.487-42.178ZM108.63 7.754l-98.131.71c-.13 1.145-.25 1.786-.265 2.43-.15 6.762-.442 13.527-.396 20.288.242 35.4.534 70.801.875 106.2.007.694.1 1.387.188 2.554 1.192-1.108 2.011-1.824 2.779-2.589a60400.464 60400.464 0 0 0 36.784-36.745c4.472-4.479 7.31-4.596 11.998-.48 5.929 5.204 11.953 10.301 17.857 15.534 8.395 7.44 16.717 14.963 25.08 22.44.549.408 1.123.782 1.717 1.122-2.465-44.013.241-87.465 1.514-131.464Z"], "src": "Bookmark"}, "night": {"vb": "0 0 155 146", "d": ["M121.957 103.163c3.924-.235 7.88-.24 11.763-.775 3.195-.44 6.305-1.499 9.451-2.298 1.52-.386 3.011-.935 4.551-1.182 2.256-.361 4.279.252 5.603 2.239 1.247 1.871.939 3.807.008 5.758-4.82 10.107-12.484 17.75-21.347 24.236-10.851 7.941-23.287 11.972-36.505 13.586-12.208 1.493-24.437 1.545-36.528-1.146-17.512-3.897-32.605-11.936-43.809-26.306C4.135 103.155-.099 87.019 1.456 69.298a91.794 91.794 0 0 1 16.518-45.302c5.448-7.781 11.931-14.61 20.099-19.656C41.149 2.437 44.353.862 48.074.665c3.855-.201 5.197 1.718 3.49 5.185-2.436 4.946-4.525 10-5.545 15.456-1.408 7.52-.925 14.948.763 22.37 3.636 15.99 10.606 30.204 22.199 41.961a55.411 55.411 0 0 0 34.493 16.589c6.13.657 12.304.905 18.458 1.34.007-.129.016-.267.025-.403Zm13.209 11.359-.491-.806c-1.78.087-3.569.093-5.339.273-7.831.723-15.713.679-23.535-.131-20.305-1.899-36.814-10.791-49.53-26.676a95.434 95.434 0 0 1-18.967-41.14c-2.258-11.136-2.166-22.053 1.973-32.768.084-.216-.11-.538-.24-1.084-1.43 1.259-2.75 2.3-3.93 3.479-16.264 16.245-24.514 35.947-24.91 58.855-.267 15.321 4.625 28.833 15.16 40.186 9.36 10.086 21.124 15.753 34.308 18.715 12.883 2.895 25.882 2.635 38.833.492 10.436-1.726 20.134-5.442 28.533-12.023 2.874-2.247 5.433-4.902 8.135-7.372Z"], "src": "Night"}, "tea": {"vb": "0 0 157 127", "d": ["M110.141 105.576c-13.427 15.983-31.731 21.345-52.3 20.885-9.798-.219-19.288-2.174-28.19-6.465a46.053 46.053 0 0 1-20.39-19.271C1.312 86.724-1.514 71.802 1.426 55.905c.529-2.855 1.357-5.208 4.351-7.113 8.918-5.672 18.82-8.228 28.944-9.774 17.535-2.679 35.237-3.504 52.905-1.541a249.313 249.313 0 0 1 26.348 4.701c6.899 1.53 7.187 2.265 8.325 8.85 2.527-.952 4.988-2.187 7.591-2.804 8.038-1.903 16.146 1.47 21.081 8.633 8.341 12.108 8.926 34.037-9.373 46.551-6.965 4.763-14.536 7.7-23.131 5.66-2.762-.654-5.31-2.197-8.326-3.492ZM7.486 60.778A63.993 63.993 0 0 0 18.153 99.43a34.688 34.688 0 0 0 16.08 13.508c18.943 7.651 37.885 7.86 56.495-1.138a35.301 35.301 0 0 0 16.441-15.917c6.118-11.93 7.445-24.727 6.994-38.035-2.742.99-5.215 2.297-7.836 2.756-8.27 1.444-16.564 3.348-24.902 3.67-24.654.944-49.336 1.208-73.939-3.496Zm4.6-7.333.158 1.066c2.653.448 5.293 1.19 7.96 1.296 18.213.722 36.426 1.602 54.65 1.826 9.691.119 19.433-.736 28.828-3.577a24.053 24.053 0 0 0 5.337-2.383 2.886 2.886 0 0 0 1.152-2.385 3 3 0 0 0-1.909-1.797c-2.823-.802-5.683-1.696-8.582-1.952-8.8-.776-17.616-1.465-26.44-1.833-17.342-.722-34.473.748-51.129 5.956-3.405 1.064-6.688 2.512-10.026 3.783Zm109.833 7.49c1.318-.385 2.015-.618 2.726-.791 7.192-1.757 14.243 1.583 16.761 8.05a21.062 21.062 0 0 1 .722 12.893c-2.963 11.922-14.745 18.968-27.214 16.346l-1.104 2.565c3.955.512 7.671 1.731 11.189 1.308 9.801-1.181 16.802-6.896 20.447-15.877 3.534-8.7 2.531-17.469-2.93-25.255-4.742-6.757-16.04-6.535-20.597.761Zm-3.622 30.122c11.12 1.465 20.482-10 16.742-20.845-1.54-4.469-8.573-6.507-12.076-3.428a4.04 4.04 0 0 0-1.035 2.25c-1.237 7.267-2.408 14.546-3.631 22.023ZM71.56 23.64c-.139 3.938-1.082 6.988-3.582 9.144a5.47 5.47 0 0 1-4.081.964c-1.898-.354-2.02-2.356-1.505-3.75 1.809-4.899.83-9.465-.483-14.325-1.291-4.775.314-9.48 2.958-13.69.985-1.565 2.384-2.411 4.135-1.53 1.679.845 1.707 2.511 1.02 3.997-2.253 4.9-2.057 9.63.342 14.452.803 1.608.915 3.557 1.196 4.738ZM30.75 33.957c.056-.463.192-.912.4-1.33 2.29-3.373 1.334-6.563-.269-9.874-3.256-6.729-2.277-12.888 2.75-18.39.583-.64 1.21-1.517 1.949-1.677 1.265-.273 2.953-.556 3.887.052 1.417.919.688 2.384-.175 3.705a52.397 52.397 0 0 0-3.295 5.984c-1.283 2.67-.576 5.26.393 7.91a38.718 38.718 0 0 1 2.372 8.419c.437 3.556-1.623 6.741-4.28 7.78-2.261.883-3.829-.097-3.733-2.579ZM81.278 21.51c-.642-2.405-1.146-4.746-1.895-7.004-1.516-4.566-.225-8.598 2.166-12.438C82.563.438 84.08-.589 85.965.37c1.983 1.008 1.302 2.779.59 4.29a10.222 10.222 0 0 0 .286 9.697c2.637 5.044 2.775 10.163-1.216 14.619-1.293 1.444-3.297 2.438-5.164 3.12-1.477.54-2.57-.262-1.932-2.173.93-2.77 1.817-5.554 2.749-8.412ZM53.649 2.895a28.92 28.92 0 0 1-.979 2.725c-1.764 3.652-1.354 7.133.568 10.608 1.872 3.385 3.243 7.039 2.647 10.923a14.668 14.668 0 0 1-2.662 6.074c-.578.802-2.649 1.154-3.703.772-.734-.262-1.436-2.25-1.212-3.255 1.127-5.042.16-9.571-2.013-14.205-2.441-5.206-1.255-10.268 2.46-14.574.677-.787 2.224-1.108 3.358-1.086.538.01 1.05 1.339 1.536 2.018Z"], "src": "CoffeeCup1"}}</script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const ICONS=JSON.parse($('#icons').textContent);
+const NS='http://www.w3.org/2000/svg';
+const moments=[['dinner','Cook dinner','Nutrition'],['walk','Evening walk','Workouts'],['read','Read for a bit','Planner'],['night','Lights low','Health'],['tea','Tea after the call','Planner']];
+const oldBowl='M13 45.5 C31 47.8 72 48.4 107.5 44 C105 60 94 73.5 74 76.8 C64 78.2 50 78 41 75.2 C25 70 16.5 59 13 45.5 M47.5 36 C41 28.5 52.6 24 46 14.5 C44.5 12.2 45 10 46.5 8.6 M66 35.4 C59.8 27 72.2 22.4 64.4 12 M38 83.5 C55 85.8 70 85.4 84.5 83';
+const slow=()=>$('#slow').getAttribute('aria-pressed')==='true'?4:1;
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Split a filled outline into its contours by sampling it, so each contour can carry its own mask stroke. */
+function contours(path){
+  const L=path.getTotalLength(),step=1.2,pts=[];let cur=[],prev=null;
+  for(let s=0;s<=L;s+=step){const p=path.getPointAtLength(s);if(prev&&Math.hypot(p.x-prev.x,p.y-prev.y)>step*3){pts.push(cur);cur=[]}cur.push(p);prev=p}
+  if(cur.length)pts.push(cur);
+  const boxes=pts.map(c=>{const xs=c.map(p=>p.x),ys=c.map(p=>p.y);return{x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys),c}});
+  // Skip inner edges of a stroke: a contour that sits inside a slightly larger one is covered by that one's mask.
+  return boxes.filter((a,i)=>a.c.length>4&&!boxes.some((b,j)=>j!==i&&b.x0<=a.x0+1&&b.y0<=a.y0+1&&b.x1>=a.x1-1&&b.y1>=a.y1-1&&(b.x1-b.x0)-(a.x1-a.x0)<22&&(b.y1-b.y0)-(a.y1-a.y0)<22&&(b.x1-b.x0)*(b.y1-b.y0)>(a.x1-a.x0)*(a.y1-a.y0))).map(b=>b.c);
+}
+
+let uid=0;
+function buildIcon(svg,ic){
+  const id='m'+(uid++);
+  svg.setAttribute('viewBox',ic.vb);
+  svg.innerHTML=`<defs><mask id="${id}" maskUnits="userSpaceOnUse"><g class="mg" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"></g></mask></defs><path class="art" fill="var(--petal)" mask="url(#${id})"/><g class="dbg" fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"></g>`;
+  const art=$('.art',svg);art.setAttribute('d',ic.d.join(' '));
+  const cs=contours(art),mg=$('.mg',svg),dbg=$('.dbg',svg);
+  cs.forEach(c=>{const d='M'+c.map(p=>p.x.toFixed(1)+' '+p.y.toFixed(1)).join('L');
+    const m=document.createElementNS(NS,'path');m.setAttribute('d',d);m.setAttribute('pathLength','1');mg.appendChild(m);
+    const g=m.cloneNode();g.setAttribute('class','mk');g.setAttribute('stroke','transparent');dbg.appendChild(g)});
+}
+function buildStroke(svg){
+  svg.setAttribute('viewBox','0 0 120 90');
+  svg.innerHTML=`<path class="art" pathLength="1" d="${oldBowl}" fill="none" stroke="var(--petal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+
+/* Narrative: the drawing appears the way a hand would make it, one line after another, then the words settle in. */
+async function play(card){
+  const k=slow(),R=reduced(),svg=$('svg',card),label=$('p',$('.sky',card)),D=1100*k;
+  [svg,label,...svg.querySelectorAll('path')].forEach(el=>el.getAnimations().forEach(a=>a.cancel()));
+  label.style.opacity=0;
+  if(R){svg.animate([{opacity:0},{opacity:1}],{duration:200,fill:'forwards'});label.animate([{opacity:0},{opacity:1}],{duration:200,fill:'forwards'});return}
+  svg.style.opacity=1;
+  const masks=$$('.mg path',svg),guides=$$('.dbg path',svg);
+  let runs=[];
+  if(masks.length){
+    const lens=masks.map(m=>{const n=m.getAttribute('d').split('L').length;return n}),tot=lens.reduce((a,b)=>a+b,0);let t=0;
+    masks.forEach((m,i)=>{const dur=D*lens[i]/tot;
+      // Each contour reveals in drawing order; overlap a little so the hand never seems to stop.
+      [m,guides[i]].forEach(el=>runs.push(el.animate([{strokeDasharray:'1 1',strokeDashoffset:1},{strokeDasharray:'1 1',strokeDashoffset:0}],{duration:dur*1.15,delay:Math.max(0,t-dur*.1),easing:'cubic-bezier(0.45,0,0.35,1)',fill:'both'}).finished));
+      t+=dur});
+  }else{
+    runs.push($('.art',svg).animate([{strokeDasharray:'1 1',strokeDashoffset:1},{strokeDasharray:'1 1',strokeDashoffset:0}],{duration:D,easing:'cubic-bezier(0.65,0,0.35,1)',fill:'both'}).finished);
+  }
+  await Promise.all(runs);
+  label.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:300*k,easing:'cubic-bezier(0.23,1,0.32,1)',fill:'forwards'});
+}
+
+const cards=[...moments.map(m=>({key:m[0],t:m[1],mod:m[2]})),{key:'old',t:'Before: drawn in code',mod:'For comparison'}];
+$('#grid').innerHTML=cards.map(c=>`<article class="card" data-k="${c.key}"><div class="sky"><svg aria-hidden="true"></svg><p>${c.key==='old'?'Lunch prep, done.':c.t+', done.'}</p></div><div class="meta"><span><b>${c.t}</b>${c.mod}${ICONS[c.key]?' · '+ICONS[c.key].src:''}</span><button type="button">Replay</button></div></article>`).join('');
+$$('.card').forEach(card=>{const k=card.dataset.k;if(k==='old')buildStroke($('svg',card));else buildIcon($('svg',card),ICONS[k]);$('button',card).onclick=()=>play(card)});
+$('#all').onclick=()=>$$('.card').forEach((c,i)=>setTimeout(()=>play(c),i*120));
+$('#slow').onclick=e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')};
+$('#guide').onclick=e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));document.body.classList.toggle('guide',on)};
+const start=()=>$('#all').click();
+document.fonts.ready.then(start);
+}
+</script>
+</body>
+</html>

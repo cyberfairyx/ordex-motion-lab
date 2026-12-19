@@ -1,0 +1,18 @@
+/* Scaffold styles, now on Dusk tokens (src/tokens/tokens.css). Lab chrome only; experiments style themselves. */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--c-night); color: var(--c-petal); font: var(--fs-body-lg)/var(--lh-body) var(--font-sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; line-height: var(--lh-tight); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--c-sun); outline-offset: 3px; }
+.lab { max-width: 960px; margin: 0 auto; padding: var(--sp-6); }
+.lab-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 48px; }
+.lab-wordmark { font-family: var(--font-serif); text-decoration: none; font-size: var(--fs-heading); }
+.lab-nav { display: flex; gap: var(--sp-5); }
+.lede { max-width: 60ch; color: var(--c-dust); }
+.experiment-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--sp-4); }
+.experiment-card { display: block; padding: var(--sp-5); background: var(--c-plum); border-radius: var(--r-card); text-decoration: none; height: 100%; transition: background-color 150ms ease; }
+@media (hover: hover) and (pointer: fine) { .experiment-card:hover { background: var(--c-raise); } }
+.experiment-card h2 { font-size: var(--fs-heading); margin: var(--sp-2) 0; }
+.experiment-card p { color: var(--c-dust); margin: 0 0 var(--sp-3); }
+.experiment-number { font-family: var(--font-serif); color: var(--c-mist); }
+.experiment-functions { font-size: var(--fs-small); color: var(--c-dust); }

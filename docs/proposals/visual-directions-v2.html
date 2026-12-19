@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ordex visual directions v2</title>
+<meta name="claude:search" content="A comparison page with three new visual directions for a calm, ADHD-friendly life planner app. Each direction shows a working phone mock-up of a planned day with a time-remaining ring and a self-drawing ink moment, plus its colour, type, surface and motion tokens. A design direction board or style tile comparison.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inclusive+Sans&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ecebe7,#121211);--ink:light-dark(#18181a,#ededea);--mut:light-dark(#5d5d60,#a3a3a0);--line:light-dark(#d6d5d0,#2a2a28)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Schibsted Grotesk',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding-block:clamp(28px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3,p{margin:0}
+header h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance;max-width:18ch}
+header p{margin-top:14px;max-width:62ch;color:var(--mut);text-wrap:pretty}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;align-items:center}
+.nav a,.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:500;background:transparent;font:500 15px/1 inherit;cursor:pointer;transition:transform 140ms cubic-bezier(.23,1,.32,1),background-color 150ms ease}
+.nav a:active,.chip:active{transform:scale(.97)}
+.nav i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.nav a:hover,.chip:hover{background:light-dark(#fff,#1f1f1d)}.chip[aria-pressed=true]:hover{background:var(--ink)}}
+
+/* direction bands carry their own fixed palette in both themes */
+.dir{background:var(--d-bg);color:var(--d-ink);color-scheme:var(--d-scheme)}
+.grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.phonecol{justify-self:center;width:100%;max-width:380px}}
+.dname{font-family:var(--f-d);font-weight:var(--w-d);font-stretch:var(--s-d,100%);font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:var(--t-d,0)}
+.idea{margin-top:12px;font-family:var(--f-b);font-size:18px;line-height:1.5;max-width:56ch;color:var(--d-mut);text-wrap:pretty}
+.sec{margin-top:32px}
+.sec h3{font:600 15px/1.3 var(--f-b);color:var(--d-mut);margin-bottom:12px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.sw div{border-radius:var(--r-s);overflow:hidden;background:var(--d-s1);box-shadow:var(--d-edge)}
+.sw b{display:block;height:64px;box-shadow:inset 0 0 0 1px rgba(128,128,128,.28)}
+.sw span{display:block;padding:8px 10px 10px;font:14px/1.35 var(--f-b)}
+.sw small{display:block;color:var(--d-mut);font-size:13px;font-variant-numeric:tabular-nums}
+.type{display:grid;gap:6px;padding:20px;border-radius:var(--r-l);background:var(--d-s1);box-shadow:var(--d-edge)}
+.type .big{font-family:var(--f-d);font-weight:var(--w-d);font-stretch:var(--s-d,100%);font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:var(--t-d,0)}
+.type .body{font:17px/1.55 var(--f-b);max-width:46ch}
+.type .meta{font:14px/1.4 var(--f-b);color:var(--d-mut)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.facts div{padding:14px 16px;border-radius:var(--r-s);background:var(--d-s1);box-shadow:var(--d-edge);font:15px/1.45 var(--f-b)}
+.facts strong{display:block;font-weight:700;margin-bottom:4px}
+.facts .risk strong{color:var(--d-acc-ink)}
+
+/* phone */
+.phone{width:100%;max-width:360px;aspect-ratio:9/19;border-radius:48px;padding:10px;background:#0b0b0b;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 60px -20px rgba(0,0,0,.45)}
+.scr{position:relative;height:100%;border-radius:38px;overflow:hidden;background:var(--d-bg);color:var(--d-ink);font-family:var(--f-b);display:flex;flex-direction:column;padding:14px 18px 10px}
+.stat{display:flex;justify-content:space-between;font:600 13px/1 var(--f-b);padding:6px 8px 0;font-variant-numeric:tabular-nums}
+.date{margin-top:22px;font-size:14px;color:var(--d-mut)}
+.ttl{margin-top:2px;font-family:var(--f-d);font-weight:var(--w-d);font-stretch:var(--s-d,100%);font-size:28px;line-height:1.08;letter-spacing:var(--t-d,0)}
+.now{position:relative;margin-top:16px;padding:16px;border-radius:var(--r-l);background:var(--d-now);color:var(--d-now-ink);box-shadow:var(--d-now-edge);min-height:132px}
+.nowb{display:flex;gap:14px;align-items:center}
+.ring{flex:none;width:64px;height:64px}
+.ring circle{fill:none;stroke-width:6}
+.ring .tr{stroke:var(--d-track)}
+.ring .fg{stroke:var(--d-acc);stroke-linecap:round;transform:rotate(-90deg);transform-origin:center}
+.nowt{flex:1;min-width:0}
+.nowt small{display:block;font-size:13px;color:var(--d-now-mut)}
+.nowt b{display:block;font-size:19px;line-height:1.2;margin-top:2px}
+.mark{background:var(--d-mark);padding:0 4px;margin:0 -4px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.nowt span{display:block;font-size:14px;margin-top:4px;color:var(--d-now-mut)}
+.done{margin-top:14px;width:100%;min-height:44px;border:0;border-radius:var(--r-btn);background:var(--d-btn);color:var(--d-btn-ink);font:700 15px/1 var(--f-b);cursor:pointer;box-shadow:var(--d-btn-edge);transition:transform 140ms cubic-bezier(.23,1,.32,1),box-shadow 140ms ease}
+.done:active{transform:scale(.97);box-shadow:var(--d-btn-press,var(--d-btn-edge))}
+.done:disabled{cursor:default}
+.ink{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:6px;opacity:0;pointer-events:none}
+.ink svg{width:92px;height:80px}
+.ink path{fill:none;stroke:var(--d-acc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ink p{font-size:15px;font-weight:700}
+.list{margin-top:14px;display:grid;gap:2px}
+.row{display:grid;grid-template-columns:48px 10px minmax(0,1fr);gap:10px;align-items:center;padding:10px 4px;border-bottom:var(--d-rule)}
+.row time{font-size:13px;color:var(--d-mut);font-variant-numeric:tabular-nums}
+.row i{width:8px;height:8px;border-radius:50%;background:var(--d-sup)}
+.row b{font-weight:500;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row b small{display:block;font-weight:400;font-size:13px;color:var(--d-mut)}
+.later{margin-top:12px;padding:10px 12px;border-radius:var(--r-s);background:var(--d-s1);box-shadow:var(--d-edge);font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.later span{color:var(--d-mut)}
+.tabs{margin-top:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));text-align:center;font-size:12px;padding-top:10px;border-top:var(--d-rule);color:var(--d-mut)}
+.tabs span{padding:6px 0 2px}
+.tabs .on{color:var(--d-ink);font-weight:700}
+.tabs .on::before{content:"";display:block;width:16px;height:3px;border-radius:2px;margin:0 auto 5px;background:var(--d-acc)}
+.tabs span:not(.on)::before{content:"";display:block;width:16px;height:3px;margin:0 auto 5px}
+.under{display:flex;gap:8px;margin-top:14px;justify-content:center;flex-wrap:wrap}
+.under .chip{border-color:var(--d-line);color:var(--d-ink)}
+.note{font:13px/1.4 var(--f-b);color:var(--d-mut);text-align:center;margin-top:8px}
+
+/* direction palettes */
+#dusk{--d-scheme:dark;--d-bg:#1c1420;--d-s1:#271c2c;--d-ink:#f4eaf0;--d-mut:#b8a5b5;--d-line:#3d2e43;--d-acc:#f4a68e;--d-acc-ink:#f4a68e;--d-sup:#b9a6ec;--d-track:#3a2b40;--d-now:#2e2134;--d-now-ink:#f4eaf0;--d-now-mut:#c3b0c0;--d-mark:transparent;--d-btn:#f4a68e;--d-btn-ink:#2a1610;--d-edge:none;--d-now-edge:none;--d-btn-edge:none;--d-rule:1px solid #2f2335;--r-l:24px;--r-s:14px;--r-btn:999px;--f-d:'Young Serif',Georgia,serif;--w-d:400;--t-d:-.01em;--f-b:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',system-ui,sans-serif}
+#index{--d-scheme:light;--d-bg:#ffffff;--d-s1:#f4f4f1;--d-ink:#141416;--d-mut:#64646a;--d-line:#dcdcd6;--d-acc:#2a46ff;--d-acc-ink:#2a46ff;--d-sup:#141416;--d-track:#e3e5f5;--d-now:#ffffff;--d-now-ink:#141416;--d-now-mut:#64646a;--d-mark:#fff27a;--d-btn:#2a46ff;--d-btn-ink:#ffffff;--d-edge:inset 0 0 0 1px #e6e6e1;--d-now-edge:inset 0 0 0 1.5px #141416;--d-btn-edge:none;--d-rule:1px solid #ececE8;--r-l:10px;--r-s:6px;--r-btn:6px;--f-d:'Schibsted Grotesk',system-ui,sans-serif;--w-d:800;--t-d:-.03em;--f-b:'Inclusive Sans',system-ui,sans-serif}
+#stone{--d-scheme:light;--d-bg:#dcd8cf;--d-s1:#e9e6df;--d-ink:#1b1b19;--d-mut:#5a5750;--d-line:#bdb8ad;--d-acc:#ff5a1f;--d-acc-ink:#c23d0c;--d-sup:#1b1b19;--d-track:#3a3a36;--d-now:#22221f;--d-now-ink:#f2efe8;--d-now-mut:#b3afa6;--d-mark:transparent;--d-btn:#ff5a1f;--d-btn-ink:#1b1b19;--d-edge:0 1px 0 rgba(255,255,255,.7) inset,0 1px 2px rgba(40,35,25,.12),0 0 0 1px rgba(40,35,25,.06);--d-now-edge:0 10px 24px -12px rgba(0,0,0,.5);--d-btn-edge:0 2px 0 #b8400f;--d-btn-press:0 0 0 #b8400f;--d-rule:1px solid #c9c4ba;--r-l:20px;--r-s:12px;--r-btn:12px;--f-d:'Archivo',system-ui,sans-serif;--w-d:800;--s-d:118%;--t-d:-.02em;--f-b:'Lexend',system-ui,sans-serif}
+#stone .phone{background:#2a2925}
+
+/* compare */
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+@media(max-width:860px){.cmp{grid-template-columns:minmax(0,1fr)}}
+.cmp article{border-radius:16px;padding:20px;background:var(--c);color:var(--ci)}
+.cmp h3{font:700 22px/1.15 'Schibsted Grotesk',sans-serif}
+.cmp ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.cmp li+li{margin-top:6px}
+h2{font-weight:800;font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.02em}
+.foot{color:var(--mut);font-size:14px;margin-top:20px;max-width:70ch}
+@media (prefers-reduced-motion:reduce){*{transition-duration:1ms!important}}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+  <h1>Three new directions for Ordex</h1>
+  <p>Each one is a working screen, not a mood board. Tap "Mark done" in a phone to see how that direction completes a task and hands off to the next one: same choreography, different personality. None of them borrow from the current Ordex look.</p>
+  <div class="nav">
+    <a href="#dusk"><i style="background:#1c1420;box-shadow:inset 0 0 0 3px #f4a68e"></i>Dusk</a>
+    <a href="#index"><i style="background:#fff;box-shadow:inset 0 0 0 3px #2a46ff"></i>Index card</a>
+    <a href="#stone"><i style="background:#dcd8cf;box-shadow:inset 0 0 0 3px #ff5a1f"></i>Stone</a>
+    <button class="chip" id="slow" aria-pressed="false" type="button">Slow motion 0.25x</button>
+  </div>
+</div></header>
+
+<section class="band dir" id="dusk"><div class="wrap grid">
+  <div class="phonecol"><div class="ph"></div></div>
+  <div>
+    <h2 class="dname">Dusk</h2>
+    <p class="idea">The app as a quiet evening room. Deep plum instead of black, warm peach for the one thing that matters now, lilac for everything else. Nothing has an outline; surfaces are soft filled shapes, like cushions. Built for the end of a long day when your brain is full.</p>
+    <div class="sec"><h3>Colour</h3><div class="sw"></div></div>
+    <div class="sec"><h3>Type: Young Serif + Atkinson Hyperlegible Next</h3><div class="type">
+      <div class="big">You did three things today.</div>
+      <div class="body">Up next: a 20 minute walk at 13:00. Your afternoon is clear after the dentist call.</div>
+      <div class="meta">Body is Atkinson, built for low vision readers by the Braille Institute.</div>
+    </div></div>
+    <div class="sec"><h3>Surfaces and motion</h3><div class="facts">
+      <div><strong>Shape</strong>Big soft radii (24 / 14), pill buttons, no borders, depth from tone only.</div>
+      <div><strong>Motion feel</strong>Unhurried. Drawer curve, 420ms travel, ink draws in 900ms. Things settle, they don't snap.</div>
+      <div class="risk"><strong>Watch out</strong>Dark plum is moody; may read as "night mode" rather than a brand. Needs a light sibling for daytime use.</div>
+    </div></div>
+  </div>
+</div></section>
+
+<section class="band dir" id="index"><div class="wrap grid">
+  <div class="phonecol"><div class="ph"></div></div>
+  <div>
+    <h2 class="dname">Index card</h2>
+    <p class="idea">A paper planner that someone keeps really tidy. Bright white, graphite text, one ballpoint blue for actions, and a highlighter stroke for the task you're on. Hairline rules instead of cards, small corners, tight bold headings. Feels like getting your life onto one sheet.</p>
+    <div class="sec"><h3>Colour</h3><div class="sw"></div></div>
+    <div class="sec"><h3>Type: Schibsted Grotesk + Inclusive Sans</h3><div class="type">
+      <div class="big">You did three things today.</div>
+      <div class="body">Up next: a 20 minute walk at 13:00. Your afternoon is clear after the dentist call.</div>
+      <div class="meta">Body is Inclusive Sans, designed for legibility with open, distinct letterforms.</div>
+    </div></div>
+    <div class="sec"><h3>Surfaces and motion</h3><div class="facts">
+      <div><strong>Shape</strong>Small radii (10 / 6), 1px rules, one outlined "now" card. Flat, no shadows.</div>
+      <div><strong>Motion feel</strong>Crisp and quick. Strong ease-out, 220ms travel, ink in 600ms. Like turning a page.</div>
+      <div class="risk"><strong>Watch out</strong>Bright white can be harsh at night and in dim rooms. Needs a careful dark theme (graphite paper, not black).</div>
+    </div></div>
+  </div>
+</div></section>
+
+<section class="band dir" id="stone"><div class="wrap grid">
+  <div class="phonecol"><div class="ph"></div></div>
+  <div>
+    <h2 class="dname">Stone</h2>
+    <p class="idea">A well made physical object, like a kitchen timer or a good radio. Warm concrete ground, a charcoal block for the current task, one signal orange that only appears on the thing you can press or the time that's passing. Buttons have real depth and press down.</p>
+    <div class="sec"><h3>Colour</h3><div class="sw"></div></div>
+    <div class="sec"><h3>Type: Archivo Expanded + Lexend</h3><div class="type">
+      <div class="big">You did three things today.</div>
+      <div class="body">Up next: a 20 minute walk at 13:00. Your afternoon is clear after the dentist call.</div>
+      <div class="meta">Body is Lexend, designed to reduce visual stress and improve reading fluency.</div>
+    </div></div>
+    <div class="sec"><h3>Surfaces and motion</h3><div class="facts">
+      <div><strong>Shape</strong>Medium radii (20 / 12), raised tiles with a light top edge, buttons with a pressable lip.</div>
+      <div><strong>Motion feel</strong>Tactile. Short travel (260ms) with a tiny settle at the end, ink in 700ms. Like a dial clicking into place.</div>
+      <div class="risk"><strong>Watch out</strong>Orange is close to "urgent". It must stay rare: never on warnings, never pulsing.</div>
+    </div></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>How they differ</h2>
+  <div class="cmp">
+    <article style="--c:#1c1420;--ci:#f4eaf0"><h3>Pick Dusk if</h3><ul><li>Calm and care are the headline</li><li>You want the strongest "not a productivity tool" feel</li><li>Motion should feel slow and soothing</li></ul></article>
+    <article style="--c:#ffffff;--ci:#141416"><h3>Pick Index card if</h3><ul><li>Clarity and order are the headline</li><li>You want the most legible, least decorated UI</li><li>Motion should feel crisp, like paper</li></ul></article>
+    <article style="--c:#22221f;--ci:#f2efe8"><h3>Pick Stone if</h3><ul><li>You want the most distinctive portfolio piece</li><li>Fitness users matter as much as calm users</li><li>Motion should feel physical and tactile</li></ul></article>
+  </div>
+  <p class="foot">Mixing is fine: for example Index card's structure with Dusk's palette as the dark theme. Task names and times in the phones are sample content. All three respect reduced motion: the handoff becomes a short crossfade and the ink appears without drawing.</p>
+</div></section>
+
+<script>
+{
+const D={
+  dusk:{sw:[['Plum night','Ground','#1c1420'],['Velvet','Surface','#271c2c'],['Petal','Text','#f4eaf0'],['Peach','Now, actions','#f4a68e'],['Lilac','Everything else','#b9a6ec'],['Dust','Secondary text','#b8a5b5']],
+    move:420,exit:240,ink:900,ease:'cubic-bezier(0.32,0.72,0,1)',hold:900},
+  index:{sw:[['Paper','Ground','#ffffff'],['Card','Surface','#f4f4f1'],['Graphite','Text','#141416'],['Ballpoint','Actions, time','#2a46ff'],['Highlighter','Current task','#fff27a'],['Pencil','Secondary text','#64646a']],
+    move:220,exit:150,ink:600,ease:'cubic-bezier(0.23,1,0.32,1)',hold:700},
+  stone:{sw:[['Concrete','Ground','#dcd8cf'],['Limestone','Raised tile','#e9e6df'],['Charcoal','Text, now block','#1b1b19'],['Signal','Press, time left','#ff5a1f'],['Slate','Secondary text','#5a5750'],['Grout','Rules','#bdb8ad']],
+    move:260,exit:160,ink:700,ease:'cubic-bezier(0.22,1.18,0.36,1)',hold:800}
+};
+const tasks=[['12:30','Lunch prep','Nutrition','about 20 min left',38],['13:00','Walk around the block','Workouts','about 20 min',0],['14:30','Call the dentist','Planner','about 10 min',0],['16:00','Write the report intro','Planner','about 45 min',0]];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sp=()=>$('#slow').getAttribute('aria-pressed')==='true'?4:1;
+const cup='<path pathLength="1" d="M18 34 H66 C66 52 56 64 42 64 C28 64 18 52 18 34 Z M66 40 C76 40 78 50 68 52 M34 26 C30 20 38 16 34 8 M46 26 C42 20 50 16 46 8 M12 70 H72"/>';
+
+function ring(left){return `<svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="tr" cx="32" cy="32" r="26"/><circle class="fg" cx="32" cy="32" r="26" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${left}"/></svg>`}
+function nowHTML(t){return `${ring(t[4])}<div class="nowt"><small>Now, ${t[0]}</small><b><span class="mark">${t[1]}</span></b><span>${t[3]}</span></div>`}
+function rowHTML(t){return `<div class="row"><time>${t[0]}</time><i></i><b>${t[1]}<small>${t[2]}</small></b></div>`}
+function phone(){return `<div class="phone"><div class="scr">
+  <div class="stat"><span>9:41</span><span>Thu</span></div>
+  <p class="date">Thursday 18 December</p>
+  <p class="ttl">Your day, planned</p>
+  <div class="now"><div class="nowb">${nowHTML(tasks[0])}</div>
+    <button class="done" type="button">Mark done</button>
+    <div class="ink"><svg viewBox="0 0 84 78" aria-hidden="true">${cup}</svg><p>Lunch prep, done</p></div></div>
+  <div class="list">${tasks.slice(1).map(rowHTML).join('')}</div>
+  <div class="later"><b>Later</b><span>2 items moved to tomorrow</span></div>
+  <div class="tabs"><span class="on">Plan</span><span>Food</span><span>Move</span><span>Progress</span><span>Health</span></div>
+</div></div>
+<div class="under"><button class="chip replay" type="button">Replay</button></div>`}
+
+function build(sec){
+  const d=D[sec.id];
+  $('.sw',sec).innerHTML=d.sw.map(s=>`<div><b style="background:${s[2]}"></b><span>${s[0]}<small>${s[1]} · ${s[2]}</small></span></div>`).join('');
+  $('.ph',sec).innerHTML=phone();
+  $('.done',sec).onclick=()=>complete(sec);
+  $('.replay',sec).onclick=()=>{$('.ph',sec).innerHTML='';build(sec)};
+}
+
+async function complete(sec){
+  const d=D[sec.id],k=sp(),R=reduced(),btn=$('.done',sec),body=$('.nowb',sec),ink=$('.ink',sec),path=$('.ink path',sec);
+  btn.disabled=true;
+  const fade=(el,a,b,dur,extra)=>el.animate([{opacity:a,...(extra?.[0]||{})},{opacity:b,...(extra?.[1]||{})}],{duration:dur*k,easing:d.ease,fill:'forwards'}).finished;
+  // Feedback: the current task leaves quickly so the "done" moment owns the card. Exit is faster than enter.
+  await Promise.all([fade(body,1,0,R?150:d.exit,R?null:[{transform:'translateY(0)'},{transform:'translateY(-6px)'}]),fade(btn,1,0,R?150:d.exit)]);
+  // Narrative: single-line ink draws itself. Reduced motion: it appears with a fade, no drawing.
+  ink.style.opacity=1;
+  if(R){await fade(ink,0,1,200)}else{await path.animate([{strokeDasharray:1,strokeDashoffset:1},{strokeDasharray:1,strokeDashoffset:0}],{duration:d.ink*k,easing:'cubic-bezier(0.65,0,0.35,1)',fill:'forwards'}).finished}
+  await new Promise(r=>setTimeout(r,d.hold*k));
+  await fade(ink,1,0,R?150:d.exit);
+  // Transition: the next row travels up into the now card so the handoff is traceable, not a swap.
+  const rows=$$('.row',sec),first=rows[0],nowEl=$('.now',sec);
+  const fr=first.getBoundingClientRect(),nr=nowEl.getBoundingClientRect();
+  const before=rows.slice(1).map(r=>r.getBoundingClientRect().top);
+  body.innerHTML=nowHTML([tasks[1][0],tasks[1][1],tasks[1][2],tasks[1][3]+' left',100]);
+  first.remove();
+  const ani=[];
+  if(R){ani.push(fade(body,0,1,200))}else{
+    body.style.opacity=1;
+    ani.push(body.animate([{transform:`translateY(${fr.top-nr.top-16}px)`,opacity:.4},{transform:'translateY(0)',opacity:1}],{duration:d.move*k,easing:d.ease,fill:'forwards'}).finished);
+    rows.slice(1).forEach((r,i)=>{const dy=before[i]-r.getBoundingClientRect().top;ani.push(r.animate([{transform:`translateY(${dy}px)`},{transform:'translateY(0)'}],{duration:d.move*k,easing:d.ease,delay:(30+i*20)*k}).finished)});
+  }
+  await Promise.all(ani);
+  // Feedback + transition: the fresh ring fills from empty, showing a full block of time ahead.
+  const fg=$('.fg',sec);
+  if(!R)fg.animate([{strokeDashoffset:100},{strokeDashoffset:0}],{duration:d.move*2*k,easing:d.ease});
+  fg.setAttribute('stroke-dashoffset','0');
+  // Feedback: the action comes back for the new task, so the card never looks broken.
+  btn.disabled=false;btn.onclick=()=>$('.replay',sec).click();await fade(btn,0,1,R?150:d.move);
+}
+
+$$('.dir').forEach(build);
+$('#slow').onclick=e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')};
+}
+</script>
+</body>
+</html>

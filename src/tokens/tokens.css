@@ -1,0 +1,89 @@
+/* Ordex Dusk tokens. Source of truth for CSS. Mirrors src/tokens/index.ts (keep in sync).
+   Direction: Dusk v4 (docs/proposals/dusk-v4.html, docs/design-decisions.md). */
+@import '@fontsource/young-serif/400.css';
+@import '@fontsource/atkinson-hyperlegible-next/400.css';
+@import '@fontsource/atkinson-hyperlegible-next/500.css';
+@import '@fontsource/atkinson-hyperlegible-next/700.css';
+
+:root {
+  color-scheme: dark;
+
+  /* Colour: ordered from sky to ground */
+  --c-night: #17101b;   /* page */
+  --c-plum: #21162a;    /* app ground */
+  --c-raise: #2b1f33;   /* raised surface: fields, cards, chips */
+  --c-raise-2: #36283f; /* pressed / toast / switch track */
+  --c-rule: #35273c;    /* dividers */
+  --c-clay: #8a4d55;
+  --c-ember: #d9876c;   /* nutrition dot */
+  --c-sun: #f6bd94;     /* the one accent: now, primary action, sun */
+  --c-petal: #f1e6e9;   /* text */
+  --c-mist: #d8c3cb;    /* subtitles */
+  --c-dust: #ad9aa9;    /* secondary text */
+  --c-lilac: #a99be0;   /* the rest of the day, planner dot */
+  --c-health: #c98a9b;  /* health dot */
+
+  /* Sky (overwritten at runtime by time of day, see skyAt() in index.ts) */
+  --sky-1: #24172c;
+  --sky-2: #3a2340;
+  --sky-3: #6e3d4c;
+  --sky-sun: #f6bd94;
+
+  /* Type: two families. Young Serif = titles, subtitles, every number and time.
+     Atkinson Hyperlegible Next = everything read in a row. Never numbers in Atkinson, never faux italics. */
+  --font-serif: 'Young Serif', Georgia, serif;
+  --font-sans: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --fs-title: 32px;   /* one per screen */
+  --fs-title-lg: 44px;
+  --fs-heading: 20px; /* card and sheet titles */
+  --fs-sub: 15px;     /* subtitles in serif, mist */
+  --fs-body: 16px;
+  --fs-body-lg: 17px;
+  --fs-small: 13px;
+  --lh-tight: 1.06;
+  --lh-body: 1.55;
+
+  /* Space (4px base) */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px;
+
+  /* Radius: corners only where they mean something */
+  --r-control: 14px; /* buttons, segmented */
+  --r-card: 20px;    /* meal card, cards */
+  --r-sheet: 24px;   /* sheets, comp panels */
+  --r-field: 24px;   /* brain dump field (pill at 48px height) */
+  --r-pill: 999px;   /* chips */
+  --tap: 44px;       /* minimum target */
+
+  /* Illustration */
+  --ink-stroke: 2px; /* at 120px drawing size, see docs/illustration-research.md */
+
+  /* Motion durations. Each has one job. */
+  --d-instant: 140ms; /* press feedback */
+  --d-fast: 220ms;    /* small state changes, exits */
+  --d-base: 560ms;    /* travel: next task rises, sun rises */
+  --d-slow: 760ms;    /* narrative: sun sets on done */
+  --d-ink: 1100ms;    /* narrative: completion line draws */
+  --d-warm: 900ms;    /* colour only: horizon warms near the end */
+  --stagger: 25ms;    /* one step for sequences */
+
+  /* Easings */
+  --e-standard: cubic-bezier(0.65, 0, 0.35, 1); /* on-screen movement, drawing */
+  --e-enter: cubic-bezier(0.32, 0.72, 0, 1);    /* arriving, settles calmly */
+  --e-exit: cubic-bezier(0.23, 1, 0.32, 1);     /* leaving, responds instantly */
+}
+
+/* Reduced motion: no travel, no stagger, short crossfades. Colour cues (horizon warming) stay. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --d-base: 180ms;
+    --d-slow: 180ms;
+    --d-ink: 180ms;
+    --stagger: 0ms;
+  }
+}
+:root[data-motion='reduced'] {
+  --d-base: 180ms;
+  --d-slow: 180ms;
+  --d-ink: 180ms;
+  --stagger: 0ms;
+}

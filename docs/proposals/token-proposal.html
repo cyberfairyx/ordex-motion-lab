@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ordex token proposal</title>
+<meta name="claude:search" content="A review page for the Ordex Motion Lab colour and type tokens. Pick one of three dark palette directions, try type options like font version, display softness and scale ratio, and see them live in a phone mockup of a planned day. Includes contrast checks per colour and a copyable decision summary, like a design system proposal board.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@300..800&family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&display=swap">
+<style>
+:root{color-scheme:dark;--page:#0c0b09;--ink:#ece6da;--dim:#a39b8c;--line:#2a2721;--card:#15130f;--brass:#c9a25f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--page);color:var(--ink)}
+body{font:16px/1.55 'Atkinson Hyperlegible Next','Atkinson Hyperlegible',system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:500;margin:0;font-variation-settings:'SOFT' 50,'WONK' 0}
+h1{font-size:clamp(32px,4.5vw,48px);line-height:1.05}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin-bottom:8px}
+h3{font-size:19px;line-height:1.2}
+p{margin:0}
+.lede{color:var(--dim);max-width:62ch;margin-top:12px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:clamp(24px,4vw,56px);align-items:start;margin-top:28px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.stage{order:-1}}
+.controls{display:grid;gap:28px}
+.group h3{margin-bottom:10px}
+.hint{font-size:14px;color:var(--dim);margin-top:6px}
+.opts{display:grid;gap:10px}
+.pal{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;text-align:left;width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.pal[aria-pressed=true]{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass)}
+.pal:focus-visible,.seg button:focus-visible,.copy:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.chips{display:flex;gap:4px}
+.chips i{width:18px;height:40px;border-radius:5px;border:1px solid #ffffff14}
+.pal b{display:block;font-weight:700}
+.pal span{display:block;font-size:14px;color:var(--dim)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--brass);color:#1a150c;border-color:var(--brass);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--brass);height:44px}
+.rangeval{display:flex;justify-content:space-between;font-size:14px;color:var(--dim)}
+.stage{display:flex;justify-content:center}
+
+/* Phone mockup. All colours come from the palette vars set on .phone */
+.phone{--fs:16px;width:min(360px,100%);aspect-ratio:9/19;border-radius:44px;padding:10px;background:#050504;border:1px solid #2b2924;box-shadow:0 30px 80px -30px #000}
+.screen{height:100%;border-radius:35px;background:var(--bg);color:var(--tx);overflow:hidden;display:flex;flex-direction:column;padding:18px 18px 14px;font-family:var(--ui);font-size:var(--fs);line-height:1.5;transition:background .28s,color .28s}
+.status{display:flex;justify-content:space-between;font-size:.75em;color:var(--mu);padding:0 6px 14px}
+.disp{font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' var(--soft),'WONK' var(--wonk);font-weight:500}
+.eyebrow{font-size:var(--s-1);color:var(--mu)}
+.ttl{font-size:var(--s3);line-height:1.12;margin:2px 0 14px}
+.now{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.now svg{width:62px;height:62px}
+.now .lab{font-size:var(--s-1);color:var(--br)}
+.now .tk{font-size:var(--s1);line-height:1.2}
+.now .sub{font-size:var(--s-1);color:var(--mu)}
+.tl{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px;flex:1;overflow:hidden;align-content:start}
+.tl li{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--rs)}
+.tl .t{font-size:var(--s-1);color:var(--mu)}
+.tl .n{font-size:var(--s0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{font-size:.72em;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.tl li.done .n{color:var(--mu);text-decoration:line-through;text-decoration-color:var(--bd)}
+.later{margin-top:10px;border:1px dashed var(--bd);border-radius:12px;padding:8px 12px;font-size:var(--s-1);color:var(--mu);display:flex;justify-content:space-between}
+.cta{margin-top:10px;border:0;border-radius:999px;background:var(--br);color:var(--on);font:700 var(--s0)/1 var(--ui);padding:14px;text-align:center}
+
+.compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,28px);margin-top:24px}
+@media(max-width:820px){.compare{grid-template-columns:minmax(0,1fr);justify-items:center}}
+.compare figure{margin:0;display:grid;justify-items:center;gap:12px}
+.compare .phone{width:min(300px,100%)}
+.compare .phone .screen{--fs:13.5px}
+.compare figcaption{text-align:center}
+.compare figcaption span{display:block;color:var(--dim);font-size:14px}
+.cmpbtn{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.cmpbtn[aria-pressed=true]{border-color:var(--brass);color:var(--brass)}
+
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:24px}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.rows{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.row .sw{width:44px;height:44px;border-radius:10px;border:1px solid #ffffff18}
+.row b{font-weight:700}
+.row small{display:block;color:var(--dim);font-size:14px}
+.row code{font-size:14px;color:var(--dim)}
+.cr{font-size:14px;text-align:right;white-space:nowrap}
+.cr em{font-style:normal;display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:13px}
+.pass{background:#9db48a26;color:#b5c9a3}.weak{background:#d9ae6e26;color:#e0bd85}.fail{background:#c9827026;color:#d99a8a}
+.sem{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.sem span{padding:6px 12px;border-radius:999px;font-size:14px}
+
+.ladder{display:grid;gap:4px}
+.step{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:14px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line)}
+.step small{color:var(--dim);font-size:13px}
+.step div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.softs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.softs div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.softs p{font-family:'Fraunces',Georgia,serif;font-size:clamp(22px,3vw,30px);line-height:1.1}
+.softs small{color:var(--dim);font-size:13px}
+.fontcmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.fontcmp div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.fontcmp small{color:var(--dim);font-size:13px;display:block;margin-bottom:6px}
+
+.decide{background:#15130f;border-top:1px solid var(--line)}
+.summary{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;font-family:ui-monospace,Menlo,monospace;font-size:14px;white-space:pre-wrap;overflow-x:auto}
+textarea{width:100%;min-height:110px;margin-top:14px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px/1.5 inherit;font-family:inherit;resize:vertical}
+.copy{margin-top:12px;min-height:44px;padding:10px 20px;border-radius:999px;border:0;background:var(--brass);color:#1a150c;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.copied{margin-left:12px;color:var(--dim);font-size:14px}
+.note{font-size:13px;color:var(--dim);margin-top:10px}
+@media(prefers-reduced-motion:reduce){.screen{transition:none}}
+</style>
+</head>
+<body>
+
+<section class="band">
+<div class="wrap">
+  <h1>Ordex token proposal</h1>
+  <p class="lede">Pick a colour direction and type settings. The phone updates live with a sample planned-day screen. At the bottom you get a summary to copy back to Claude.</p>
+
+  <div class="hero">
+    <div class="controls">
+      <div class="group">
+        <h3>Colour direction</h3>
+        <div class="opts" id="pals"></div>
+      </div>
+      <div class="group">
+        <h3>UI and body font</h3>
+        <div class="seg" id="font">
+          <button data-v="next" aria-pressed="true">Atkinson Next</button>
+          <button data-v="orig" aria-pressed="false">Atkinson original</button>
+        </div>
+        <p class="hint">Next (2025) has 7 weights and wider language support. The original only has 400 and 700.</p>
+      </div>
+      <div class="group">
+        <h3>Fraunces softness</h3>
+        <input type="range" id="soft" min="0" max="100" step="10" value="50" aria-label="Fraunces SOFT axis">
+        <div class="rangeval"><span>0 crisp</span><span id="softv">50</span><span>100 round</span></div>
+        <div class="seg" id="wonk" style="margin-top:8px">
+          <button data-v="0" aria-pressed="true">Wonk off</button>
+          <button data-v="1" aria-pressed="false">Wonk on</button>
+        </div>
+        <p class="hint">Wonk turns on Fraunces' quirky leaning letters. Off reads calmer.</p>
+      </div>
+      <div class="group">
+        <h3>Type scale ratio</h3>
+        <div class="seg" id="ratio">
+          <button data-v="1.125" aria-pressed="false">1.125 subtle</button>
+          <button data-v="1.2" aria-pressed="true">1.2 calm</button>
+          <button data-v="1.25" aria-pressed="false">1.25 clear</button>
+        </div>
+        <p class="hint">On a 16px base. A lower ratio means quieter hierarchy and less visual noise.</p>
+      </div>
+    </div>
+    <div class="stage"><div id="main"></div></div>
+  </div>
+</div>
+</section>
+
+<section class="band" style="border-top:1px solid var(--line)">
+<div class="wrap">
+  <h2>All three side by side</h2>
+  <p class="lede">Same screen, same type settings. Compare how warm or cool each one feels next to the others.</p>
+  <div class="compare" id="cmp"></div>
+</div>
+</section>
+
+<section class="band" style="border-top:1px solid var(--line)">
+<div class="wrap">
+  <h2 id="tokttl">Colour tokens</h2>
+  <p class="lede">Contrast is measured against the background (and on-brass text against brass). AA needs 4.5 for body text, 3 for large text and UI shapes.</p>
+  <div class="grid2">
+    <div>
+      <div class="rows" id="rows"></div>
+    </div>
+    <div>
+      <h3>Shared semantic colours</h3>
+      <p class="hint">Desaturated and calm, the same across all three directions. No alarm red, so experiment 2 can signal "almost done" without urgency.</p>
+      <div class="sem" id="sem"></div>
+      <div class="rows" id="semrows" style="margin-top:14px"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band" style="border-top:1px solid var(--line)">
+<div class="wrap">
+  <h2>Type</h2>
+  <p class="lede">Fraunces for display, Atkinson Hyperlegible for UI and body. The scale follows the ratio you picked above.</p>
+  <div class="grid2">
+    <div class="ladder" id="ladder"></div>
+    <div>
+      <h3>Fraunces softness compared</h3>
+      <div class="softs" id="softs"></div>
+      <h3 style="margin-top:24px">Atkinson versions</h3>
+      <div class="fontcmp">
+        <div><small>Next, 400 / 500 / 700</small><p style="font-family:'Atkinson Hyperlegible Next'">Lunch prep, 12:30<br><span style="font-weight:500">Lunch prep, 12:30</span><br><b>Lunch prep, 12:30</b></p></div>
+        <div><small>Original, 400 / 700</small><p style="font-family:'Atkinson Hyperlegible'">Lunch prep, 12:30<br>Lunch prep, 12:30<br><b>Lunch prep, 12:30</b></p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band decide">
+<div class="wrap">
+  <h2>Your decision</h2>
+  <p class="lede">Add any notes, then copy the summary and paste it into the chat.</p>
+  <label for="notes" class="hint" style="display:block;margin-top:18px">Notes (optional)</label>
+  <textarea id="notes" placeholder="Brass a touch less saturated, keep the moss background"></textarea>
+  <div class="summary" id="sum"></div>
+  <button class="copy" id="copy">Copy summary</button><span class="copied" id="copied" aria-live="polite"></span>
+  <p class="note">The planned-day content in the phone is sample data.</p>
+</div>
+</section>
+
+<script>
+{
+const P={
+  A:{name:'Ink and brass',desc:'Warm near-black with a brown undertone',bg:'#14120E',sf:'#1D1A15',rs:'#27231C',bd:'#3A3429',mu:'#B5AB98',tx:'#EFE6D3',br:'#C9A25F',on:'#1A150C'},
+  B:{name:'Graphite and brass',desc:'Neutral dark, the brass does the warmth',bg:'#131312',sf:'#1B1B19',rs:'#252522',bd:'#363530',mu:'#A9A499',tx:'#ECE7DC',br:'#BF9C62',on:'#17130C'},
+  C:{name:'Moss and brass',desc:'Faint sage undertone, caregiver feel',bg:'#11140F',sf:'#181C15',rs:'#21261D',bd:'#323A2C',mu:'#AEB29F',tx:'#ECE8D8',br:'#C8A462',on:'#18150B'}
+};
+const SEM=[['done','#9DB48A','Completed, on track'],['info','#8EA4BC','Neutral info, AI notes'],['attention','#D9AE6E','Almost done, needs a look'],['error','#C98270','Something failed']];
+const ROLES=[['bg','Background','Screen canvas'],['sf','Surface','Cards'],['rs','Raised','List rows, inputs'],['bd','Border','Hairlines, dividers'],['mu','Text muted','Secondary text'],['tx','Text','Primary text'],['br','Brass','Accent, progress, primary action'],['on','On brass','Text on brass']];
+const TASKS=[['08:00','Meds and water','done','done'],['09:30','Morning run','now',''],['11:00','Reply to landlord','info','AI moved'],['12:30','Lunch prep','',''],['14:00','Deep work: portfolio','attention','split'],['16:30','Groceries','','']];
+
+let S={pal:'A',font:'next',soft:50,wonk:0,ratio:1.2,notes:''};
+try{Object.assign(S,JSON.parse(localStorage.getItem('ordex-tokens')||'{}'))}catch(e){}
+
+const $=id=>document.getElementById(id);
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(c=>c<=.03928?c/12.92:((c+.055)/1.055)**2.4);
+const lum=h=>{const[r,g,b]=hex(h);return .2126*r+.7152*g+.0722*b};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const grade=r=>r>=4.5?['pass','AA']:r>=3?['weak','large only']:['fail','decorative'];
+const scale=r=>[-2,-1,0,1,2,3,4,5].map(n=>Math.round(16*r**n));
+const uiFont=()=>S.font==='next'?"'Atkinson Hyperlegible Next',system-ui,sans-serif":"'Atkinson Hyperlegible',system-ui,sans-serif";
+
+function phone(k){
+  const p=P[k],s=scale(S.ratio);
+  const st=`--bg:${p.bg};--sf:${p.sf};--rs:${p.rs};--bd:${p.bd};--mu:${p.mu};--tx:${p.tx};--br:${p.br};--on:${p.on};--soft:${S.soft};--wonk:${S.wonk};--ui:${uiFont()};--s-1:${s[1]/16}em;--s0:1em;--s1:${s[3]/16}em;--s3:${s[5]/16}em`;
+  const circ=2*Math.PI*26;
+  const rows=TASKS.filter(t=>t[2]!=='now').map(t=>{
+    const sm=SEM.find(x=>x[0]===t[2]);
+    const tag=t[3]&&sm?`<span class="tag" style="background:${sm[1]}22;color:${sm[1]}">${t[3]}</span>`:'<span></span>';
+    return `<li class="${t[2]==='done'?'done':''}"><span class="t">${t[0]}</span><span class="n">${t[1]}</span>${tag}</li>`}).join('');
+  return `<div class="phone" style="${st}"><div class="screen">
+    <div class="status"><span>9:52</span><span>Thu 18 Dec</span></div>
+    <div class="eyebrow">Thursday</div>
+    <div class="disp ttl">Your day, planned</div>
+    <div class="now">
+      <svg viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="26" fill="none" stroke="${p.bd}" stroke-width="5"/><circle cx="31" cy="31" r="26" fill="none" stroke="${p.br}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${circ*.38}" transform="rotate(-90 31 31)"/></svg>
+      <div><div class="lab">Now</div><div class="disp tk">Morning run</div><div class="sub">About 20 minutes left</div></div>
+    </div>
+    <ul class="tl">${rows}</ul>
+    <div class="later"><span>Later tray</span><span>2 items</span></div>
+    <div class="cta">Start next task</div>
+  </div></div>`;
+}
+
+function render(){
+  $('pals').innerHTML=Object.entries(P).map(([k,p])=>`<button class="pal" data-k="${k}" aria-pressed="${S.pal===k}"><span class="chips">${['bg','sf','rs','mu','tx','br'].map(r=>`<i style="background:${p[r]}"></i>`).join('')}</span><span><b>${k}. ${p.name}</b><span>${p.desc}</span></span></button>`).join('');
+  $('main').innerHTML=phone(S.pal);
+  $('cmp').innerHTML=Object.entries(P).map(([k,p])=>`<figure>${phone(k)}<figcaption><b>${k}. ${p.name}</b><span>${p.desc}</span></figcaption><button class="cmpbtn" data-k="${k}" aria-pressed="${S.pal===k}">${S.pal===k?'Selected':'Choose '+k}</button></figure>`).join('');
+  const p=P[S.pal];
+  $('tokttl').textContent=`Colour tokens: ${S.pal}. ${p.name}`;
+  $('rows').innerHTML=ROLES.map(([r,l,u])=>{
+    let c='';
+    if(['mu','tx','br'].includes(r)){const v=cr(p[r],p.bg),g=grade(v);c=`${v.toFixed(1)}:1<em class="${g[0]}">${g[1]}</em>`}
+    else if(r==='on'){const v=cr(p.on,p.br),g=grade(v);c=`${v.toFixed(1)}:1 on brass<em class="${g[0]}">${g[1]}</em>`}
+    else if(r!=='bg'){c=`${cr(p[r],p.bg).toFixed(2)}:1`}
+    return `<div class="row"><span class="sw" style="background:${p[r]}"></span><span><b>${l}</b> <code>${p[r]}</code><small>${u}</small></span><span class="cr">${c}</span></div>`}).join('');
+  $('sem').innerHTML=SEM.map(([n,c])=>`<span style="background:${c}22;color:${c}">${n}</span>`).join('');
+  $('semrows').innerHTML=SEM.map(([n,c,u])=>{const v=cr(c,p.bg),g=grade(v);return `<div class="row"><span class="sw" style="background:${c}"></span><span><b>${n}</b> <code>${c}</code><small>${u}</small></span><span class="cr">${v.toFixed(1)}:1<em class="${g[0]}">${g[1]}</em></span></div>`}).join('');
+  const s=scale(S.ratio),names=['Micro','Caption','Body','Lead','Title S','Title M','Title L','Display'];
+  $('ladder').innerHTML=s.slice().reverse().map((px,i)=>{const n=names[7-i],d=i<4;return `<div class="step"><small>${n}<br>${px}px</small><div style="font-size:${px}px;line-height:${d?1.15:1.5};${d?`font-family:Fraunces,Georgia,serif;font-weight:500;font-variation-settings:'SOFT' ${S.soft},'WONK' ${S.wonk}`:`font-family:${uiFont()}`}">${d?'Your day, planned':'Up next: lunch prep at 12:30'}</div></div>`}).join('');
+  $('softs').innerHTML=[0,50,100].map(v=>`<div style="${v===+S.soft?'border-color:var(--brass)':''}"><p style="font-variation-settings:'SOFT' ${v},'WONK' ${S.wonk};font-weight:500">Planned</p><small>SOFT ${v}${v===+S.soft?', selected':''}</small></div>`).join('');
+  $('softv').textContent=S.soft;$('soft').value=S.soft;
+  for(const [id,key] of [['font','font'],['wonk','wonk'],['ratio','ratio']])$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v==String(S[key]))));
+  if(document.activeElement!==$('notes'))$('notes').value=S.notes;
+  $('sum').textContent=summary();
+  try{localStorage.setItem('ordex-tokens',JSON.stringify(S))}catch(e){}
+}
+
+function summary(){
+  return `Token decision\nColour: ${S.pal}. ${P[S.pal].name}\nUI font: ${S.font==='next'?'Atkinson Hyperlegible Next':'Atkinson Hyperlegible (original)'}\nFraunces: SOFT ${S.soft}, WONK ${S.wonk?'on':'off'}\nScale ratio: ${S.ratio} on 16px (${scale(S.ratio).join(', ')})`+(S.notes.trim()?`\nNotes: ${S.notes.trim()}`:'');
+}
+
+document.addEventListener('click',e=>{
+  const pb=e.target.closest('.pal,.cmpbtn');if(pb){S.pal=pb.dataset.k;render();return}
+  const sb=e.target.closest('.seg button');
+  if(sb){const id=sb.parentElement.id;S[id]=id==='font'?sb.dataset.v:+sb.dataset.v;render()}
+});
+$('soft').addEventListener('input',e=>{S.soft=+e.target.value;render()});
+$('notes').addEventListener('input',e=>{S.notes=e.target.value;$('sum').textContent=summary();try{localStorage.setItem('ordex-tokens',JSON.stringify(S))}catch(x){}});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary());$('copied').textContent='Copied'}catch(e){$('copied').textContent='Copy blocked here. Select the text above instead.'}});
+
+const h=window.claude?.hot;
+h?.snapshot?.(()=>S);
+const start=d=>{if(d&&d.pal)Object.assign(S,d);render()};
+h?.ready?h.ready(start):start(h?.data);
+}
+</script>
+</body>
+</html>
