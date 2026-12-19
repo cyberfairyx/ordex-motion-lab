@@ -1,5 +1,7 @@
 # Experiment 1, v1: critical review
 
+> Status 2026-12-19: all findings applied in version 2. Version 1 is kept at /experiments/brain-dump/v1 (tag brain-dump-v1).
+
 Review of the brain dump flow as it stands (A+C: write, read, review, place, planned). Nothing in the code has been changed. Everything below is a proposal for v2, waiting on Zef's review.
 
 - **Skills used**: `improve-animations` (motion audit, Emil Kowalski's rules) and `make-interfaces-feel-better` (UI polish review). On top of that, a third lens neither skill covers: does this serve the use case and the ADHD persona.

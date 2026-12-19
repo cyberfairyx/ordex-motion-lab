@@ -4,6 +4,9 @@ import TokensPage from './pages/TokensPage'
 import ExperimentPlaceholder from './pages/ExperimentPlaceholder'
 import BrainDumpExplorations from './experiments/brain-dump/BrainDumpExplorations'
 import BrainDumpV1 from './experiments/brain-dump-v1/BrainDumpV1'
+import NavIconsProposal from './pages/NavIconsProposal'
+import SkyProposal from './pages/SkyProposal'
+import BrainDumpCaseStudy from './pages/BrainDumpCaseStudy'
 
 export default function App() {
   return (
@@ -19,8 +22,11 @@ export default function App() {
         <Routes>
           <Route path="/" element={<IndexPage />} />
           <Route path="/tokens" element={<TokensPage />} />
+          <Route path="/work/brain-dump" element={<BrainDumpCaseStudy />} />
           <Route path="/experiments/brain-dump" element={<BrainDumpExplorations />} />
           <Route path="/experiments/brain-dump/v1" element={<BrainDumpV1 />} />
+          <Route path="/proposals/nav-icons" element={<NavIconsProposal />} />
+          <Route path="/proposals/sky" element={<SkyProposal />} />
           <Route path="/experiments/:slug" element={<ExperimentPlaceholder />} />
         </Routes>
       </main>

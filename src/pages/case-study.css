@@ -1,0 +1,28 @@
+/* Case study page for experiment 1. Builds on the lab page (brain-dump.css); Dusk v4 tokens only. */
+.cs-page .bd-intro { max-width: 620px; }
+.cs-sub { margin: var(--sp-2) 0 0; font: 400 var(--fs-heading)/1.3 var(--font-serif); color: var(--c-mist); }
+.cs-role { margin: var(--sp-4) 0 0; font-size: 14px; color: var(--c-dust); }
+
+.cs-section { margin-top: var(--sp-10); padding-top: var(--sp-6); border-top: 1px solid var(--c-rule); }
+.cs-section h2 { margin: 0; font: 400 26px/1.25 var(--font-serif); color: var(--c-petal); }
+.cs-section p { margin: var(--sp-3) 0 0; font-size: var(--fs-body-lg); line-height: 1.6; color: var(--c-mist); }
+.cs-section .cs-try { font-size: 15px; color: var(--c-dust); }
+.cs-link, .cs-try a { padding: 0; border: 0; background: none; font: inherit; color: var(--c-petal); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(241, 230, 233, .4); cursor: pointer; }
+
+.cs-decisions { margin: var(--sp-4) 0 0; display: grid; gap: var(--sp-5); }
+.cs-decisions dt { font: 400 var(--fs-heading)/1.3 var(--font-serif); color: var(--c-petal); }
+.cs-decisions dd { margin: 4px 0 0; font-size: 16px; line-height: 1.6; color: var(--c-mist); }
+
+.cs-list { margin: var(--sp-3) 0 0; padding-left: 20px; display: grid; gap: var(--sp-2); font-size: 16px; line-height: 1.55; color: var(--c-mist); }
+.cs-list li::marker { color: var(--c-lilac); }
+
+.cs-process { list-style: none; margin: var(--sp-4) 0 0; padding: 0; display: grid; gap: var(--sp-6); }
+.cs-process > li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: var(--sp-3); }
+.cs-process-n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--c-rule); font-size: 15px; color: var(--c-lilac); }
+.cs-process h3 { margin: 2px 0 0; font: 400 var(--fs-heading)/1.3 var(--font-serif); color: var(--c-petal); }
+.cs-process p { font-size: 16px; }
+.cs-dirs { margin-top: var(--sp-3); display: grid; gap: var(--sp-2); }
+.cs-dirs small { font-size: 14px; color: var(--c-dust); }
+
+.cs-foot { margin: var(--sp-10) 0 0; padding-top: var(--sp-4); border-top: 1px solid var(--c-rule); font-size: 13px; color: var(--c-dust); }
+.cs-foot a { color: var(--c-mist); }

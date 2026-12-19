@@ -102,3 +102,72 @@ Source of truth for decisions and the reasoning behind them. Feeds the portfolio
 - **Why**: a bare list looked like placeholder text. Bullets and rules make it feel like something you wrote by hand, which makes the AI's tidying more noticeable. The jotted times show the dump builds up over the day.
 - **Alternative**: checkboxes. Rejected: a checkbox promises "tick when done", but these are unsorted thoughts, not tasks yet. The hollow bullet is the notebook mark for "to do, not sorted".
 - **Nav indicator**: the sun dot above the active icon became a short 2px sun line on the nav's top edge. Less crowded, same accent.
+
+## 2026-12-19: Version 1 kept, version 2 from the review
+
+- **Keeping v1**: the version before the review stays viewable at `/experiments/brain-dump/v1` (its own copy in `src/experiments/brain-dump-v1`, styles prefixed `bdv1-`, never edited). It is also committed on branch `experiment-1` and tagged `brain-dump-v1`. The current page links to it under "Process", together with the explorations (A, B, C). Why: the interview story is the process (explore, choose, build, critique, improve), so each stage stays visible.
+- **v2 applies every finding in `docs/reviews/2026-12-19-brain-dump-v1-review.md`**. In short:
+  - **Pace**: tap anywhere on the screen to finish the Read or Place beat. Flights overlap (120 to 180ms apart, two or three in the air), so Place takes about 2.5s instead of about 4s. Read steps every 180ms instead of 300ms. Why: the motion explains, it should never make you wait.
+  - **Fewer reasons**: only the decisions you wouldn't expect get a reason (one email for Sam, groceries in two parts, dentist closed, gym rest day). Plain items show only their time. Why: seven reasons is a wall of text; the exceptions are what you need to check.
+  - **One destination language in review**: a time in lilac serif, a day in dust, "2 parts" for the split. No pills in review; the day pill only appears once an item has landed under Later.
+  - **Readable travel**: the line is rewritten into its title at lift-off under a 1.5px blur (140ms), so it travels as one readable line instead of two overlapping texts.
+  - **Lift in lilac, not sun**: sun is reserved for "now" and the main action. Lilac is the rest of the day.
+  - **Merge and split causality**: "About Saturday" appears on Email Sam only when the second Sam note arrives; Cook dinner peels off groceries 120ms after it.
+  - **Ending order**: last item lands, then the now marker, then the nav rises, then the toast. Each beat says one thing.
+  - **The note empties**: the count counts down ("4 left") as items lift out.
+  - **Change works**: a sheet with one row per item and three choices (Tonight, Later, Skip). Merged and split notes move as one. Things that can't happen tonight are disabled (dentist is closed). The plan, the free time and the toast follow the choices.
+  - **Free time**: a quiet "Free until 21:30" line where an hour or more is open. Why: time blindness, empty time is invisible on a list. Only big gaps, so it doesn't add noise.
+  - **Undo plays in reverse**: the plan flows back into the note (a bit quicker than it came), back to review.
+  - **Your own note**: after the demo typing the field is real; you can add one note. Ordex can't sort it (the AI is scripted), so it lands under Later as "To sort".
+  - **Toast instead of footer**: "8 in: 3 tonight, 4 later, 1 skipped" with Undo (44px target), auto-hides after 8s.
+  - **Calm modes keep the cues**: in Static and Reduced the second lines say what motion would have shown ("From 2 notes", "Part 1 of 2").
+  - **Values**: press scale 0.94, sheets 480ms in / 220ms out, read cursor on the standard curve, second lines 14px.
+  - **Page**: Spec toggle shows what moves per step (duration, curve). Case study and Process are collapsible. A, B, C moved into Process.
+  - **Start cooking** demoted to a secondary button until it links to experiment 2.
+
+## 2026-12-19: Typing back, quieter Later rows, one icon set
+
+- **Demo typing**: the Write step always plays the typing again, also when you jump back to it from the step list, with the sun caret from v1. Why: watching someone type is what sells the brain dump; v2 had made the field a plain input and lost the caret. After the typing the field is real, so you can still add your own note.
+- **Later rows**: the day pills ("Tomorrow", "Friday") are gone from Planned. The day is now the start of the second line ("Tomorrow · They open at 08:00"). Why: the pills sat on the right edge next to the text and looked cluttered. Now no row has anything on its right, so every row has the same shape. Gym's line became "After a rest day" so it fits.
+- **Recipe row**: no arrow. Its second line is underlined like every other tappable text on the screen (Change, Undo). Why: the arrow broke the row shape and its spacing never sat right. Alternatives: a small recipe icon (adds a second visual language) or "Recipe" in the line (loses what's for dinner).
+- **Nav icons**: one set, Phosphor regular (MIT), confirmed by Zef 2026-12-19: sun on the horizon (Plan), fork and knife (Food), barbell (Move), trend up (Progress), heartbeat (Health). Why: soft rounded drawing, 1.5px line that matches Atkinson's weight, a sun-on-the-horizon icon that is the Dusk idea, and a big library so future modules stay consistent. Compared at `/proposals/nav-icons` with Phosphor light (too faint on plum), Lucide (reads "default app", tilted dumbbell) and Tabler (close second, a bit technical).
+- **Fix**: a note that was still dropping in could stay invisible when you jumped ahead; the drop-in is now a CSS transition that always lands.
+
+## 2026-12-19: Sky header polish (proposal, not applied yet)
+- **What**: a polished sky header next to the current one at `/proposals/sky`, with an hour slider. Code in `src/experiments/brain-dump/SkyHeader.tsx`, same size and text as the current header so it can drop in.
+- **Why**: the header is the eye-catcher, and it looked soft. Causes: a blurred sun disc, a white glow drawn over the disc's edge, a full-width light line that read as a card border, a gradient that went grey in the middle, and the sun clipped by the box instead of setting.
+- **Changes**: crisp disc with the glow behind it, a glint of light only near the sun, a faint warm spill on the ground under the horizon, the gradient blended in oklab plus a warm horizon band that grows as the sun gets low, and the sun keeps sinking after sunset.
+- **Also found**: at midday the current sun sits behind the subtitle. The new arc stays in the right part of the sky.
+- **Kept**: the horizon stays a hard edge. It is the one place a hard edge is physically true, and the spill makes it read as land.
+- **Alternatives considered**: AI-generated sky (Higgsfield): rejected, it gives a fixed clip that can't follow `skyAt(hour)` or the timer, gets compressed, and the free plan has almost no credits. Shader sky: kept as a next step if this isn't enough. Stars and moon at night: a possible next step.
+- **Round 2, more craft (same day)**: Zef found the clean sun too plain ("a circle with a glow"). Three options on top of the clean pass, each one crafted detail, all on `/proposals/sky` with a 2x close-up:
+  - **Haze**: three soft, uneven cloud strata cross the low sun, each lit along its lower edge. Gradients only, no drawn clouds (keeps the "don't freehand illustrations" rule).
+  - **Print**: risograph-like ink specks shade the side of the disc away from the light. Links the sun to the hand-drawn line illustrations.
+  - **Reflection**: the low sun breaks into short, uneven lines on the ground, like still water. Only while the sun is low.
+  - **Shared by all**: the low sun flattens slightly near the horizon (refraction), a crescent moon with faint earthshine takes the same arc at night, and the arc is narrowed to the right part of the sky so neither sun nor moon touches the title.
+  - Options can be combined. Waiting for Zef's pick.
+- **Round 3, reflection chosen direction (same day)**: Zef liked Reflection, with two changes. (1) Only near the horizon: it now fades in over the last 12px before the sun's lower edge touches the horizon (about 16:15 to 17:00 in December), stays through sunset and fades with the afterglow. Hidden while the sun is high. Same at sunrise. (2) Less like ruled lines: it is now a mirror image of the sun, slightly squashed, shifted sideways by flat noise (water wobble) and cut into slivers of uneven length by a second noise, over a soft column of light, fading downwards. Not applied to the experiment yet.
+- **Round 4, night haze (same day)**: Zef liked the haze at night. The Reflection version (and Haze) now gets three soft strata across the moon, each lit faintly on the edge that faces it, kept clear of the title. So the chosen sky is: reflection on the ground while the sun is low, haze around the moon at night.
+- **Applied (same day)**: Zef chose the Reflection sky (with night haze) and it is now the header of experiment 1 (`SkyHeader variant="reflection"`). The reflection was shortened to 24px so it ends above the first row of content ("N things" on Write). The old `Sun` stays exported only so `/proposals/sky` can show "Current" as a before; v1 archive is unchanged.
+- **Spacing for the reflection (same day)**: on Read, Review and Planned the content starts 12px lower (label 136 to 148, rows 158 to 170, tonight 170 to 182), so the reflection has room. Write keeps its spacing; the "Your note" label steps down with the rows as they open up for reading.
+- **Spacing, round 2**: Write content 10px lower too (label 146, notes from 174), Read/Review label 156 and rows from 178. Planned: "Now" stays at 144, the first planned row moves to 192, so the present has a clear gap from what comes next. Everything still fits above the nav.
+
+### Review list: even rhythm and one "when" column (2026-12-19)
+- **Space under "Your note"**: the first row starts at 188 (was 178), a 30px clear gap under the label.
+- **Even gaps**: rows used to sit on a fixed 54px grid, so a one-line row (no reason) left a 33px hole and a two-line row only 13px. Now every row is as tall as its content (21px, or 41px with a reason) and the gap between rows is always 18px. Read uses the same positions, so the reading cursor follows.
+- **Right column**: times were Young Serif lilac, but "Tomorrow", "Friday", "2 parts" were Atkinson dust, so the column read as two systems. Now every row answers one question, "when", in one face and size (Young Serif 15). Colour carries the meaning: lilac for tonight, dust for later or skip.
+  - "2 parts" was not a "when", so the row now shows its start time (17:45) and the split moved into the reason ("Split in 2: cook at 18:30").
+  - Flag: day names in Young Serif stretch the type rule (serif = titles and numbers). Reasoning: the column is a single kind of info, a time slot, like the time column in the plan. Alternatives considered: keep words in Atkinson but match size and colour (still two faces side by side); add an icon for days (noise).
+
+## 2026-12-19: Case study page for the interview (`/work/brain-dump`)
+
+- **What**: a separate portfolio page for experiment 1, written for a hiring manager. The lab page (`/experiments/brain-dump`) stays as the working tool with every control. Both use the same phone (`BrainDumpPhone.tsx`: `useBrainDump` for the flow, `BrainDumpPhone` to draw it), so a fix to the prototype shows on both.
+- **Why**: a hiring manager gives a page 30 to 60 seconds and wants three answers: what problem, what did you do (and your role), how do you think. The lab page was written for the builder: version numbers, dates, three modes, speed, A/B/C on top, and the "why" collapsed at the bottom.
+- **Page order**: eyebrow "Motion study 01 · Ordex", title "Making an AI's plan traceable" (the feature name moved to the subtitle), a role line, a problem-led lede, the step list next to the sticky phone, then open sections: The problem, Why motion, Key decisions (4, each with what was rejected), Designed for ADHD, Calm for everyone (reduced motion), How I got here (a 5-step story: explore, real screen, self-critique, v2, craft), What I'd test next.
+- **Controls**: Replay, Spec and "Without motion" only. Spec also plays at 0.5x ("look closely" mode), so no separate speed control. "Without motion" is kept as the single before and after, because switching motion off is the strongest argument. Reduced motion moved into its section as a "Play the reduced version" link. This goes against the control bar in CLAUDE.md on purpose: that bar is lab tooling.
+- **Process without dates**: each step says what was decided and why, with numbers (7 reasons became 4, Place from about 4s to 2.5s). The A/B/C picker sits in step 1 so the explorations can be tried; version 1 is linked from step 2.
+- **Honesty**: the role line and "What I'd test next" say the AI is scripted and nothing has been tested with users yet, plus how it would be validated (do people still re-check, time to confirm, use of Change, does it still help on day 10).
+- **Index**: a "Case study" card first.
+- **Fixes found while building**: the Spec button had no pressed look (now filled like the segment buttons, also on the lab page), and the phone screen could be scrolled out of place by focus (now `overflow: clip`).
+- **Alternatives**: rewrite the lab page in place (loses the recording and comparison tools); keep all three modes (too much lab for a first impression).
+- **Copy pass (same day)**: Zef found the first version hard to read and too long. Rewritten in plain words and short sentences, about 40% shorter. Nothing a hiring manager needs was cut: problem, role, why motion, 4 decisions (one still names a rejected alternative), ADHD and reduced motion, process, what to test next. Merged "Designed for ADHD" and "Calm for everyone" into one list; merged "Version 2" and "Craft" into one process step; dropped the persona paragraph down to one sentence. "Scripted" became "faked", "agency" became "control".
