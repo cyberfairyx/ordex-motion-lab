@@ -19,3 +19,6 @@ a { color: inherit; }
 .project { margin-top: 56px; }
 .project-title { margin: 0; font-size: 28px; }
 .project-sub { margin: var(--sp-2) 0 var(--sp-5); color: var(--c-dust); font-size: 15px; }
+
+/* Embedded in the portfolio: no outer padding on top, the frame provides it */
+.is-embedded .lab { padding-top: var(--sp-5); }
